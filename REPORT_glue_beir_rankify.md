@@ -559,3 +559,76 @@ Observations:
 - **knn0 ≈ jepa**: knn0's pretraining loss barely moves (0.0974 throughout), so knn0 is close to roberta-base plus our finetuning, yet it matches jepa on most tasks. Much of the gain over the paper therefore likely comes from the finetuning recipe, not the objective. We ran no local no-TAPT baseline to confirm this.
 
 - **Longer TAPT does not help**: on AGNEWS, RCT and IMDB, the 100-epoch TAPT checkpoints at epochs 20/40/60/80/100 all finetune within ~0.2 of the 5-epoch TAPT checkpoint.
+
+## 14. Cross-lingual continued pretraining — MLQA, cognate vs random masking
+
+Setup:
+- Model: xlm-roberta-base, continued pretraining for 2 epochs on 437k parallel pairs, `source </s></s> target`:
+  - zh → vi: 145,613 pairs
+  - en → de: 145,613 pairs
+  - es → fr: 145,613 pairs
+- Pretraining lr 1e-5 for both objectives. Each arm has one pretraining run.
+- Masks (target side only):
+  - **cognate**: every lexicon cognate in the target sentence. Its counterpart in the source sentence stays visible.
+  - **random**: the same number of spans with the same lengths, at random positions that never overlap a cognate.
+- Objectives:
+  - **MLM**: TLM-style, BERT 80/10/10.
+  - **JEPA-cls**: the clean pair goes to the encoder and the masked pair to the EMA target. The loss is on CLS only, with a transformer predictor, inv_weight 768000, regularizers knn 0.01 / std 0.01 / cov 0.004, and constant EMA 0.999.
+- Evaluation: fine-tune on English SQuAD, then zero-shot MLQA G-XLT. The score is the F1 mean over all 49 context × question language pairs (en, es, de, ar, hi, vi, zh). Fine-tune seeds 42–46.
+
+Median over fine-tune seeds 42–46 (5 seeds for every arm):
+
+| Objective | Cognate mask | Random mask | Cognate − random |
+|---|---|---|---|
+| MLM | 52.94 | 52.60 | +0.34 (cognate wins 3/5 seeds) |
+| JEPA-cls | **54.16** | 52.19 | **+1.97 (cognate wins 5/5 seeds)** |
+| JEPA-cls − MLM | +1.22 | −0.41 | |
+
+Per seed (s42 / s43 / s44 / s45 / s46):
+
+| Arm | F1 |
+|---|---|
+| MLM cognate | 53.86 / 52.94 / 52.67 / 53.27 / 52.65 |
+| MLM random | 52.60 / 52.34 / 52.86 / 50.33 / 52.87 |
+| JEPA-cls cognate | 54.66 / 53.70 / 55.19 / 54.16 / 52.09 |
+| JEPA-cls random | 52.33 / 51.20 / 53.56 / 52.19 / 51.29 |
+
+xlm-roberta-base with no continued pretraining scores 41.07 (one seed).
+
+Observations:
+
+- **Cognate masking helps JEPA-cls consistently.** It wins on all 5 seeds and on 47 of the 49 language-pair cells. The gain shows in every question language and every context language, including the pretraining pairs (zh–vi +4.1).
+
+- **For MLM the cognate gain is not robust.** The +0.34 at lr 1e-5 comes with only 3/5 seed wins, and the largest single gap is seed 45 (+2.93). The random-mask results for seeds 45 and 46 come from a re-pretrained encoder, because the original checkpoint had been deleted. At pretraining lr 1e-6, 5e-6 and 7e-6 (3 seeds per arm, except random at 5e-6 with 5), the cognate − random median gap is −0.95, +0.23 and −0.08. With each mask at its best lr, MLM is level: cognate 53.11 (lr 5e-6) vs random 52.87 (lr 5e-6).
+
+- **JEPA-cls beats MLM only with the cognate mask** (+1.22 median). With the random mask MLM is slightly ahead (−0.41).
+
+- Caveats:
+  - Each arm has one pretraining run. Pretraining MLM-cognate a second time gave median 52.98 (vs 52.94).
+  - EMA 0.999 was chosen on the cognate mask. With EMA 0.996 or 0.998, JEPA-cls cognate drops to about 52.5.
+  - The lead does not carry over to XNLI (fine-tuned on English, 15-language test average, seeds 42–46):
+
+    | Arm | Cognate | Random |
+    |---|---|---|
+    | JEPA-cls | 71.10 | 71.00 |
+    | MLM | 71.91 | 72.12 |
+    | No continued pretraining | 71.62 | |
+
+### 14.1 Language-pair subsets (all 2^3 − 1 combinations)
+
+Each row is one pretraining run on a subset of the three pairs. The recipe is the same as above, with pretraining steps matched at 27,300: 6 epochs for one pair, 3 epochs for two pairs, 2 epochs for all three. MLQA G-XLT all-49 F1, median over fine-tune seeds 42–46:
+
+| Pretraining pairs | JEPA-cls random | JEPA-cls cognate | MLM random | MLM cognate |
+|---|---|---|---|---|
+| zh→vi | 53.16 | 52.84 | 52.66 | 52.11 |
+| en→de | 47.04 | 46.89 | 43.94 | 43.09 |
+| es→fr | 47.95 | 47.89 | 46.71 | 44.95 |
+| zh→vi + en→de | 52.53 | 52.81 | 51.41 | 52.64 |
+| zh→vi + es→fr | 52.67 | 53.08 | 53.17 | 51.65 |
+| en→de + es→fr | 49.42 | 48.98 | 45.18 | 46.11 |
+| all three | 52.19 | **54.16** | 52.60 | 52.94 |
+
+- With one pair, the cognate mask is slightly worse than random for both objectives. With two pairs the sign is mixed. The large JEPA-cls cognate gain (+1.97) appears only with all three pairs, so the "cognate helps JEPA-cls" result above holds for that run, not across subsets.
+- JEPA-cls beats MLM in 12 of 14 subset × mask cells. The margin is largest when zh→vi is absent (+1.2 to +4.2).
+
+Code: `experiment/master_xlm/sinoxenic/`. Subset results: `results/mk_{jcls,mlm}_{randx,cogx}_{vi,de,fr,vi_de,vi_fr,de_fr}/mlqa_s*.json`. Per-seed results: `results/{multi_mlm_cogx_lr1e5, multi_mlm_randx_lr1e5, me_jcls_cogx_rd_ema999, mi_jcls_randx_rd_ema999}/mlqa_s*.json`.
