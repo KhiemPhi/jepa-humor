@@ -1,0 +1,263 @@
+{
+ "note": "Development results only. TyDiQA dev (locked test) has not been scored by any run here.",
+ "repo_head": "c287dc23a63876a154804ca4460a640530a1761c",
+ "branch": "main",
+ "model": {
+  "name": "FacebookAI/xlm-roberta-base",
+  "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+  "files": {
+   "config.json": "d66ed8cd4f2a93b358c245e50736fa389ed4f35c0bae7aad0b32abb20c62b579",
+   "model.safetensors": "6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb",
+   "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+   "tokenizer.json": "a898ea75433890f6610f4e470b8ebeb0c21dce5c8dd61f892eb09eb5919d2e2c",
+   "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce"
+  }
+ },
+ "corpus_sha256": {
+  "finetune_en.jsonl": "76d60b7061087837d0a16ffdee32a9cb885421e82965b1734a8f3ef22a66ddcb",
+  "pretrain.jsonl": "6e739c9d84a7953a9eed225739723499cf575500b5c351e5d0b0cc3b0bb058d8",
+  "selection.jsonl": "0d1b6bbf04828b4ebd1f7aa8c44c6e76d6310f72da019022ba1c755b718b1019"
+ },
+ "rows": {
+  "finetune_en": 3220,
+  "pretrain": 60771,
+  "selection": 2475
+ },
+ "environment": {
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.6",
+  "tokenizers": "0.22.2",
+  "datasets": "4.8.5",
+  "numpy": "2.2.6",
+  "safetensors": "0.8.0",
+  "python": "3.10.12",
+  "gpu_driver": "NVIDIA L4, 580.196.07"
+ },
+ "exp002_code_sha256": {
+  "analyze.py": "407a4779128248c938a178b0be13df76bb69617c3c18c69baa7f139fb683a524",
+  "patched_train.py": "b8ff035c5f38563f91a63547a9000b00c0d30d4ea7f4c40061ac53506e3985d0",
+  "probe.py": "60cf39f6fa1d0f35f5b920eaaba99fb1fc73f6449856e94139a3a707c64c76ec",
+  "registry.py": "7c2fe5bb9f87eeca844984d5ab1dac0e3fa3fe8cd99bc857037f6c1fe31b47a7",
+  "run.sh": "7ff8818104d4240596783799e58e04a4fe2d5585ad61c4e38a6736abec548fa8"
+ },
+ "runs": {
+  "EXP001-MLM": {
+   "path": "~/research/runs/exp001/mlm",
+   "what": "MLM, content-word mask fixed per row",
+   "command": "exp001/train.py --arm mlm",
+   "git": "c287dc2",
+   "pretrain_seed": 42,
+   "config": {
+    "seed": 42,
+    "bs": 32,
+    "epochs": 4,
+    "max_len": 128,
+    "optimizer": "AdamW betas .9/.98 eps 1e-8 wd .01",
+    "lr_enc": 1e-05,
+    "lr_head": "auto_lr_pred formula of pretrain_x.py (same value in both arms)",
+    "schedule": "6% linear warmup, cosine to 10%",
+    "clip": 1.0,
+    "precision": "bf16 autocast",
+    "workers": 4
+   },
+   "key": "f73ec9a8a710e2153402db55de0a7382b98d73061fb701bd21c4ca0f452550bc",
+   "steps": 7596,
+   "epoch_loss": [
+    3.619281051283199,
+    3.2792983931450546,
+    3.029217171317468,
+    2.881272962056944
+   ],
+   "masked_frac": 0.0727099965217421,
+   "batch_crc": 2918543287,
+   "minutes": 29.568399202823638,
+   "vram_gb": 6.83984375,
+   "weights": {
+    "encoder/model.safetensors": {
+     "gb": 1.11,
+     "sha256": "cb2586cf1f7be51309ce28f52ba2385841360e5ba62a21d85829cfb6184277fb"
+    }
+   },
+   "finetune": {
+    "42": 48.1183,
+    "43": 51.7714,
+    "44": 48.7402,
+    "45": 46.5822,
+    "46": 46.593
+   },
+   "files": {
+    "ft/selection_s42.json": "a601449c958d67fe50f6b91391493deb524b785c4288dfeda670cec061c95654",
+    "ft/selection_s42.log": "2d7c17bfc5bbcfed85427a8f7e81c60155d33525a3dffa2238f845b8906e5c48",
+    "ft/selection_s42.preds.json": "aeaf577176c433c70c375aaeb0f19d3625f455822045da67c3f91846d497d52f",
+    "ft/selection_s43.json": "04313d17b1c716b2f101ca6d29a4d708994538a822051678f499e7296dcc616a",
+    "ft/selection_s43.log": "5e727c2eb32aeabd7ff37c39cec2ae5fd7d09608aa380dc3b86126eb8b78526b",
+    "ft/selection_s43.preds.json": "dabbf0d1496127fa1fb8f89e1b61307646c0020f5d59673e30657fa8e2347c56",
+    "ft/selection_s44.json": "b58de29fa5ef086c0376127fdb8a77fbdfccf5c242b2fa4bdce3f693b547a1ad",
+    "ft/selection_s44.log": "1723f3b581bd0dcfc4a37499502dfa7de9a981b5a3ba45f757a5e53370b7a99c",
+    "ft/selection_s44.preds.json": "6a5002df8b60cb5f67809278465e3db131e4c96d470c0217e9f0cfac0471d4ec",
+    "ft/selection_s45.json": "5eae1337bab248b428d89da4a9b3ecec0657d825bd9cf3f0d6f8695776b2e5d8",
+    "ft/selection_s45.log": "1c54ea4fbc3090f25876f6bf6885c2f893329eb05ee794141af3ffc7227f037d",
+    "ft/selection_s45.preds.json": "3cfacf4b1d5e192dc6bad0885e74fad5cf4e07f894db31663c42e62253bbcc44",
+    "ft/selection_s46.json": "4a29010de0e7c91eae1ed98e2ce7ca90e1b2b05431f27b2be97058362cd6d25f",
+    "ft/selection_s46.log": "7ca48421eceb7f70ee7fe3fd42dfbeee8b0069aedaef700e13025ef9cb4eef45",
+    "ft/selection_s46.preds.json": "eecbca6eaccbb7589bba6adb7b0b7678605163b0ddd19c22373e2d537f2ef077",
+    "metrics.jsonl": "49b6062a590181f480633db03590484b0a04c8bd079db36c8874ad9b59ffd5a9",
+    "pretrain.json": "bf853caeae63edb5b7f018111cbf875a78cc2b49d5669efdae03cc85fde76377",
+    "pretrain.log": "247f6d2b5a6c8908e65d71ff2b4e3a805494d43d5e9ed14e318ed521543259fd"
+   },
+   "status": "complete"
+  },
+  "EXP001-MCM": {
+   "path": "~/research/runs/exp001/mcm",
+   "what": "MCM (CLS latent prediction, EMA .998)",
+   "command": "exp001/train.py --arm mcm",
+   "git": "c287dc2",
+   "pretrain_seed": 42,
+   "config": {
+    "seed": 42,
+    "bs": 32,
+    "epochs": 4,
+    "max_len": 128,
+    "optimizer": "AdamW betas .9/.98 eps 1e-8 wd .01",
+    "lr_enc": 1e-05,
+    "lr_head": "auto_lr_pred formula of pretrain_x.py (same value in both arms)",
+    "schedule": "6% linear warmup, cosine to 10%",
+    "clip": 1.0,
+    "precision": "bf16 autocast",
+    "workers": 4
+   },
+   "key": "7918baa450401790ae76e2e95a4abf1dd09aa6cf2d158f237cc7b55b0a35237e",
+   "steps": 7596,
+   "epoch_loss": [
+    65.34125237520774,
+    120.15237752784861,
+    95.3593739293135,
+    78.14273803293109
+   ],
+   "masked_frac": 0.0727099965217421,
+   "batch_crc": 2918543287,
+   "minutes": 44.8574627439181,
+   "vram_gb": 8.728515625,
+   "weights": {
+    "encoder/model.safetensors": {
+     "gb": 1.11,
+     "sha256": "773ccb4106c33b98525190ccc6407c52c3e9d138f37d64f268fbd8c2d3caa83c"
+    }
+   },
+   "finetune": {
+    "42": 52.1634,
+    "43": 54.6754,
+    "44": 53.5247,
+    "45": 50.4463,
+    "46": 47.92
+   },
+   "files": {
+    "ft/selection_s42.json": "379b7b7185bd6908122159fe5b6c2997f77cd8373f91b05a2b817e3122a83755",
+    "ft/selection_s42.log": "6545dd79202d16879b9d71ee202f8f7cdbc04bd5e0bbd5725e5ce028b2c82303",
+    "ft/selection_s42.preds.json": "91cb16be21237597866e3d0a743ef355e5b219ecec16eefef73fdd9cbc0b5003",
+    "ft/selection_s43.json": "6a3eea9f35ae14d79928bcdb36f2606870de37a4f93f6035538a03c504dc0bf8",
+    "ft/selection_s43.log": "8ca5a5aad5bf575122f40f86ad1a62492e5087135651fb01aa5b95996afa7c0e",
+    "ft/selection_s43.preds.json": "a9eeee0dd87cc2b955f69eaf2686a14ed774358f22afd685cb646cd3be32f34f",
+    "ft/selection_s44.json": "3e89b436df7d3493751ad33b8359f71e1b060e6450d44b985542f4c6ddb24532",
+    "ft/selection_s44.log": "d020bf4affb938e4d0f59911da67007a08626bdb202c00e0a4e093e13ba2375f",
+    "ft/selection_s44.preds.json": "93b0861b3e177e3a3e07e0f1bcd54c52cfe9b24f25b1fbdc9d1d40e981c63e29",
+    "ft/selection_s45.json": "c8d8c79a495848f7c699ce1beaba5ec1805f7cf065eb33c545eb5f8750e4f26d",
+    "ft/selection_s45.log": "1ce8dc1c6b82f7205e0cdd4cd9dfd6b0c96a42ee33593ffa5ffe5b2a62ce18f8",
+    "ft/selection_s45.preds.json": "a484848252c45cd547e5606547db5a6c479a65f6027d0781f0d495c2c12d61de",
+    "ft/selection_s46.json": "b53ca3de766c2e081031da0bad66b2625204673078802ff0eb992afb0994d62c",
+    "ft/selection_s46.log": "fc3de0b05de9f3aa8efb8747b7bc013243b38f5bd53c7a1c7e91f9f66124be01",
+    "ft/selection_s46.preds.json": "d67204042c6cf7522b385648726909b6331c5afd45cb35bc00919b3f6e53c351",
+    "metrics.jsonl": "40e4878932d05fc36bb04a8315ccb67629e422d83aed03366ee634fa70942e66",
+    "pretrain.json": "55f5565409f2acef7b48752cfec966cfed183ad0ab2b08859ef84658e52fcb22",
+    "pretrain.log": "99a4ffaecd7b027d66b09481e231c7841772375f46af9e787a639c1e20e53e11"
+   },
+   "status": "complete"
+  },
+  "EXP002-A": {
+   "path": "~/research/runs/exp002/base",
+   "what": "Plain XLM-R, no continued pretraining",
+   "command": "exp001/evaluate.py --encoder base",
+   "git": "c287dc2 + exp002/",
+   "pretrain_seed": null,
+   "config": null,
+   "weights": {},
+   "finetune": {
+    "42": 44.9186,
+    "43": 50.9947,
+    "44": 47.6909,
+    "45": 44.1714,
+    "46": 45.8249
+   },
+   "files": {
+    "ft/selection_s42.json": "9f98ee56093587fa7174b3585a6291e3e17d8fe1eabdf53e9bee68ec3fbf3d1e",
+    "ft/selection_s42.log": "e54a31a824e3094398c3e8e33eb6fdd465d7f21a8bfbed6fb78bf9a51b3baa7f",
+    "ft/selection_s42.preds.json": "ca23cd3bfe62a51fbb472f47a0ae43918abfd3b27981b62034fb2df486251b25",
+    "ft/selection_s43.json": "93c85596528385b89a23e4dc4392ba096985990b8be1233bba147af178dd9d32",
+    "ft/selection_s43.log": "b91391c8ca2a8b446519472b8a3f73cccb2f25388518d2bc4244f64bc49c491a",
+    "ft/selection_s43.preds.json": "81f1194a2959d5de79cf5071284a6becea03246ec420463ff1852287e925d4ac",
+    "ft/selection_s44.json": "adc8c178c50d65e93931ebc5df2d8edec9c7c8b357515f4a1183b014ebbc5dad",
+    "ft/selection_s44.log": "57fcf1113ab34e440a82de160c813213d97d0531c9febbdf483f73c5f279ba10",
+    "ft/selection_s44.preds.json": "fdeb687cd62b26516ff7eb86fa14a79d581e32bc58f96e105e1f19465238ce58",
+    "ft/selection_s45.json": "9ae21a4b769d3060faedda1a393c3b9f39ceb83439d8e7c9ea8d954ef3f78c26",
+    "ft/selection_s45.log": "7badb17bd5ab87304b2316f87a05d1f2e1a1f2d449fee7266e1da89bcdbcc1d0",
+    "ft/selection_s45.preds.json": "3e43ac9989bca8ff02625125e624863657f9f366ff7584169166e321a1577805",
+    "ft/selection_s46.json": "36d6b635b44b43f1c12735fb7971edca51ed39999c1084d0d57e5e177c582557",
+    "ft/selection_s46.log": "8260e0ad390535b504dbf3c697efc76511e16dfed925aeee771f30511f7bd241",
+    "ft/selection_s46.preds.json": "e6e4bead269210fadf9c1d1ee18dc0556547823c68591b2072a9ce2608b4b021"
+   },
+   "status": "complete"
+  },
+  "EXP002-B": {
+   "path": "~/research/runs/exp002/mlm15dyn",
+   "what": "Standard MLM, random 15% redrawn every epoch",
+   "command": "exp002/patched_train.py --variant mlm15dyn",
+   "git": "c287dc2 + exp002/",
+   "pretrain_seed": 42,
+   "config": {
+    "seed": 42,
+    "bs": 32,
+    "epochs": 4,
+    "max_len": 128,
+    "optimizer": "AdamW betas .9/.98 eps 1e-8 wd .01",
+    "lr_enc": 1e-05,
+    "lr_head": "auto_lr_pred formula of pretrain_x.py (same value in both arms)",
+    "schedule": "6% linear warmup, cosine to 10%",
+    "clip": 1.0,
+    "precision": "bf16 autocast",
+    "workers": 4
+   },
+   "weights": {},
+   "finetune": {},
+   "files": {
+    "metrics.jsonl": "36afe3056ff2b3c0d4b29b54ab6ed5b30a1967858860a7c936a3d11a4b40e220",
+    "pretrain.log": "2184b2d547c566f9084ce65d630fd95e9dd31234598aff284757285e8871ad22"
+   },
+   "status": "incomplete"
+  },
+  "EXP002-D (diagnostic)": {
+   "path": "~/research/runs/exp002/mcm_probe",
+   "what": "MCM unchanged, instrumented, stopped at step 4000; no downstream result",
+   "command": "exp002/patched_train.py --variant mcm_probe --stop-after 4000",
+   "git": "c287dc2 + exp002/",
+   "pretrain_seed": 42,
+   "config": {
+    "seed": 42,
+    "bs": 32,
+    "epochs": 4,
+    "max_len": 128,
+    "optimizer": "AdamW betas .9/.98 eps 1e-8 wd .01",
+    "lr_enc": 1e-05,
+    "lr_head": "auto_lr_pred formula of pretrain_x.py (same value in both arms)",
+    "schedule": "6% linear warmup, cosine to 10%",
+    "clip": 1.0,
+    "precision": "bf16 autocast",
+    "workers": 4
+   },
+   "weights": {},
+   "finetune": {},
+   "files": {},
+   "status": "incomplete"
+  }
+ },
+ "locked_test_files_found": []
+}
