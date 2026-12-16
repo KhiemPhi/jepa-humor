@@ -1,6 +1,6 @@
 # Experiment 002: baselines and MCM stability
 
-**Status, 2026-12-16: partial.** Plain XLM-R is scored. Standard 15% MLM and the instrumented MCM run are still running, so the files in `reports/exp002_*` cover three arms only.
+**Status, 2026-12-16: complete.** All four arms are scored and the instrumented MCM run reached step 4,000. Findings: [`baseline analysis`](../reports/exp002_baseline_analysis.md), [`stability audit`](../reports/mcm_stability_audit.md).
 
 | File | What it does |
 |---|---|
