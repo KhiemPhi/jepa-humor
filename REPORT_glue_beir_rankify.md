@@ -632,3 +632,176 @@ Each row is one pretraining run on a subset of the three pairs. The recipe is th
 - JEPA-cls beats MLM in 12 of 14 subset × mask cells. The margin is largest when zh→vi is absent (+1.2 to +4.2).
 
 Code: `experiment/master_xlm/sinoxenic/`. Subset results: `results/mk_{jcls,mlm}_{randx,cogx}_{vi,de,fr,vi_de,vi_fr,de_fr}/mlqa_s*.json`. Per-seed results: `results/{multi_mlm_cogx_lr1e5, multi_mlm_randx_lr1e5, me_jcls_cogx_rd_ema999, mi_jcls_randx_rd_ema999}/mlqa_s*.json`.
+
+## 15. XTREME — best arm per benchmark (2026-11-30)
+
+### 15.1 MLQA and XQuAD — cognate-pair pretraining, best dataset (one-way)
+
+Setup:
+- Model: xlm-roberta-base, continued pretraining for 2 epochs, lr 1e-5, on 142,352 parallel pairs `A </s></s> B` built from SQuAD v1.1 train plus the official XTREME SQuAD translate-train.
+- Rows by direction:
+  - en→de: 16,508
+  - en→es: 48,574
+  - de↔es: 609 each way
+  - vi↔zh: 38,026 each way
+- Each row has at least 2 cognates.
+- The first language listed is the visible side A; the masked side B is the second.
+- One-way means English is always the visible side. de↔es and vi↔zh keep both directions.
+- Cognates:
+  - European pairs: MUSE dictionary pairs with edit similarity ≥ 0.6, both words at least 4 letters.
+  - vi–zh: Sino-Vietnamese readings from Unihan.
+- Masks (side B only):
+  - **cognate**: every cognate in side B.
+  - **random**: spans with the same number and lengths, never overlapping a cognate.
+- Objectives:
+  - **JEPA**: the clean pair goes to the encoder and the masked pair to the EMA target (0.999, eval mode). Loss on CLS only: inv_weight 768000, knn 0.01, std 0.01, cov 0.004.
+  - **MLM**: TLM-style on the same pair.
+- Evaluation: fine-tune on English SQuAD (lr 3e-5, 3 epochs), then zero-shot.
+  - MLQA: 7 languages, (F1+EM)/2.
+  - XQuAD: 11 languages, (F1+EM)/2.
+  - G-XLT: MLQA F1 averaged over all 49 context × question language pairs.
+- Fine-tune seeds 42–46, median.
+
+| Arm | MLQA | XQuAD | G-XLT |
+|---|---|---|---|
+| JEPA, cognate mask | **58.59** | **67.58** | **54.94** |
+| JEPA, random mask | 57.97 | 67.13 | 54.15 |
+| MLM, cognate mask | 57.49 | 66.37 | 51.38 |
+| MLM, random mask | 57.89 | 66.39 | 52.34 |
+| JEPA cognate − best other arm | +0.62 | +0.45 | +0.79 |
+
+- JEPA beats MLM with either mask: MLQA +0.1 to +1.1, XQuAD +0.7 to +1.2, G-XLT +1.8 to +3.6.
+- The cognate mask adds less than 1 point over the random mask. No metric reaches the +1 bar over all three other arms.
+- Under a CLS-only target, JEPA spreads sentence CLS vectors about 300× apart compared with XLM-R. This happens with either mask.
+- The part that depends on which tokens were masked is under 1% of that spread, which is why cognate ≈ random.
+
+### 15.2 Tatoeba and BUCC — cross-view JEPA, best arm
+
+Setup:
+- JEPA:
+  - The context encoder reads the X sentence alone; the EMA target reads its English translation alone. No masking.
+  - Loss on CLS: knn 150, EMA 0.9999, dropout off.
+- Matched MLM twin: TLM on the same X–English pairs.
+- Data: OPUS-100 X→English pairs, 2 epochs, lr 1e-5.
+- Embedding: mean-pool of layer 7, cosine similarity. No fine-tuning.
+- Scores:
+  - Tatoeba: 36 languages, xx→en nearest-neighbour accuracy.
+  - BUCC: de/fr/ru/zh–en, margin-ratio mining (k=4), F1.
+
+| Arm | Tatoeba | BUCC |
+|---|---|---|
+| JEPA cross-view (full data) | **79.91** | **71.14** |
+| MLM twin (same data) | 76.12 | 69.43 |
+| JEPA − MLM | **+3.79** | **+1.71** |
+| XLM-R base, no continued pretraining | 55.48 | — |
+
+- A shorter run on 180k pairs gives JEPA 78.86 / 71.48 against its MLM twin 75.86 / 68.12 (+3.00 / +3.36).
+- The QA cognate-pair JEPA recipe of 15.1 hurts retrieval (Tatoeba 46.89 vs MLM 73.87), so each benchmark uses its own best recipe.
+
+Code and results: `experiment/jcls_tasks/xtreme/` (`run_X1.py`, `SUMMARY.md`, `results/<arm>/`).
+
+## 16. XTREME — all tasks, MCM against the baselines (updated 2026-12-15)
+
+Pass check, per task:
+- MLM ≥ base − 0.5.
+- MCM ≥ MLM + 0.9, where "MLM random" is the standard 15% MLM on the same rows and epochs.
+- With a mask: the MCM-mask arm is the highest of the 2×2 and ≥ MCM random + 0.9.
+
+Setup and scores:
+- xlm-roberta-base, continued pretraining on each task's own pretraining rows (task languages only), then the fixed XTREME fine-tune. Every pretrained arm in a column uses the same row text; only the objective, the mask and (for "MLM 2× steps") the number of steps change.
+- Scores are medians over fine-tune seeds 42–46 (5 seeds in every cell unless marked); Tatoeba/BUCC are single zero-shot evals.
+- MLQA and XQuAD are F1 on the cognate-pair rows.
+
+### 16.1 All arms (rows) × tasks (columns)
+
+| Model | PAWS-X | TyDiQA | MLQA | XQuAD | PAN-X | XNLI | UD-POS | Tatoeba | BUCC |
+|---|---|---|---|---|---|---|---|---|---|
+| Base (xlm-roberta-base) | 85.01 | 50.56 | 65.88 | 73.70 | 60.45 | 73.84 | 72.84 | 55.48 | 58.44 |
+| MLM random (15%) | 85.18 | 52.49 | 66.79 | 74.43 | 60.06 | 74.41 | 72.31 | 71.64 | 62.99 |
+| MLM random, 2× steps | 85.51 | 53.25 | 66.81 | 74.53 | 60.62 | 74.80 | 72.52 | 72.25 | 63.95 |
+| MLM with the task mask | 84.86 | 53.42 | 66.39 | 74.09 | 60.07 | **75.12** (3 seeds) | — | — | — |
+| MCM random | 85.48 | 54.55 | 66.72 | 74.93 | 59.19 | — | 72.74 | 77.57 | 70.77 |
+| MCM with the task mask | **86.78** | **55.05** | **67.74** | **75.62** | **60.87** | 74.19 | 72.74 | 77.57 | 70.77 |
+| MCM, no teacher mask | 85.05 | 53.17 | 67.12 | 74.43 | 60.08 | — | **73.35** | **78.86** | **71.48** |
+| Contrastive | 85.08 | 54.38 | 66.74 | 74.51 | 60.10 | 73.99 | 72.81 | 77.51 | 68.09 |
+| Contrastive + MLM | 85.41 | 51.27 | 67.53 | 75.20 | 60.36 | 74.50 | 73.03 | 75.92 | 64.91 |
+| Token-target twin (not MCM) | 83.83 | 50.11 | 65.18 | 72.78 | 57.63 | 74.94 | 72.75 | 25.02 | 20.82 |
+| *Best MCM − best baseline* | *+1.27* | *+0.67* | *+0.21* | *+0.42* | *+0.25* | *−0.93* | *+0.32* | *+1.35* | *+3.39* |
+
+Row and column notes:
+- **Task mask:** PAWS-X shared-word O (EMA .999); TyDiQA content-word crand (EMA .998); MLQA cognate one-way (EMA .998); XQuAD cognate one-way (EMA .999 arms); PAN-X entity-keep K (EMA .9999); XNLI X-side 15% with the EN pair visible (XE, EMA .9999).
+- **MCM is the CLS-target method throughout.** On XNLI the CLS arm with the XE mask is j_xn_cls; no CLS-target MCM random or no-teacher-mask arm was run on these rows (the earlier XNLI random / no-mask arms used a token target), so those cells are empty. The XNLI token-target XE arm (74.94, the earlier "MCM mask" in 16.1 of the 2026-12-07 version) is in the token-twin row.
+- **UD-POS, Tatoeba and BUCC have no task mask,** so their "MCM with the task mask" and "MCM random" cells use MLM's standard random 15% mask on the teacher view; the no-teacher-mask arm is the MCM winner there. The UD-POS MLM random row is the 4-epoch MLM (the 6-epoch MLM scores 72.44).
+- **Tatoeba/BUCC** use the 180k-row arms, mean-pooled layer 7. With the CLS vector at layer 12, contrastive is far ahead (89.49 / 75.22 vs MCM 76.18 / 48.29 for the no-mask arm). On the full data, MCM scores 79.91 / 71.14 vs MLM 74.50 / 63.61.
+- **Best baseline per task (for the last row):** PAWS-X MLM 2× steps; TyDiQA contrastive; MLQA and XQuAD contrastive + MLM; PAN-X MLM 2× steps; XNLI MLM with the XE mask (3 seeds; against the best 5-seed baseline, MLM 2× steps 74.80, MCM is −0.61); UD-POS contrastive + MLM; Tatoeba/BUCC contrastive (mean-pooled).
+- **Contrastive** = translation-ranking loss (X pair vs EN pair CLS); **contrastive + MLM** adds MLM on the same rows.
+- **Token-target twin:** the same rows and mask with a token-level target instead of CLS. Except on XNLI (its tuned XE token recipe), the twins use one generic token recipe without the cross-view setup, so they change both the target and the view. A PAWS-X token twin with the kNN weight rebalanced to the token recipe's 0.01 scores 81.88, with 2 of 5 fine-tunes collapsing.
+- **TyDiQA contrastive:** seed 44 crashed (CUDA OOM) and was re-run on 2026-12-15 from a rebuild of the same seed-42 recipe.
+- **PAN-X:** the read is noisy. Test averages jump ±1 between fine-tune checkpoints, and the checkpoint-mean edge over MLM15 is about +0.5.
+
+**Pass check (unchanged definition):**
+- Pass: PAWS-X (MCM mask − MLM +1.60, − MCM random +1.30), MLQA (+0.95 / +1.02), UD-POS (MCM no mask − MLM 6 ep +0.91), Tatoeba, BUCC.
+- Close: XQuAD (mask gap +0.69), PAN-X (MLM gap +0.80).
+- Fail: TyDiQA (mask gap +0.50; MCM mask beats MLM by +2.56), XNLI (MCM 74.19 < MLM15 74.41).
+
+**Against the full baseline set:** MCM's best arm is the highest on 8 of 9 columns, but only PAWS-X (+1.27), Tatoeba (+1.35) and BUCC (+3.39) clear +0.9 over the best baseline. MLQA's margin over contrastive + MLM is +0.21.
+
+Source: `experiment/jcls_tasks/xtreme/SUMMARY.md`, `results/<arm>/` and `why/res/<arm>/`; table script `experiment/jcls_tasks/xtreme/why/base_summary.py`.
+
+### 16.2 Sources, configs and fairness check
+
+Every cell above was recomputed from `experiment/jcls_tasks/xtreme/results/<arm>/<task>_s42..46.json` by `experiment/jcls_tasks/xtreme/diag/report_audit.py`. The script also prints each arm's per-seed scores and pretrain config.
+
+**Common to every arm:**
+- xlm-roberta-base init.
+- bs 32, max_len 128, lr 1e-5, pretrain seed 42.
+- Same fine-tune recipe and seeds within each task.
+
+**Objective-specific settings:**
+- MLM: BERT 80/10/10.
+- MCM: inv 768000, std 0.01, cov 0.004, target_eval 1.
+
+| Task | Cell | Arm | Data (rows) | Objective / mask | Epochs (steps) | EMA / kNN |
+|---|---|---|---|---|---|---|
+| PAWS-X | MLM15 | xt_mlm_pw15 | pawsx pairs | mlm rand15 | 2 | — |
+| | MLM mask | xt_mlm_pwO | pawsx_O | mlm, O mask | 2 | — |
+| | MCM rand | xt_pwRE3_te | pawsx_R | jcls xview, random mask | 2 (11,250) | .999 / 600 |
+| | MCM mask | xt_pwOE3_te | pawsx_O | jcls xview, O mask (72% masked) | 2 (11,250) | .999 / 600 |
+| TyDiQA | MLM15 | xt_mlm_tyR15 | tydiqa_qovC | mlm rand15 | 4 (8,540) | — |
+| | MLM mask | xt_mlm_tyC4 | tydiqa_qovC | mlm crand | 4 | — |
+| | MCM rand | xt_qarx_tyC4m8_te | tydiqa_qovC | jcls randx (6.1% masked) | 4 (8,540) | .998 / 0.01 |
+| | MCM mask | xt_qa_tyC4m8_te | tydiqa_qovC | jcls crand (7.3% masked) | 4 (8,540) | .998 / 0.01 |
+| MLQA / XQuAD | MLM15 | xt_mlm_cpoR15 | mlqa_pairs_dense_1way | mlm rand15 | 2 (8,896) | — |
+| | MLM mask | xt_mlm_cpo_mq | same | mlm cogx | 2 (8,896) | — |
+| | MCM rand (XQuAD) | xt_qarx_cpo_te | same | jcls randx | 2 (8,896) | .999 / 0.01 |
+| | MCM mask (XQuAD) | xt_qa_cpo_te | same | jcls cogx | 2 (8,896) | .999 / 0.01 |
+| | MCM rand (MLQA) | xt_qarx_cpo998_te | same | jcls randx | 2 (8,896) | .998 / 0.01 |
+| | MCM mask (MLQA) | xt_qa_cpo998_te | same | jcls cogx | 2 (8,896) | .998 / 0.01 |
+| PAN-X | MLM15 | xt_mlm_px15 | panx_E | mlm rand15 | 2 (10,544) | — |
+| | MLM mask | xt_mlm_pxK | panx_K | mlm K | 2 (10,544) | — |
+| | MCM rand | xt_pxKR95_te | panx_KR | jcls xview, random | 2 (10,544) | .99995 / 600 |
+| | MCM mask | xt_pxK95_te | panx_K | jcls xview, K | 2 (10,544) | .99995 / 600 |
+| XNLI | MLM15 | xt_mlm_xn15 | task_pairs/xnli (180,012) | mlm rand15, both sides | 2 (11,250) | — |
+| | MLM mask | xt_mlm_xnXE | same | mlm, `--mlm_side xm` (X 15%, EN visible) | 2 (11,250) | — |
+| | MCM mask | j_xn_cls | same | jcls, `--mlm_side xm` (CLS target) | 2 (11,250) | .9999 / 0.01 |
+| | Token twin | x_xn_mask (= xt_jtokXE_xn re-pretrained) | same | jtok, `--mlm_side xm` | 2 (11,250) | .9999 / 0.01 |
+| UD-POS | MLM15 | xt_mlm_udR15e6 | udpos_S (172,601) | mlm rand15 | **6 (32,358)** | — |
+| | MCM | xt_xvCk600e4E5_te | udpos_S | jcls xview, no mask | **4 (21,572)** | .99995 / 600 |
+| Tatoeba / BUCC | MLM15 | xt_mlm_x2enR15 | xtreme_x2en (OPUS) | mlm rand15 | 2 (41,534) | — |
+| | MCM | xt_xv_ema9999_knn150 | same | jcls xview, no mask | 2 (41,534) | .9999 / 150 |
+
+**Where the configs live:**
+- Configs with a step count come from the checkpoint's `pretrain.json`.
+- The deleted arms are xt_mlm_pw15, xt_mlm_pwO, xt_pwRE3_te, xt_mlm_tyC4, xt_qarx_tyS4m8_te, xt_mlm_udR15e6, xt_mlm_xnXE and xt_jtokXE_xn.
+- Their commands are in `run_X1.py` (lines 874, 888, 1566, 1584–1585, 1649) and `h193.sh` (lines 8–9, the J/M arg strings).
+
+**Fairness check:**
+- **Matched in every 2×2:** rows, epochs/steps, lr, batch, length and pretrain seed are the same, and only the objective and the mask change. Where the mask arm and the random arm use different row files (O/R, K/KR, qovC/qovS), the sentences are the same and only the mask placement differs.
+- **UD-POS is not step-matched.** The MLM got 6 epochs against MCM's 4, which favours the MLM. The 4-epoch MLM scores 72.31, so the MCM margin grows to +1.04 at equal steps.
+- **PAN-X MLM15 was trained on the panx_E row file, while the other PAN-X arms use panx_K.** Checked 2026-12-15: the two files hold the same 168,706 rows with identical text and differ only in the mask spans, so MLM saw the same data.
+- **MCM-only hyperparameters were tuned per task, while the MLM keeps its defaults.**
+  - The tuned settings are EMA and the kNN weight.
+  - TyDiQA's EMA .998 was picked by sweeping both MCM arms (.9999–.99), with the random arm on the qovS file. The mask-vs-random gap held only at .998–.999; on the same rows (qovC) it is +0.50 at .998.
+  - This favours MCM and should be stated in the paper.
+- **The XNLI MLM-with-XE-mask cell has 3 seeds, not 5.** Every other cell has 5.
+- **Tatoeba/BUCC are single zero-shot evals,** with no fine-tune seeds.

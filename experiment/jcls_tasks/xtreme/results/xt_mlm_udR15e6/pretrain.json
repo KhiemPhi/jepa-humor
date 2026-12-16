@@ -1,0 +1,72 @@
+{
+ "args": {
+  "obj": "mlm",
+  "mask": "rand15",
+  "data": "/tmp/tudao/jcls_tasks/task_cog/udpos_S/xtreme_cog.jsonl",
+  "init": "FacebookAI/xlm-roberta-base",
+  "out": "/tmp/tudao/jcls_tasks/ck_xtreme/xt_mlm_udR15e6",
+  "lr": 1e-05,
+  "epochs": 6,
+  "bs": 32,
+  "max_len": 128,
+  "knn": 0.1,
+  "max_rows": 0,
+  "seed": 42,
+  "target_center": 0.0,
+  "target_avg_layers": 0,
+  "ctx_layer": -1,
+  "target_layer": -1,
+  "predictor": "transformer",
+  "inv_weight": 1.0,
+  "std_weight": 0.1,
+  "cov_weight": 0.04,
+  "log_parts": 0,
+  "dyn_mask": 0,
+  "cog_keep": 1.0,
+  "extra_x": 0.0,
+  "target_num_masks": 1,
+  "target_pool": "cls",
+  "save_fracs": "",
+  "pred_warmup": 0,
+  "xview": 0,
+  "xview_mask": 1,
+  "xview_randx": 0,
+  "xview_swap": 0.0,
+  "target_eval": 0,
+  "enc_dropout": -1,
+  "pred_dropout": -1,
+  "save_target": 0,
+  "pair_rows": 0,
+  "emb_lr_mult": 1.0,
+  "ema_const": 0.0
+ },
+ "epochs": [
+  {
+   "epoch": 0,
+   "loss": 1.671411125100258
+  },
+  {
+   "epoch": 1,
+   "loss": 1.3891649102978996
+  },
+  {
+   "epoch": 2,
+   "loss": 1.219980311365002
+  },
+  {
+   "epoch": 3,
+   "loss": 1.0957937036576528
+  },
+  {
+   "epoch": 4,
+   "loss": 1.0121384055146299
+  },
+  {
+   "epoch": 5,
+   "loss": 0.9617259854866317
+  }
+ ],
+ "masked_frac": 0.13478213293577293,
+ "steps": 32358,
+ "minutes": 56.11300607522329
+}

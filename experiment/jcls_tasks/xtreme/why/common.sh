@@ -17,10 +17,10 @@ args() { $PY - "$@" <<'PYE'
 import json, sys
 a = json.load(open(sys.argv[1]))["args"]
 for kv in sys.argv[2:]: k, v = kv.split("=", 1); a[k] = v
-print(" ".join(f"--{k} {v}" if v != "" else f"--{k} ''" for k, v in a.items()))
+print(" ".join(f"--{k} {v}" if v != "" else f"--{k} ''" for k, v in a.items() if v is not None))
 PYE
 }
 # pretrain <gpu> <log> <pretrain.json> key=value ...   (seed 42 comes from the saved args)
-pretrain() { g=$1; lg=$2; shift 2; A=$(args "$@"); ( cd $S && eval CUDA_VISIBLE_DEVICES=$g env PYTHONPATH=$S/src timeout 4h $PY -u pretrain_x.py $A > $lg 2>&1 < /dev/null ); }
+pretrain() { g=$1; lg=$2; shift 2; A=$(args "$@"); ( cd $S && eval CUDA_VISIBLE_DEVICES=$g env PYTHONPATH=$S/src timeout ${PT_TIMEOUT:-4h} $PY -u pretrain_x.py $A > $lg 2>&1 < /dev/null ); }
 # rmck <dir> <note>: delete one of OUR checkpoints and log it (never anything outside $CK)
 rmck() { case "$1" in $CK/*) [ -d "$1" ] && rm -rf "$1" && echo "$(TZ=America/New_York date '+%F %H:%M') deleted own ${1#/tmp/tudao/jcls_tasks/} ($2)" >> $X/logs/ck_cleanup.log;; *) echo "refusing to delete $1 (outside $CK)";; esac; }

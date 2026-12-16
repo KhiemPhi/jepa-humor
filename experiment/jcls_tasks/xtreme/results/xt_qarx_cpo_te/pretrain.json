@@ -1,0 +1,52 @@
+{
+ "args": {
+  "obj": "jcls",
+  "mask": "randx",
+  "data": "/tmp/tudao/jcls_tasks/task_cog/mlqa_pairs_dense_1way/xtreme_cog.jsonl",
+  "init": "FacebookAI/xlm-roberta-base",
+  "out": "/tmp/tudao/jcls_tasks/ck_xtreme/xt_qarx_cpo_te",
+  "lr": 1e-05,
+  "epochs": 2,
+  "bs": 32,
+  "max_len": 128,
+  "knn": 0.01,
+  "max_rows": 0,
+  "seed": 42,
+  "target_center": 0.0,
+  "target_avg_layers": 0,
+  "target_layer": -1,
+  "predictor": "transformer",
+  "inv_weight": 768000.0,
+  "std_weight": 0.01,
+  "cov_weight": 0.004,
+  "dyn_mask": 0,
+  "cog_keep": 1.0,
+  "extra_x": 0.0,
+  "target_num_masks": 1,
+  "target_pool": "cls",
+  "save_fracs": "",
+  "pred_warmup": 0,
+  "xview": 0,
+  "xview_mask": 1,
+  "xview_swap": 0.0,
+  "target_eval": 1,
+  "enc_dropout": -1,
+  "pred_dropout": -1,
+  "save_target": 0,
+  "pair_rows": 0,
+  "ema_const": 0.999
+ },
+ "epochs": [
+  {
+   "epoch": 0,
+   "loss": 36.65450777705732
+  },
+  {
+   "epoch": 1,
+   "loss": 76.07063092001908
+  }
+ ],
+ "masked_frac": 0.07275506103792363,
+ "steps": 8896,
+ "minutes": 70.66093697150548
+}

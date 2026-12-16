@@ -22,7 +22,7 @@ from jepa_humor.jepa import JEPA, MLMJEPA
 from jepa_humor.train_ssl import build_optimizer_and_scheduler
 
 p = argparse.ArgumentParser()
-p.add_argument("--obj", required=True, choices=["jtok", "jcls", "mlm"])
+p.add_argument("--obj", required=True, choices=["jtok", "jcls", "mlm", "ctr"])   # 2026-12-14 gated: + "ctr" = contrastive translation-ranking baseline (needs --xview 1 --xview_mask 0); others unchanged
 p.add_argument("--mask", required=True, choices=["rand15", "randx", "cogx", "cogzh", "cograndx", "cogeither", "cogboth", "randboth", "randzh", "xside15"])   # 2026-12-10 gated: xside15 = XNLI XE recipe on single-sentence rows (new choice; others unchanged)   # 2026-11-21 gated: cograndx = cogx UNION randx (new choice; others unchanged)
 p.add_argument("--data", required=True)
 p.add_argument("--init", default="FacebookAI/xlm-roberta-base")
@@ -55,6 +55,7 @@ p.add_argument("--pred_warmup", type=int, default=0)   # 2026-11-27 gated (XTREM
 p.add_argument("--xview", type=int, default=0)   # 2026-11-28 gated (XTREME; = jcls_tasks pretrain_t4 --xview, the XNLI x2en recipe): 1 = jcls context = the zh-side sentence ALONE (clean),
                                                   # target = EMA CLS of the x-side sentence ALONE (translation view), so separately-encoded sentences are aligned (what Tatoeba/BUCC test); 0 = unchanged (concatenated pair)
 p.add_argument("--xview_mask", type=int, default=1)   # with --xview: 1 = mask the target sentence per --mask (cogx = its aligned/cognate words); 0 = clean target
+p.add_argument("--xview_r15", type=int, default=0)   # 2026-12-14 gated (WHY baselines, user: tasks with no section-16 mask use MLM's standard masking): 1 = with --xview --xview_mask 1 --mask rand15, mask a random 15% of the target view's tokens (as MLM15 picks them); 0 = unchanged (rand15 under xview = clean target)
 p.add_argument("--xview_randx", type=int, default=0)   # 2026-12-03 gated (UD-POS H98): 1 = with --xview --xview_mask 1 --mask randx, mask word-count-matched random English words (random_matched_spans) in the target; 0 = unchanged (randx under xview = clean target)
 p.add_argument("--xview_swap", type=float, default=0.0)   # 2026-11-28 gated: with --xview --xview_mask 0, prob. of reversing the pair direction (context = x sentence, target = zh sentence); 0 = unchanged
 p.add_argument("--target_eval", type=int, default=0)   # 2026-11-28 gated (ported from jcls_tasks/pretrain_t4.py): 1 = EMA target encoder in eval mode (no dropout in the target); 0 = unchanged
@@ -92,6 +93,8 @@ p.add_argument("--jtok_dir", default="")   # 2026-12-07 gated (XNLI H216, user):
 p.add_argument("--save_head", type=int, default=0)   # 2026-12-10 gated DIAG (MLM report, XNLI masked-word test): 1 = with --obj mlm also save the trained MLM head (transform + bias; decoder is tied to the saved word embeddings) to out/mlm_head.pt; 0 = unchanged
 p.add_argument("--knn_lowmem", type=int, default=0)   # 2026-12-07 gated (XNLI H210): 1 = memory-light exact pairwise Mahalanobis in the kNN term (needed when ~1.7k tokens are masked per batch); 0 = unchanged
 p.add_argument("--mix_randx", type=float, default=0.0)   # 2026-12-14 gated (WHY test G, dose-response): with --mask cogx (no xview/pair_rows), each row (fixed per row, rng [seed, i, 301]) uses the randx spans instead of its stored x_spans with this prob.; 0 = unchanged
+p.add_argument("--ctr_tau", type=float, default=0.05)   # 2026-12-14 (--obj ctr only): InfoNCE temperature
+p.add_argument("--ctr_mlm", type=float, default=0.0)   # 2026-12-14 (--obj ctr only): > 0 = add this x MLM (15%, BERT 80/10/10, dynamic) on the concat X </s></s> EN row (InfoXLM-style); 0 = contrastive only
 p.add_argument("--log_tsig", type=int, default=0)   # 2026-12-14 gated DIAG (WHY test H): N > 0 = every N steps print teacher-signal stats on a fixed 64-row probe batch (no effect on training); 0 = unchanged
 a = p.parse_args()
 assert a.mix_randx == 0 or (a.mask == "cogx" and not a.xview and not a.pair_rows and a.cog_keep >= 1.0), "--mix_randx needs --mask cogx (no xview/pair_rows/cog_keep)"
@@ -114,7 +117,10 @@ from gpu_gate import wait_for_gpu; wait_for_gpu()   # 2026-11-19: wait for room 
 BASE = "FacebookAI/xlm-roberta-base"
 tok = AutoTokenizer.from_pretrained(BASE)
 rows = [json.loads(l) for l in open(a.data)]
-assert not a.xview or a.obj == "jcls", "--xview is jcls only"
+assert not a.xview or a.obj in ("jcls", "ctr"), "--xview is jcls/ctr only"
+assert not a.xview_r15 or (a.xview and a.xview_mask and a.mask == "rand15"), "--xview_r15 needs --xview 1 --xview_mask 1 --mask rand15"
+assert a.obj != "ctr" or (a.xview and not a.xview_mask and not a.log_tsig and not a.grad_share and (not a.pair_rows or not (a.pair_mask or a.pair_cs or a.pair_wcs or a.xview_swap
+    or a.pair_ph or a.xview_cons > 1 or a.xview_xmask))), "--obj ctr needs --xview 1 --xview_mask 0 (clean views; with --pair_rows: X pair vs English pair, no other pair options)"
 assert a.xview_swap == 0 or (a.xview and not a.xview_mask), "--xview_swap needs --xview 1 --xview_mask 0"
 assert a.pair_cs == 0 or (a.pair_rows and a.xview), "--pair_cs needs --pair_rows 1 --xview 1"
 assert a.xview_cons <= 1 or (a.pair_rows and a.xview and a.xview_swap >= 1 and not a.pair_mask and not a.pair_cs and not a.pair_wcs and "xk" in rows[0]), \
@@ -124,7 +130,7 @@ assert not a.pair_ph or (a.pair_ph in ("p2h", "h2p") and a.ph_lang in ("en", "x"
 assert not a.xm_mask or (a.xm_mask in ("nc", "hn") and a.mlm_side == "xm"), "--xm_mask nc/hn needs --mlm_side xm"   # 2026-12-09 (XNLI H269): + "hn"
 assert not a.fresh_mask or (a.pair_rows and not a.dyn_mask and not a.xview and not a.pair_mask and a.obj in ("mlm", "jtok")), "--fresh_mask needs pair-row mlm/jtok, no dyn_mask/xview/pair_mask"
 EPOCH = 0   # gated (H198): read by DS when --fresh_mask 1 (DataLoader workers are re-forked each epoch)
-assert a.xm_rate == 0.15 or (a.mlm_side == "xm" and 0 < a.xm_rate <= 1) or (a.mlm_side == "ex" and 0 < a.xm_rate <= 1), "--xm_rate needs --mlm_side xm/ex"   # 2026-12-08 (XNLI H242): xm also allows 1.0 (whole X pair masked); default unchanged
+assert a.xm_rate == 0.15 or (a.mlm_side == "xm" and 0 < a.xm_rate <= 1) or (a.mlm_side == "ex" and 0 < a.xm_rate <= 1) or (a.xm_rate == 0 and a.mlm_side == "xm" and a.obj == "jtok" and a.jtok_dir == "cm"), "--xm_rate needs --mlm_side xm/ex (0 = no masked token: 2026-12-14 WHY test F, jtok cm only)"   # 2026-12-08 (XNLI H242): xm also allows 1.0 (whole X pair masked); default unchanged
 assert a.mlm_side in ("", "en", "x", "xm", "ex", "both") and (not a.mlm_side or (a.obj in ("mlm", "jtok", "jcls") and a.pair_rows and not a.pair_mask and not a.xview)), "--mlm_side needs --obj mlm/jtok --pair_rows 1 (no pair_mask/xview)"
 assert a.xview_xmask in ("", "hn", "rand") and (not a.xview_xmask or (a.pair_rows and a.xview and a.xview_swap >= 1 and not a.pair_mask and not a.pair_cs
     and not a.pair_wcs and a.xview_cons <= 1)), "--xview_xmask hn|rand needs --pair_rows 1 --xview 1 --xview_swap 1 (no pair_mask/cs/wcs/cons)"
@@ -248,7 +254,7 @@ class DS(torch.utils.data.Dataset):
                     if len(sel) >= k_: break
                     sel.update(units[j])
                 return ids, [1 if t in sel else 0 for t in range(len(ids))]
-            sel = set(rng.choice(cand, size=min(max(1, int(round((a.xm_rate if a.mlm_side in ("xm", "ex") else 0.15) * len(cand)))), len(cand)), replace=False).tolist()) if cand else set()
+            sel = set(rng.choice(cand, size=min(max(1, int(round((a.xm_rate if a.mlm_side in ("xm", "ex") else 0.15) * len(cand)))), len(cand)), replace=False).tolist()) if cand and a.xm_rate > 0 else set()   # xm_rate 0 (gated, test F): nothing masked
             return ids, [1 if t in sel else 0 for t in range(len(ids))]
         if a.xview:   # gated: two single-sentence views
             rng = np.random.default_rng() if a.dyn_mask else np.random.default_rng([a.seed, i])
@@ -256,6 +262,9 @@ class DS(torch.utils.data.Dataset):
             et = tok(r["x"], truncation=True, max_length=a.max_len, return_offsets_mapping=True)
             xs = r["x_spans"] if a.cog_keep >= 1.0 else [sp for sp in r["x_spans"] if rng.random() < a.cog_keep]
             sel = overlap_tokens(et["offset_mapping"], et.sequence_ids(), xs, 0) if (a.xview_mask and a.mask == "cogx") else set()
+            if a.xview_r15 and a.xview_mask and a.mask == "rand15":   # gated (2026-12-14): MLM-standard random 15% of target tokens
+                cand_ = [t for t, x_ in enumerate(et["input_ids"]) if x_ not in SPECIAL]
+                sel = set(rng.choice(cand_, size=max(1, int(round(0.15 * len(cand_)))), replace=False).tolist()) if cand_ else set()
             if a.xview_randx and a.xview_mask and a.mask == "randx":   # gated (H98): rand twin of the xview cogx mask
                 sel = overlap_tokens(et["offset_mapping"], et.sequence_ids(), random_matched_spans(r, rng), 0)
             if a.xview_swap > 0 and not sel and rng.random() < a.xview_swap:   # gated: reversed direction (clean target only)
@@ -329,7 +338,7 @@ def save_enc(d_):   # restore XLM-R dropout in the saved config so the finetune 
     model.encoder.save_pretrained(d_); tok.save_pretrained(d_)
     if a.enc_dropout >= 0: model.encoder.config.hidden_dropout_prob = model.encoder.config.attention_probs_dropout_prob = a.enc_dropout
 H = base.config.hidden_size
-if a.obj == "mlm":
+if a.obj in ("mlm", "ctr"):   # ctr: MLMJEPA shell = encoder (+ MLM head, used only with --ctr_mlm)
     model = MLMJEPA(base, vocab_size=base.config.vocab_size, hidden_size=H, use_cls=True,
                     bert_head=True, pretrained_head_from=BASE, head_any=True).to(dev)
 else:
@@ -339,7 +348,7 @@ else:
                     mask_token_id=tok.mask_token_id, special_token_ids=tuple(SPECIAL)))).to(dev)
 if a.xview_cons > 1: model.target_group = a.xview_cons   # gated (XNLI H181): JEPA.forward averages the K target CLS per item
 model.train()
-if a.target_eval and a.obj != "mlm": model.target_encoder.eval()
+if a.target_eval and a.obj not in ("mlm", "ctr"): model.target_encoder.eval()
 
 if a.group_batches:   # gated (PAWS-X H118): batches = whole groups of same-language pair rows linked by a shared English sentence (x or x2)
     class _GroupBatches:
@@ -373,7 +382,7 @@ total = len(dl) * a.epochs
 lr_pred = float(max(2e-4, min(5e-4, 5e-4 * math.sqrt(4000 / max(1, total)))))    # repo's auto_lr_pred
 lr_pred *= a.lr_pred_mult   # gated (H253); 1.0 = unchanged
 opt, sch = build_optimizer_and_scheduler(model, lr_pred=lr_pred, lr_enc=a.lr, total_steps=total, **({"enc_delay_steps": a.pred_warmup} if a.pred_warmup > 0 else {}),
-                                         model_type=("mlm" if a.obj == "mlm" else "jepa"))
+                                         model_type=("mlm" if a.obj in ("mlm", "ctr") else "jepa"))
 print(f"steps={total} lr_enc={a.lr} lr_pred={lr_pred:.2e}", flush=True)
 if a.log_tsig:   # gated DIAG (WHY H): fixed probe batch = 64 rows (rng [seed, 302]); masks = this run's mask and the randx twin; read-only
     _pi = np.random.default_rng([a.seed, 302]).choice(len(rows), 64, replace=False).tolist(); _ds = DS()
@@ -388,7 +397,7 @@ if a.log_tsig:   # gated DIAG (WHY H): fixed probe batch = 64 rows (rng [seed, 3
         ids_, att_, mc_ = (x_.to(dev) for x_ in _pc); mr_ = _pr[2].to(dev)
         cl_ = {"input_ids": ids_, "attention_mask": att_}
         was = model.training; model.eval()
-        with torch.no_grad(), amp.autocast("cuda", dtype=torch.bfloat16):
+        with torch.no_grad():   # fp32 on purpose: bf16 rounds the per-100-step teacher drift to 0
             _, p_, tm_ = model(cl_, {"input_ids": ids_.masked_fill(mc_.bool(), tok.mask_token_id), "attention_mask": att_})
             _, _, tc_ = model(cl_, cl_)
             _, _, tr_ = model(cl_, {"input_ids": ids_.masked_fill(mr_.bool(), tok.mask_token_id), "attention_mask": att_})
@@ -398,21 +407,21 @@ if a.log_tsig:   # gated DIAG (WHY H): fixed probe batch = 64 rows (rng [seed, 3
         st_ = {"sig_mask": float((1 - f_(tm_, tc_)).mean()), "sig_rand": float((1 - f_(tr_, tc_)).mean()),
                "drift": float((1 - f_(tm_, _tsig_prev)).mean()) if _tsig_prev is not None else float("nan"),
                "pred_cos": float(f_(p_, tm_).mean()), "pred_gap": float((f_(p_, tm_) - f_(p_, tc_)).mean())}
-        _tsig_prev = tm_.detach().clone(); print("tsig", step_, json.dumps({k: round(v, 6) for k, v in st_.items()}), flush=True)
+        _tsig_prev = tm_.detach().clone(); print("tsig", step_, json.dumps({k: float(f"{v:.6e}") for k, v in st_.items()}), flush=True)
     _tsig(0)
 
 V = base.config.vocab_size
 log, step, t0, n_masked, n_tok = [], 0, time.time(), 0, 0
 for ep in range(a.epochs):
     EPOCH = ep   # gated use only (H198 --fresh_mask)
-    if a.obj != "mlm":
+    if a.obj not in ("mlm", "ctr"):
         model.ema_decay = a.ema_const if a.ema_const > 0 else model.get_ema_decay(ep, a.epochs)
     run, cnt = 0.0, 0
     for bt in dl:
         if a.xview: ids, att, tid, tat, msk = (x_.to(dev) for x_ in bt)
         else: ids, att, msk = (x_.to(dev) for x_ in bt); tid, tat = ids, att
         n_masked += int(msk.sum()); n_tok += int(tat.sum())
-        if msk.sum() == 0 and a.obj != "jcls":
+        if msk.sum() == 0 and a.obj not in ("jcls", "ctr") and not (a.obj == "jtok" and a.jtok_dir == "cm" and (a.xm_rate == 0 or a.cog_keep == 0)):   # last clause gated (2026-12-14 test F)
             continue
         masked_ids = tid.masked_fill(msk.bool(), tok.mask_token_id)
         clean = {"input_ids": ids, "attention_mask": att}
@@ -430,6 +439,20 @@ for ep in range(a.epochs):
                 loss, _, _ = model({"input_ids": masked_ids, "attention_mask": att}, {"input_ids": ids, "attention_mask": att * (1 - enp)}, msk.float())
             elif a.obj == "jtok":
                 loss, _, _ = model({"input_ids": masked_ids, "attention_mask": att}, clean, msk.float())
+            elif a.obj == "ctr":   # gated (2026-12-14, WHY baseline): InfoXLM-XLCo / LaBSE-style in-batch translation ranking on the CLS of X alone vs EN alone
+                zc = torch.nn.functional.normalize(model.encoder(input_ids=ids, attention_mask=att).last_hidden_state[:, 0].float(), dim=-1)
+                xc = torch.nn.functional.normalize(model.encoder(input_ids=tid, attention_mask=tat).last_hidden_state[:, 0].float(), dim=-1)
+                lg_ = zc @ xc.T / a.ctr_tau; lab_ = torch.arange(lg_.shape[0], device=dev)
+                loss = (torch.nn.functional.cross_entropy(lg_, lab_) + torch.nn.functional.cross_entropy(lg_.T, lab_)) / 2
+                if a.ctr_mlm > 0:   # + MLM on the concat <s> X </s></s> EN </s> (InfoXLM = MLM/TLM + XLCo)
+                    ci_, ca_ = _pad([ids[j, :int(att[j].sum())].tolist() + tid[j, 1:int(tat[j].sum())].tolist() for j in range(ids.shape[0])])
+                    ci_, ca_ = ci_.to(dev), ca_.to(dev)
+                    sel_ = ca_.bool() & (ci_ != tok.cls_token_id) & (ci_ != tok.sep_token_id) & (torch.rand(ci_.shape, device=dev) < 0.15)
+                    r_ = torch.rand(ci_.shape, device=dev); inp_ = ci_.clone(); inp_[sel_ & (r_ < 0.8)] = tok.mask_token_id
+                    rnd_ = sel_ & (r_ >= 0.8) & (r_ < 0.9); inp_[rnd_] = torch.randint(V, (int(rnd_.sum()),), device=dev)
+                    l_mlm, _, _ = model({"input_ids": inp_, "attention_mask": ca_}, {"input_ids": ci_.masked_fill(~sel_, -100), "attention_mask": ca_},
+                                        sel_.float(), ignore_index=-100, sparse_loss=True)
+                    loss = loss + a.ctr_mlm * l_mlm
             elif a.obj == "jcls":
                 loss, _, _ = model(clean, {"input_ids": masked_ids, "attention_mask": tat}, (msk.float() if a.target_pool == "masked" else None))
             else:
@@ -468,7 +491,7 @@ for ep in range(a.epochs):
         if a.emb_lr_mult != 1.0:
             with torch.no_grad():
                 for q, o in zip(_emb, _old): q.copy_(o + a.emb_lr_mult * (q - o))
-        if a.obj != "mlm":
+        if a.obj not in ("mlm", "ctr"):
             model.update_target()
         step += 1; run += float(loss); cnt += 1
         if a.log_tsig and step % a.log_tsig == 0: _tsig(step)   # gated DIAG (WHY H)
