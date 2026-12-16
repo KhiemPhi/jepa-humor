@@ -1,0 +1,91 @@
+{
+ "tydiqa": {
+  "threshold_translated": 0.86,
+  "recall_on_mlqa_twins": {
+   "question_only": 0.596,
+   "all_rules": 0.844
+  },
+  "train_rows": 49881,
+  "dropped": 3897,
+  "kept": 45984,
+  "dropped_by_rule": {
+   "translated_answer": 1920,
+   "translated": 1461,
+   "translated_number": 626,
+   "same_answer": 618,
+   "answer_sentence": 490,
+   "passage": 455,
+   "near_question": 121,
+   "question": 83,
+   "id": 7
+  },
+  "english_rows_kept_for_finetuning": [
+   3533,
+   3696
+  ],
+  "dropped_pct_by_lang": {
+   "arabic": 6.8,
+   "finnish": 5.6,
+   "russian": 5.5,
+   "indonesian": 8.8,
+   "telugu": 9.9,
+   "english": 4.4,
+   "swahili": 20.3,
+   "bengali": 8.1,
+   "korean": 11.0
+  },
+  "mcm_rows": 68627,
+  "mcm_kept": 64026,
+  "mcm_kept_by_lang": {
+   "arabic": 18953,
+   "russian": 10718,
+   "indonesian": 9932,
+   "finnish": 9243,
+   "telugu": 7269,
+   "bengali": 4403,
+   "swahili": 2449,
+   "korean": 1059
+  }
+ },
+ "xnli": {
+  "original_probe": {
+   "rows": 4000,
+   "by_lang": {
+    "vi": 2040,
+    "de": 1960
+   },
+   "mean_chars_x": 102.0,
+   "mean_cognates": 1.47
+  },
+  "probe_A": {
+   "rows": 4000,
+   "by_lang": {
+    "vi": 2000,
+    "de": 2000
+   },
+   "mean_chars_x": 100.1,
+   "mean_cognates": 1.32
+  },
+  "probe_B": {
+   "rows": 1767,
+   "by_lang": {
+    "de": 716,
+    "vi": 1051
+   },
+   "mean_chars_x": 83.8,
+   "mean_cognates": 1.34
+  }
+ },
+ "mlqa": {
+  "rows": 143313,
+  "dropped_exact": 1264,
+  "dropped_near_only": 160,
+  "kept": 141889,
+  "dropped_by_direction": {
+   "en-es": 1057,
+   "en-de": 351,
+   "vi-zh": 8,
+   "zh-vi": 8
+  }
+ }
+}

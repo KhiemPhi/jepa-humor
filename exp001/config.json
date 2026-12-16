@@ -1,0 +1,15 @@
+{
+ "name": "exp001_tydiqa_mlm_vs_mcm",
+ "question": "With identical rows, masks, batches and schedule, does the MCM objective beat MLM on zero-shot TyDiQA QA?",
+ "model": "FacebookAI/xlm-roberta-base",
+ "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+ "corpus_dir": "~/research/datasets/jepa-humor/exp001",
+ "pretrain": {"seed": 42, "bs": 32, "epochs": 4, "max_len": 128, "optimizer": "AdamW betas .9/.98 eps 1e-8 wd .01", "lr_enc": 1e-5, "lr_head": "auto_lr_pred formula of pretrain_x.py (same value in both arms)", "schedule": "6% linear warmup, cosine to 10%", "clip": 1.0, "precision": "bf16 autocast", "workers": 4},
+ "arms": {
+  "mlm": {"obj": "mlm", "mask": "cogx", "role": "baseline", "documented_as": "xt_mlm_tyC4"},
+  "mcm": {"obj": "jcls", "mask": "cogx", "role": "proposed", "documented_as": "xt_qa_tyC4m8_te", "ema": 0.998, "inv_weight": 768000.0, "std_weight": 0.01, "cov_weight": 0.004, "knn_weight": 0.01, "target_eval": 1},
+  "mlm15": {"obj": "mlm", "mask": "rand15", "role": "optional reference, not part of the matched pair", "documented_as": "xt_mlm_tyR15"}
+ },
+ "finetune": {"data": "finetune_en.jsonl", "seeds": [42, 43, 44, 45, 46], "lr": 3e-5, "epochs": 3, "bs": 32, "max_len": 384, "stride": 128, "warmup": 500, "wd": 1e-4, "checkpoint": "final model, no selection"},
+ "evaluation": {"primary": "mean F1 over 9 languages on selection.jsonl, XTREME scorer, median over fine-tuning seeds", "locked_test": "google/xtreme tydiqa validation; refused until every selection result of both matched arms exists, and needs --unlock-test"}
+}

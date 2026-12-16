@@ -1,0 +1,73 @@
+{
+ "passed": true,
+ "arms_see_identical_batches_and_masks": true,
+ "gpu": "NVIDIA L4",
+ "arms": {
+  "mlm": {
+   "parity": {
+    "max_weight_diff": 0.0,
+    "loss_original": 4.17352186203003,
+    "loss_ours": 4.17352186203003,
+    "steps": [
+     100,
+     100
+    ]
+   },
+   "finetune": {
+    "train_steps": 11,
+    "train_minutes": 0.11847647031148274,
+    "vram_gb": 9.857421875,
+    "avg_f1_meaningless": 8.844011031151206
+   },
+   "ckpt_gb": 3.11,
+   "resume": {
+    "max_weight_diff": 0.0,
+    "same_batches": true
+   },
+   "run": {
+    "loss": {
+     "1": 4.131667613983154,
+     "50": 4.260842323303223,
+     "100": 4.49257755279541
+    },
+    "masked": 0.07437038948749382,
+    "batch_crc": 408298171,
+    "s_per_step": 0.21340700149536132,
+    "vram_gb": 6.83984375
+   }
+  },
+  "mcm": {
+   "parity": {
+    "max_weight_diff": 0.0,
+    "loss_original": 58.10772027015686,
+    "loss_ours": 58.10772027015686,
+    "steps": [
+     100,
+     100
+    ]
+   },
+   "finetune": {
+    "train_steps": 11,
+    "train_minutes": 0.12104076147079468,
+    "vram_gb": 9.857421875,
+    "avg_f1_meaningless": 10.434859118269541
+   },
+   "ckpt_gb": 4.23,
+   "resume": {
+    "max_weight_diff": 0.0,
+    "same_batches": true
+   },
+   "run": {
+    "loss": {
+     "1": 1061.202880859375,
+     "50": 86.94699096679688,
+     "100": 15.612222671508789
+    },
+    "masked": 0.07437038948749382,
+    "batch_crc": 408298171,
+    "s_per_step": 0.3313864803314209,
+    "vram_gb": 8.7265625
+   }
+  }
+ }
+}

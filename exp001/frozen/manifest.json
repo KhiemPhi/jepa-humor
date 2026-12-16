@@ -1,0 +1,59 @@
+{
+ "corpus": {
+  "finetune_en.jsonl": "76d60b7061087837d0a16ffdee32a9cb885421e82965b1734a8f3ef22a66ddcb",
+  "pretrain.jsonl": "6e739c9d84a7953a9eed225739723499cf575500b5c351e5d0b0cc3b0bb058d8",
+  "selection.jsonl": "0d1b6bbf04828b4ebd1f7aa8c44c6e76d6310f72da019022ba1c755b718b1019"
+ },
+ "rows": {
+  "finetune_en": 3220,
+  "pretrain": 60771,
+  "selection": 2475
+ },
+ "locked_test": {
+  "source": "google/xtreme tydiqa validation",
+  "rows": 5077,
+  "sha256": "726c796a205d1a8838e8ca051558db20cc698a02706840614c9fb138cfd73865"
+ },
+ "source_files": {
+  "tydiqa_goldp_train.clean.jsonl": "31582a0cced620abbbf0066cfcb57ac98217d774701217060c36b04c1e2d174a",
+  "tydiqa_qovC.xtreme_cog.jsonl": "001ab6bad79bd3af12550ceb89ae0efecd6f8207c912dd85e20df16209189a69"
+ },
+ "model": {
+  "name": "FacebookAI/xlm-roberta-base",
+  "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+  "files": {
+   "config.json": "d66ed8cd4f2a93b358c245e50736fa389ed4f35c0bae7aad0b32abb20c62b579",
+   "model.safetensors": "6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb",
+   "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+   "tokenizer.json": "a898ea75433890f6610f4e470b8ebeb0c21dce5c8dd61f892eb09eb5919d2e2c",
+   "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce"
+  }
+ },
+ "code": {
+  "exp001/config.json": "498311dd68cd11952d93df55082b7058b99fd15499a5ee7bf3ccd67f0b1b3e26",
+  "exp001/train.py": "42a3f4f25fc99a3816532c4cf6f7c76dc0c8fd7da9adaedbc291834c8b121c27",
+  "exp001/evaluate.py": "513a7790fdcb299224237cb81567479fb425f7494d5b5a8d5db28d78c020742f",
+  "exp001/build_corpus.py": "77b0e6c60af02ff9a05903c715594716a4a039f574dd9a64de4e177fc52fdb02",
+  "exp001/smoke.py": "ff8b636708f244b1d4947c77a4f93555f9123bb5b129922f52fe01ede7e32cd1",
+  "exp001/launch.sh": "9cae33aa58f9a58e3e9425c6d4092d1b25abd8a2b9cb14679a248e0dbbf35dcd",
+  "exp001/shims/gpu_gate.py": "693b8cd41754c4876bdadf1685d3b3915f00fb5136471ce7b11c2563935350c3",
+  "experiment/master_xlm/sinoxenic/src/jepa_humor/jepa.py": "856ee87d01a1d3b82f8eb6c0ae6f6e15d2c27064270607874a5435c453b134be",
+  "experiment/master_xlm/sinoxenic/src/jepa_humor/train_ssl.py": "92bede520976ab92f564386512c3dc49d8f2b12d890b4245ff4f8aae89b93ad6",
+  "experiment/master_xlm/sinoxenic/src/jepa_humor/finetune_xlm.py": "a9adedf40a939a3d8bb7c11dda46dc17a820076e61b2ba9ba07755e10bcb1f5b",
+  "experiment/master_xlm/sinoxenic/src/jepa_humor/utils.py": "4fb42669e2e4d2e1ef5fe363795e81ddda1d6550e20e1b969810f85d4c20c621",
+  "experiment/master_xlm/sinoxenic/src/jepa_humor/data.py": "8eed581c040aa375e8ea8b721b8d99223a069f76dd16a8e8220d54776cc4c0c3",
+  "experiment/master_xlm/sinoxenic/pretrain_x.py": "818d4df3cb7109214c234ccf0030ad5e8766420e56ff99fc0c4fe4a8de7ba13e",
+  "experiment/jcls_tasks/xtreme/xtreme_ft.py": "ca3e134b97a32a220788bbd00245fa4094371f31fc2b7a17b8ced3666545c114"
+ },
+ "git_commit": "e0ae6f6caa99753dcd334e6cb9cab0c68637b2b2",
+ "environment": {
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.6",
+  "tokenizers": "0.22.2",
+  "datasets": "4.8.5",
+  "numpy": "2.2.6",
+  "safetensors": "0.8.0",
+  "python": "3.10.12",
+  "gpu_driver": "NVIDIA L4, 580.196.07"
+ }
+}

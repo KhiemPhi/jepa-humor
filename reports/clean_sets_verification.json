@@ -1,0 +1,193 @@
+{
+ "clean train question -> dev question": {
+  "unique_A": 45140,
+  "unique_B": 5066,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "clean train context -> dev context": {
+  "unique_A": 36675,
+  "unique_B": 4488,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "clean MCM question -> probe question": {
+  "unique_A": 30228,
+  "unique_B": 3471,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "clean MCM sentence -> probe sentence": {
+  "unique_A": 64021,
+  "unique_B": 3190,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "clean MCM sentence -> dev passage sentences": {
+  "unique_A": 64021,
+  "unique_B": 19201,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "same, near (Telugu village boilerplate with different numbers)": {
+  "unique_A": 64021,
+  "unique_B": 19201,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 163,
+  "exact_or_near_pct": 0.85,
+  "near_examples": [
+   [
+    "గ్రామం యొక్క జనగణన లొకేషన్ కోడ్ 589828[1].",
+    "గ్రామంయొక్కజనగణనలొకేషన్కోడ్5898341"
+   ],
+   [
+    "షెడ్యూల్డ్ కులాల సంఖ్య 546 కాగా షెడ్యూల్డ్ తెగల సంఖ్య 369.",
+    "షెడ్యూల్డ్కులాలసంఖ్య546కాగాషెడ్యూల్డ్తెగలసంఖ్య6"
+   ],
+   [
+    "షెడ్యూల్డ్ కులాల సంఖ్య 546 కాగా షెడ్యూల్డ్ తెగల సంఖ్య 11.",
+    "షెడ్యూల్డ్కులాలసంఖ్య546కాగాషెడ్యూల్డ్తెగలసంఖ్య6"
+   ]
+  ],
+  "exact_examples": []
+ },
+ "clean train passage sentences -> dev passage sentences": {
+  "unique_A": 159193,
+  "unique_B": 19201,
+  "exact": 219,
+  "exact_pct": 1.14,
+  "exact_examples": [
+   "దూరం లోను, సమీప పట్టణమైన మార్కాపురం నుండి 48 కి.",
+   "ప్రధాన జిల్లా రహదారి గ్రామం నుండి 5 నుండి 10 కి.",
+   "وقد كتب كلمات الأغاني للعديد من المغننين البرازيليين أمثال إليس ريجينا، ريتا لي راؤول سييكساس، فيما يزيد عن الستين أغنية."
+  ]
+ },
+ "clean MLQA rows -> MLQA dev passage sentences": {
+  "unique_A": 170011,
+  "unique_B": 21520,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "clean MLQA rows -> MLQA dev questions": {
+  "unique_A": 170011,
+  "unique_B": 4199,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "clean MLQA rows -> MLQA test passage sentences": {
+  "unique_A": 170011,
+  "unique_B": 226459,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "clean MLQA rows -> MLQA test questions": {
+  "unique_A": 170011,
+  "unique_B": 42217,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "clean MLQA rows -> XQuAD passage sentences": {
+  "unique_A": 170011,
+  "unique_B": 6046,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "clean MLQA rows -> XQuAD questions": {
+  "unique_A": 170011,
+  "unique_B": 5912,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "XNLI pretraining rows -> mq_xnli_heldout_mt": {
+  "unique_A": 873059,
+  "unique_B": 7994,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "v2 MLQA + v2 TyDiQA rows -> mq_xnli_heldout_mt": {
+  "unique_A": 273304,
+  "unique_B": 7994,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "XNLI pretraining rows -> mq_xnli_heldout_human": {
+  "unique_A": 873059,
+  "unique_B": 3533,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "v2 MLQA + v2 TyDiQA rows -> mq_xnli_heldout_human": {
+  "unique_A": 273304,
+  "unique_B": 3533,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "ALL MNLI-MT train (zh vi en de) -> mq_xnli_heldout_human": {
+  "unique_A": 2062025,
+  "unique_B": 3533,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ }
+}

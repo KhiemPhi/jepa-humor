@@ -1,0 +1,2926 @@
+{
+ "tydiqa": {
+  "FT train question -> dev": {
+   "level": "question",
+   "unique_A": 48822,
+   "unique_B": 5066,
+   "exact": 78,
+   "exact_pct": 1.54,
+   "near_dup": 32,
+   "exact_or_near_pct": 2.17,
+   "near_examples": [
+    [
+     "జంగంపాడు గ్రామ పిన్ కోడ్ ఏంటి?",
+     "అగంపాడుగ్రామపిన్కోడ్ఏంటి"
+    ],
+    [
+     "Je,hospitali kongwe zaidi nchini Kenya ni gani?",
+     "jehospitalikongwezaidinchinikenyaniipi"
+    ],
+    [
+     "కకరపల్లి గ్రామ విస్తీర్ణం ఎంత?",
+     "కేసరపల్లిగ్రామవిస్తీర్ణంఎంత"
+    ]
+   ],
+   "exact_examples": [
+    "Je,rais wa kwanza wa Gabon anaitwa nani?",
+    "ما هي القرنية؟",
+    "পশ্চিমবঙ্গের হুগলী জেলার সদর শহর কোথায় ?"
+   ]
+  },
+  "FT train context -> dev": {
+   "level": "passage",
+   "unique_A": 38803,
+   "unique_B": 4488,
+   "exact": 253,
+   "exact_pct": 5.64,
+   "near_dup": 2,
+   "exact_or_near_pct": 5.68,
+   "near_examples": [
+    [
+     "أقر دستور الإمارات الاتحادي بشكل مبدئي مساء يوم 1 ديسمبر عام 1971م. وفي صباح اليوم التالي الخميس 15 شوال 1391 هـ[6] / 2 ديسمبر 1971 م اجتمع حكام سبع إمارات في ق",
+     "أقردستورالإماراتالاتحاديبشكلمبدئيمساءيوم1ديسمبرعام1971وفيصباحاليومالتاليبتاريخ2ديسمبر1971اجتمعحكامسبعإماراتفيقصرالضيافةفيدبيووافقأربعةمنحكامالإماراتمشاركةإمارتي"
+    ],
+    [
+     "Nathaniel Thomas Wilson (amezaliwa tar. 20 Julai 1968[1]), anafahamika zaidi kwa jina lake la kisanii kama Kool G Rap (au kwa kifupi huitwa G Rap), Kool G. Rap,",
+     "nathanielthomaswilsonamezaliwatar20julai1968anafahamikazaidikwajinalakelakisaniikamakoolgrapaukwakifupihuitwagrapkoolgrapnagiancanamaanayakifupishochagnirappaku"
+    ]
+   ],
+   "exact_examples": [
+    "تصغير|لاعبو النادي أثناء التدريب نادي الهلال السعودي هو نادٍ رياضيّ،  ثقافيّ، اجتماعيّ سعودي  أُسس عام 1957، مقرّه في العاصمة السعودية الرياض ويعتبر الفريق الأو",
+    "Jean Henri Dunant (), yang juga dikenal dengan nama Henry Dunant, adalah pengusaha dan aktivis sosial Swiss. Ketika melakukan perjalanan untuk urusan bisnis pad",
+    "Australian suurimmat kaupungit ovat Sydney (4,4 milj. as.), Melbourne (3,9 milj.), Brisbane (1,9 milj.), Perth (1,6 milj.) ja Adelaide (1,2 milj.). Pääkaupunki "
+   ]
+  },
+  "FT train Q+answer -> dev": {
+   "level": "question+answer",
+   "unique_A": 49183,
+   "unique_B": 5069,
+   "exact": 43,
+   "exact_pct": 0.85,
+   "exact_examples": [
+    "Filamu ya Sarafina ilizinduliwa lini kwa mara ya kwanza? ## 1992",
+    "Inter-territorial Language ilianzishwa lini? ## 1930",
+    "كم يبلغ طول نهر الأردن؟ ## 251 كم"
+   ]
+  },
+  "FT train question -> dev_nonEnglish": {
+   "level": "question",
+   "unique_A": 48822,
+   "unique_B": 4626,
+   "exact": 78,
+   "exact_pct": 1.69,
+   "near_dup": 31,
+   "exact_or_near_pct": 2.36,
+   "near_examples": [
+    [
+     "జంగంపాడు గ్రామ పిన్ కోడ్ ఏంటి?",
+     "అగంపాడుగ్రామపిన్కోడ్ఏంటి"
+    ],
+    [
+     "Je,hospitali kongwe zaidi nchini Kenya ni gani?",
+     "jehospitalikongwezaidinchinikenyaniipi"
+    ],
+    [
+     "కకరపల్లి గ్రామ విస్తీర్ణం ఎంత?",
+     "కేసరపల్లిగ్రామవిస్తీర్ణంఎంత"
+    ]
+   ],
+   "exact_examples": [
+    "Je,rais wa kwanza wa Gabon anaitwa nani?",
+    "ما هي القرنية؟",
+    "পশ্চিমবঙ্গের হুগলী জেলার সদর শহর কোথায় ?"
+   ]
+  },
+  "FT train context -> dev_nonEnglish": {
+   "level": "passage",
+   "unique_A": 38803,
+   "unique_B": 4059,
+   "exact": 253,
+   "exact_pct": 6.23,
+   "near_dup": 2,
+   "exact_or_near_pct": 6.28,
+   "near_examples": [
+    [
+     "أقر دستور الإمارات الاتحادي بشكل مبدئي مساء يوم 1 ديسمبر عام 1971م. وفي صباح اليوم التالي الخميس 15 شوال 1391 هـ[6] / 2 ديسمبر 1971 م اجتمع حكام سبع إمارات في ق",
+     "أقردستورالإماراتالاتحاديبشكلمبدئيمساءيوم1ديسمبرعام1971وفيصباحاليومالتاليبتاريخ2ديسمبر1971اجتمعحكامسبعإماراتفيقصرالضيافةفيدبيووافقأربعةمنحكامالإماراتمشاركةإمارتي"
+    ],
+    [
+     "Nathaniel Thomas Wilson (amezaliwa tar. 20 Julai 1968[1]), anafahamika zaidi kwa jina lake la kisanii kama Kool G Rap (au kwa kifupi huitwa G Rap), Kool G. Rap,",
+     "nathanielthomaswilsonamezaliwatar20julai1968anafahamikazaidikwajinalakelakisaniikamakoolgrapaukwakifupihuitwagrapkoolgrapnagiancanamaanayakifupishochagnirappaku"
+    ]
+   ],
+   "exact_examples": [
+    "تصغير|لاعبو النادي أثناء التدريب نادي الهلال السعودي هو نادٍ رياضيّ،  ثقافيّ، اجتماعيّ سعودي  أُسس عام 1957، مقرّه في العاصمة السعودية الرياض ويعتبر الفريق الأو",
+    "Jean Henri Dunant (), yang juga dikenal dengan nama Henry Dunant, adalah pengusaha dan aktivis sosial Swiss. Ketika melakukan perjalanan untuk urusan bisnis pad",
+    "Australian suurimmat kaupungit ovat Sydney (4,4 milj. as.), Melbourne (3,9 milj.), Brisbane (1,9 milj.), Perth (1,6 milj.) ja Adelaide (1,2 milj.). Pääkaupunki "
+   ]
+  },
+  "FT train Q+answer -> dev_nonEnglish": {
+   "level": "question+answer",
+   "unique_A": 49183,
+   "unique_B": 4629,
+   "exact": 43,
+   "exact_pct": 0.93,
+   "exact_examples": [
+    "Filamu ya Sarafina ilizinduliwa lini kwa mara ya kwanza? ## 1992",
+    "Inter-territorial Language ilianzishwa lini? ## 1930",
+    "كم يبلغ طول نهر الأردن؟ ## 251 كم"
+   ]
+  },
+  "MCM rows question (rebuilt qovC) -> dev_nonEnglish": {
+   "level": "question",
+   "unique_A": 34967,
+   "unique_B": 4626,
+   "exact": 70,
+   "exact_pct": 1.51,
+   "near_dup": 21,
+   "exact_or_near_pct": 1.97,
+   "near_examples": [
+    [
+     "జంగంపాడు గ్రామ పిన్ కోడ్ ఏంటి?",
+     "అగంపాడుగ్రామపిన్కోడ్ఏంటి"
+    ],
+    [
+     "Je,hospitali kongwe zaidi nchini Kenya ni gani?",
+     "jehospitalikongwezaidinchinikenyaniipi"
+    ],
+    [
+     "తాటిపాలెం గ్రామ పిన్ కోడ్ ఏంటి?",
+     "ఏలేటిపాలెంగ్రామపిన్కోడ్ఏంటి"
+    ]
+   ],
+   "exact_examples": [
+    "Emmaus Shule ya Biblia iko sehemu gani?",
+    "Je,rais wa kwanza wa Gabon anaitwa nani?",
+    "স্বামী বিবেকানন্দের জন্ম কবে হয় ?"
+   ]
+  },
+  "MCM rows answer-sentence (rebuilt qovC) -> sentences of dev_nonEnglish contexts": {
+   "level": "sentence",
+   "unique_A": 29123,
+   "unique_B": 17214,
+   "exact": 173,
+   "exact_pct": 1.0,
+   "near_dup": 77,
+   "exact_or_near_pct": 1.45,
+   "near_examples": [
+    [
+     "أقر دستور الإمارات الاتحادي بشكل مبدئي مساء يوم 1 ديسمبر عام 1971م.",
+     "أقردستورالإماراتالاتحاديبشكلمبدئيمساءيوم1ديسمبرعام1971"
+    ],
+    [
+     "جوردان بيرنت بيترسون (Jordan Bernt Peterson) ولد 11 يونيو 1962، طبيب نفسي سريري كندي، و أستاذ علم النفس في جامعة تورنتو، مجالات أبحاثه الرئيسية: علم النفس اللاق",
+     "جوردانبيرنتبيترسونjordanberntpetersonولد11يونيو1962طبيبنفسيسريريكنديوأستاذعلمالنفسفيجامعةتورنتومجالاتأبحاثهالرئيسيةعلمالنفساللاقياسيوعلمنفسالشخصيةوعلمالنفسالأجت"
+    ],
+    [
+     "Pääkaupunki Canberrassa on 345000 asukasta.",
+     "pääkaupunkicanberrassaon345000asukasta6"
+    ]
+   ],
+   "exact_examples": [
+    "Арара́т (Turkish: Ağrı Dağı, Armenian: Արարատ и Armenian: Մասիս (Масис), Kurdish: Çiyayê Agirî‎) — гора: самый высокий вулканический массив Армянского нагорья н",
+    "طهران هي العاصمة، وأكبر مدينة في البلاد والوسط السياسي والثقافي والتجاري والصناعي للأمة.",
+    "عمل في بناء السد 400 خبير سوفييتي وأكمل بناؤه في 1968."
+   ]
+  },
+  "row construction": {
+   "rows": 35837,
+   "train_questions": 49881,
+   "note": "each MCM row = question + the passage sentence CONTAINING THE GOLD ANSWER (build_heldout.py:9): supervised answer location from the FT train split enters pretraining"
+  }
+ },
+ "mlqa": {
+  "SQuAD train question -> MLQA test en": {
+   "level": "question",
+   "unique_A": 87302,
+   "unique_B": 11577,
+   "exact": 10,
+   "exact_pct": 0.09,
+   "near_dup": 4,
+   "exact_or_near_pct": 0.12,
+   "near_examples": [
+    [
+     "In what year was the election held?",
+     "whatyearwastheelectionheld"
+    ],
+    [
+     "What was introduced in 1958?",
+     "whatwasintroducedin1939"
+    ],
+    [
+     "In what year did Prince albert die?",
+     "whatyeardidprincealbertdie"
+    ]
+   ],
+   "exact_examples": [
+    "When did Queen Victoria die?",
+    "How old was  Schwarzenegger when he won Mr. Universe?",
+    "Who is the current mayor?"
+   ]
+  },
+  "SQuAD train context sentences -> MLQA test en context sentences": {
+   "level": "sentence",
+   "unique_A": 96061,
+   "unique_B": 76016,
+   "exact": 1752,
+   "exact_pct": 2.3,
+   "near_dup": 391,
+   "exact_or_near_pct": 2.82,
+   "near_examples": [
+    [
+     "10% had someone living alone who was 65 years of age or older.",
+     "5percenthadsomeonelivingalonewhowas65yearsofageorolder"
+    ],
+    [
+     "80% had someone living alone who was 65 years of age or older.",
+     "5percenthadsomeonelivingalonewhowas65yearsofageorolder"
+    ],
+    [
+     "00% had someone living alone who was 65 years of age or older.",
+     "5percenthadsomeonelivingalonewhowas65yearsofageorolder"
+    ]
+   ],
+   "exact_examples": [
+    "Other supportive evidence includes: a ≥20% difference in peak expiratory flow rate on at least three days in a week for at least two weeks, a ≥20% improvement o",
+    "Victory over Napoleon left Britain without any serious international rival, other than Russia in Central Asia.",
+    "The chance of death from a case of tuberculosis is about 4% as of 2008, down from 8% in 1995."
+   ]
+  },
+  "shared article titles SQuAD train / MLQA test en": {
+   "shared": 68,
+   "mlqa_titles": 5009,
+   "squad_titles": 442
+  },
+  "MLQA dev question -> test (en)": {
+   "level": "question",
+   "unique_A": 1148,
+   "unique_B": 11577,
+   "exact": 2,
+   "exact_pct": 0.02,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.02,
+   "near_examples": [],
+   "exact_examples": [
+    "when did he die?",
+    "When was it published?"
+   ]
+  },
+  "MLQA dev context -> test (en)": {
+   "level": "passage",
+   "unique_A": 978,
+   "unique_B": 9916,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "MLQA dev question -> test (ar)": {
+   "level": "question",
+   "unique_A": 517,
+   "unique_B": 5332,
+   "exact": 2,
+   "exact_pct": 0.04,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.04,
+   "near_examples": [],
+   "exact_examples": [
+    "مع من تعاونت مادونا في أغنية شعاع من ضوء؟",
+    "في أي سنة تم صنع فالبيرجا؟"
+   ]
+  },
+  "MLQA dev context -> test (ar)": {
+   "level": "passage",
+   "unique_A": 439,
+   "unique_B": 4646,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "MLQA dev question -> test (de)": {
+   "level": "question",
+   "unique_A": 512,
+   "unique_B": 4513,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "MLQA dev context -> test (de)": {
+   "level": "passage",
+   "unique_A": 456,
+   "unique_B": 4053,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 1,
+   "exact_or_near_pct": 0.02,
+   "near_examples": [
+    [
+     "Diese Tabelle zeigt den Medaillenspiegel der Olympischen Winterspiele 1952. Die Platzierungen sind nach der Anzahl der gewonnenen Goldmedaillen sortiert, gefolg",
+     "diesetabellezeigtdenmedaillenspiegelderolympischenwinterspiele1998dieplatzierungensindnachderanzahldergewonnenengoldmedaillensortiertgefolgtvonderanzahldersilbe"
+    ]
+   ],
+   "exact_examples": []
+  },
+  "MLQA dev question -> test (es)": {
+   "level": "question",
+   "unique_A": 500,
+   "unique_B": 5251,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "MLQA dev context -> test (es)": {
+   "level": "passage",
+   "unique_A": 454,
+   "unique_B": 4761,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "MLQA dev question -> test (hi)": {
+   "level": "question",
+   "unique_A": 507,
+   "unique_B": 4915,
+   "exact": 1,
+   "exact_pct": 0.02,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.02,
+   "near_examples": [],
+   "exact_examples": [
+    "राष्ट्र किस क्रम में सूचीबद्ध हैं?"
+   ]
+  },
+  "MLQA dev context -> test (hi)": {
+   "level": "passage",
+   "unique_A": 425,
+   "unique_B": 4099,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "MLQA dev question -> test (vi)": {
+   "level": "question",
+   "unique_A": 511,
+   "unique_B": 5495,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "MLQA dev context -> test (vi)": {
+   "level": "passage",
+   "unique_A": 451,
+   "unique_B": 4795,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "MLQA dev question -> test (zh)": {
+   "level": "question",
+   "unique_A": 504,
+   "unique_B": 5136,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "MLQA dev context -> test (zh)": {
+   "level": "passage",
+   "unique_A": 443,
+   "unique_B": 4546,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "SUBSTITUTE rows -> MLQA test question (zh)": {
+   "level": "question",
+   "unique_A": 30001,
+   "unique_B": 5136,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "SUBSTITUTE rows -> MLQA test question (vi)": {
+   "level": "question",
+   "unique_A": 30023,
+   "unique_B": 5495,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "SUBSTITUTE rows -> MLQA test question (en)": {
+   "level": "question",
+   "unique_A": 59780,
+   "unique_B": 11577,
+   "exact": 1,
+   "exact_pct": 0.01,
+   "near_dup": 2,
+   "exact_or_near_pct": 0.03,
+   "near_examples": [
+    [
+     "In what year was the election held?",
+     "whatyearwastheelectionheld"
+    ],
+    [
+     "What was introduced in 1958?",
+     "whatwasintroducedin1939"
+    ]
+   ],
+   "exact_examples": [
+    "How many rooms does the palace have?"
+   ]
+  },
+  "SUBSTITUTE rows -> MLQA test question (de)": {
+   "level": "question",
+   "unique_A": 35841,
+   "unique_B": 4513,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "SUBSTITUTE rows -> MLQA test question (es)": {
+   "level": "question",
+   "unique_A": 52306,
+   "unique_B": 5251,
+   "exact": 1,
+   "exact_pct": 0.02,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.02,
+   "near_examples": [],
+   "exact_examples": [
+    "¿Cuántas habitaciones tiene el palacio?"
+   ]
+  },
+  "scenario: parallel MLQA question pairs [all, with >=1 cognate]": {
+   "counts": {
+    "dev zh-vi": [
+     184,
+     48
+    ],
+    "dev en-de": [
+     512,
+     144
+    ],
+    "dev en-es": [
+     500,
+     256
+    ],
+    "dev de-es": [
+     196,
+     3
+    ],
+    "test zh-vi": [
+     1943,
+     500
+    ],
+    "test en-de": [
+     4515,
+     1202
+    ],
+    "test en-es": [
+     5253,
+     2587
+    ],
+    "test de-es": [
+     1775,
+     31
+    ]
+   },
+   "total_dev": 451,
+   "total_test": 4320,
+   "note": "a_gradshare.sh:13 samples 6,400 rows from the original file, so it holds >= 6,400 rows"
+  },
+  "parallel ids: share of each language's MLQA test questions whose English twin is in MLQA test": {
+   "en": 100.0,
+   "ar": 100.0,
+   "de": 100.0,
+   "es": 100.0,
+   "hi": 100.0,
+   "vi": 100.0,
+   "zh": 100.0
+  }
+ },
+ "xquad": {
+  "SQuAD train context -> XQuAD en": {
+   "level": "passage",
+   "unique_A": 18889,
+   "unique_B": 240,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "SQuAD train question -> XQuAD en": {
+   "level": "question",
+   "unique_A": 87302,
+   "unique_B": 1185,
+   "exact": 1,
+   "exact_pct": 0.08,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.08,
+   "near_examples": [],
+   "exact_examples": [
+    "What was the average family size?"
+   ]
+  },
+  "SQuAD validation context -> XQuAD en": {
+   "level": "passage",
+   "unique_A": 2067,
+   "unique_B": 240,
+   "exact": 240,
+   "exact_pct": 100.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 100.0,
+   "near_examples": [],
+   "exact_examples": [
+    "The last glacial ran from ~74,000 (BP = Before Present), until the end of the Pleistocene (~11,600 BP). In northwest Europe, it saw two very cold phases, peakin",
+    "When Sky Digital was launched in 1998 the new service used the Astra 2A satellite which was located at the 28.5°E orbital position, unlike the analogue service ",
+    "Some theories developed in the 1970s established possible avenues through which inequality may have a positive effect on economic development. According to a 19"
+   ]
+  },
+  "SQuAD validation question -> XQuAD en": {
+   "level": "question",
+   "unique_A": 10529,
+   "unique_B": 1185,
+   "exact": 1185,
+   "exact_pct": 100.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 100.0,
+   "near_examples": [],
+   "exact_examples": [
+    "What did creating highways in the Amazon rainforest lead to?",
+    "When many people are arrested, what is a common tactic negotiating?",
+    "What hymn did Luther write after the martyrdom of Esch and Voes?"
+   ]
+  },
+  "SQuAD train context -> SQuAD dev": {
+   "level": "passage",
+   "unique_A": 18889,
+   "unique_B": 2067,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 3,
+   "exact_or_near_pct": 0.15,
+   "near_examples": [
+    [
+     "In the mid-1950s, Frank Burnet, inspired by a suggestion made by Niels Jerne, formulated the clonal selection theory (CST) of immunity. On the basis of CST, Bur",
+     "inthemid1950sfrankburnetinspiredbyasuggestionmadebynielsjerneformulatedtheclonalselectiontheorycstofimmunityonthebasisofcstburnetdevelopedatheoryofhowanimmunere"
+    ],
+    [
+     "The Ottoman Empire was an imperial state that lasted from 1299 to 1923. During the 16th and 17th centuries, in particular at the height of its power under the r",
+     "duringthe16thand17thcenturiesinparticularattheheightofitspowerunderthereignofsuleimanthemagnificenttheottomanempirewasamultinationalmultilingualempirecontrollin"
+    ],
+    [
+     "Immunology is strongly experimental in everyday practice but is also characterized by an ongoing theoretical attitude. Many theories have been suggested in immu",
+     "immunologyisstronglyexperimentalineverydaypracticebutisalsocharacterizedbyanongoingtheoreticalattitudemanytheorieshavebeensuggestedinimmunologyfromtheendoftheni"
+    ]
+   ],
+   "exact_examples": []
+  }
+ },
+ "tapt": {
+  "ag train -> dev": {
+   "level": "text",
+   "unique_A": 113016,
+   "unique_B": 4997,
+   "exact": 143,
+   "exact_pct": 2.86,
+   "exact_examples": [
+    " HOUSTON (Reuters) - Halliburton Co. &lt;A HREF=",
+    " PHOENIX (Sports Network) - Randy Johnson became the  all-time major league strikeout leader among left-handed  pitchers on a night he led the Arizona Diamondba",
+    " NEW YORK (Reuters) - Citigroup Inc. &lt;A HREF="
+   ]
+  },
+  "ag train -> dev +label": {
+   "level": "text+label",
+   "unique_A": 113172,
+   "unique_B": 4998,
+   "exact": 137,
+   "exact_pct": 2.74,
+   "exact_examples": [
+    "The termination of the \\$5 billion deal stands in opposition to a trend toward more IT outsourcing. ## 4",
+    "Dell's Photo All-In-One Printer 962 prints, scans, faxes and copies for \\$179. ## 4",
+    " SAN FRANCISCO (Reuters) - Oracle Corp. &lt;A HREF= ## 3"
+   ]
+  },
+  "ag train -> test": {
+   "level": "text",
+   "unique_A": 113016,
+   "unique_B": 7582,
+   "exact": 205,
+   "exact_pct": 2.7,
+   "exact_examples": [
+    " NEW YORK (Reuters) - Citigroup Inc. &lt;A HREF=",
+    "WASHINGTON - Federal regulators proposed a record indecency fine of nearly \\$1.2 million Tuesday against Fox Broadcasting Co. for an episode of its reality seri",
+    "The Genesis space capsule, which had orbited the sun for more than three years in an attempt to find clues to the origin of the solar system, crashed to Earth o"
+   ]
+  },
+  "ag train -> test +label": {
+   "level": "text+label",
+   "unique_A": 113172,
+   "unique_B": 7584,
+   "exact": 187,
+   "exact_pct": 2.47,
+   "exact_examples": [
+    "NHL veterans Chris Pronger and Jim McKenzie think this lockout is far worse than the one that wiped out half a season 10 years ago. ## 2",
+    " SAN FRANCISCO (Reuters) - Oracle Corp. &lt;A HREF= ## 3",
+    "SUPREME COURT - The Supreme Court is refusing to hear a challenge to the federal do-not-call telephone registry. Telemarketers have been trying to invoke free-s"
+   ]
+  },
+  "amazon train -> dev": {
+   "level": "text",
+   "unique_A": 115217,
+   "unique_B": 5000,
+   "exact": 2,
+   "exact_pct": 0.04,
+   "exact_examples": [
+    "Good, but there is room for improvement.\n\nI got my Jawbone Bluetooth Headset on May 30, 2007. All parts and accessories come in a very nice, rugged plastic case",
+    "Excellent mobile\n\nExcellent mobile computer, it works perfectly with Movistar Venezuela. a great team 100% recommended, super fast, really fantastic, perfect si"
+   ]
+  },
+  "amazon train -> dev +label": {
+   "level": "text+label",
+   "unique_A": 115223,
+   "unique_B": 5000,
+   "exact": 2,
+   "exact_pct": 0.04,
+   "exact_examples": [
+    "Good, but there is room for improvement.\n\nI got my Jawbone Bluetooth Headset on May 30, 2007. All parts and accessories come in a very nice, rugged plastic case",
+    "Excellent mobile\n\nExcellent mobile computer, it works perfectly with Movistar Venezuela. a great team 100% recommended, super fast, really fantastic, perfect si"
+   ]
+  },
+  "amazon train -> test": {
+   "level": "text",
+   "unique_A": 115217,
+   "unique_B": 24999,
+   "exact": 14,
+   "exact_pct": 0.06,
+   "exact_examples": [
+    "Windows Phones Make a Comeback\n\nAs an avid user of smartphones, for years I've completely ignored a series of dull, uncreative phones running windows. While a v",
+    "Do Not Buy!!!  Will stain your phone.\n\nWhen recieved, the case looked good and appeared to be quality.  After using it for a while, I took the case off to clean",
+    "Best case for the S3!\n\nThis case fits perfect for the Samsung Galaxy S3, it snaps into place and the hole cut outs were perfect. Just looking at the picture you"
+   ]
+  },
+  "amazon train -> test +label": {
+   "level": "text+label",
+   "unique_A": 115223,
+   "unique_B": 24999,
+   "exact": 14,
+   "exact_pct": 0.06,
+   "exact_examples": [
+    "Awesome!!!!\n\n ## helpful",
+    "Poor Product\n\nWe bought the product and tested it.  Z-Rad does not work and, in fact, negatively impacts cell phone signal quality by as much as 17dB  or 98%. C",
+    "Best PHONE ever\n\nIt was contract renewal time, so visions of new phones for myself and my family danced through my head. I'd been pouring over every detail of t"
+   ]
+  },
+  "chemprot train -> dev": {
+   "level": "text",
+   "unique_A": 1653,
+   "unique_B": 910,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "chemprot train -> dev +label": {
+   "level": "text+label",
+   "unique_A": 2001,
+   "unique_B": 1092,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "chemprot train -> test": {
+   "level": "text",
+   "unique_A": 1653,
+   "unique_B": 1397,
+   "exact": 1,
+   "exact_pct": 0.07,
+   "near_dup": 1,
+   "exact_or_near_pct": 0.14,
+   "near_examples": [
+    [
+     "Increased immunohistochemical labeling of HIF-1alpha, VEGF, and << BNP >> in the ventricular myocardium was observed in the banding group and [[ carvedilol ]] a",
+     "increasedimmunohistochemicallabelingofhif1alphavegfandbnpintheventricularmyocardiumwasobservedintheshuntgroupandcarvedilolagainnormalizedthelabeling"
+    ]
+   ],
+   "exact_examples": [
+    "Treatment with << carvedilol >> reversed both protein and mRNA of HIF-1alpha, VEGF, [[ BNP ]], and NGF-beta to the baseline values."
+   ]
+  },
+  "chemprot train -> test +label": {
+   "level": "text+label",
+   "unique_A": 2001,
+   "unique_B": 1693,
+   "exact": 2,
+   "exact_pct": 0.12,
+   "exact_examples": [
+    "Treatment with << carvedilol >> reversed both protein and mRNA of HIF-1alpha, VEGF, [[ BNP ]], and NGF-beta to the baseline values. ## INDIRECT-DOWNREGULATOR",
+    "Treatment with << carvedilol >> reversed both protein and mRNA of HIF-1alpha, VEGF, BNP, and [[ NGF-beta ]] to the baseline values. ## INDIRECT-UPREGULATOR"
+   ]
+  },
+  "citation_intent train -> dev": {
+   "level": "text",
+   "unique_A": 1270,
+   "unique_B": 112,
+   "exact": 43,
+   "exact_pct": 38.39,
+   "near_dup": 0,
+   "exact_or_near_pct": 38.39,
+   "near_examples": [],
+   "exact_examples": [
+    "There is a rich literature on organization and lexical access of morphologically complex words where experiments have been conducted mainly for derivational suf",
+    "As a result , researchers have re-adopted the once-popular knowledge-rich approach , investigating a variety of semantic knowledge sources for common noun resol",
+    "Our most accurate single grammar achieves an F score of 91.6 on the WSJ test set , rivaling discriminative reranking approaches ( Charniak and Johnson , 2005 ) "
+   ]
+  },
+  "citation_intent train -> dev +label": {
+   "level": "text+label",
+   "unique_A": 1290,
+   "unique_B": 112,
+   "exact": 42,
+   "exact_pct": 37.5,
+   "exact_examples": [
+    "We then use the program Snob ( Wallace and Boulton 1968 ; Wallace 2005 ) to cluster these experiences . ## Uses",
+    "A substring in the sentence that corresponds to a node in the representation tree is denoted by assigning the interval of the substring to SNODE of 2 These defi",
+    "The language grounding problem has received significant attention in recent years , owed in part to the wide availability of data sets ( e.g. Flickr , Von Ahn ("
+   ]
+  },
+  "citation_intent train -> test": {
+   "level": "text",
+   "unique_A": 1270,
+   "unique_B": 135,
+   "exact": 48,
+   "exact_pct": 35.56,
+   "near_dup": 0,
+   "exact_or_near_pct": 35.56,
+   "near_examples": [],
+   "exact_examples": [
+    "As a result , researchers have re-adopted the once-popular knowledge-rich approach , investigating a variety of semantic knowledge sources for common noun resol",
+    "Such approaches have been tried recently in restricted cases ( McCallum et al. , 2000 ; Eisner , 2001b ; Lafferty et al. , 2001 ) .",
+    "Our work is inspired by the latent left-linking model in Chang et al. ( 2013 ) and the ILP formulation from Chang et al. ( 2011 ) ."
+   ]
+  },
+  "citation_intent train -> test +label": {
+   "level": "text+label",
+   "unique_A": 1290,
+   "unique_B": 135,
+   "exact": 43,
+   "exact_pct": 31.85,
+   "exact_examples": [
+    "This imbalance foils thresholding strategies , clever as they might be ( Gale & Church , 1991 ; Wu & Xia , 1994 ; Chen , 1996 ) . ## Background",
+    "Thus , over the past few years , along with advances in the use of learning and statistical methods for acquisition of full parsers ( Collins , 1997 ; Charniak ",
+    "As for work on Arabic ( MSA ) , results have been reported on the PATB ( Kulick , Gabbard , and Marcus 2006 ; Diab 2007 ; Green and Manning 2010 ) , the Prague "
+   ]
+  },
+  "hyperpartisan_news train -> dev": {
+   "level": "text",
+   "unique_A": 514,
+   "unique_B": 63,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 1,
+   "exact_or_near_pct": 1.59,
+   "near_examples": [
+    [
+     "The FBI is advising people to hang up if they receive a call from a woman screaming for help. A decades-old virtual kidnapping scam is placing more U.S. residen",
+     "thefbiisadvisingpeopletohangupiftheyreceiveacallfromawomanscreamingforhelpadecadesoldvirtualkidnappingscamisplacingmoreusresidentsatriskofbecomingpotentialvicti"
+    ]
+   ],
+   "exact_examples": []
+  },
+  "hyperpartisan_news train -> dev +label": {
+   "level": "text+label",
+   "unique_A": 514,
+   "unique_B": 64,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "hyperpartisan_news train -> test": {
+   "level": "text",
+   "unique_A": 514,
+   "unique_B": 65,
+   "exact": 51,
+   "exact_pct": 78.46,
+   "near_dup": 0,
+   "exact_or_near_pct": 78.46,
+   "near_examples": [],
+   "exact_examples": [
+    "Well, this is odd. Former President Obama has chosen not to host hard-copy versions of his manuscripts and letters in his presidential library. Is the former Co",
+    "\"Day One\" is a multi-part series in which CBS News' Margaret Brennan speaks with former U.S. government officials on the major foreign policy issues the next pr",
+    "Don't freak out the next time you see President Barack Obama sans wedding ring—he and Michelle are still #goals. In fact, the reason why Obama often goes ringle"
+   ]
+  },
+  "hyperpartisan_news train -> test +label": {
+   "level": "text+label",
+   "unique_A": 514,
+   "unique_B": 65,
+   "exact": 51,
+   "exact_pct": 78.46,
+   "exact_examples": [
+    "BERKELEY, Calif. (KCRA) — Several fights broke out during largely-peaceful protests in Berkeley Sunday afternoon when about 4,000 people converged on the city, ",
+    "Medical science is constantly making cancer breakthroughs, however there’s an extensive process to bring treatments to the public. After making a discovery in t",
+    "President Trump responded to the Senate Republican's inability to pass a skinny version of Obamacare's repeal the only way he knows how: Twitter. Senate Republi"
+   ]
+  },
+  "imdb train -> dev": {
+   "level": "text",
+   "unique_A": 19936,
+   "unique_B": 4996,
+   "exact": 31,
+   "exact_pct": 0.62,
+   "near_dup": 6,
+   "exact_or_near_pct": 0.74,
+   "near_examples": [
+    [
+     "As a low budget enterprise in which the filmmakers themselves are manufacturing and distributing the DVDs themselves, we perhaps shouldn't expect too much from ",
+     "asalowbudgetenterpriseinwhichthefilmmakersthemselvesaremanufacturinganddistributingthedvdsthemselvesweperhapsshouldntexpecttoomuchfrombrokenindiscformandyetwhat"
+    ],
+    [
+     "Imagine the worst skits from Saturday Night Live and Mad TV in one 90 minute movie. Now, imagine that all the humor in those bad skits is removed and replaced w",
+     "imaginetheworstskitsfromsaturdaynightliveandmadtvinone90minutemovienowimaginethatallthehumorinthosebadskitsisremovedandreplacedwithstupiditynowimaginesomething5"
+    ],
+    [
+     "Kurt Russell is at his best as the man who lives off his past glories, Reno Hightower. Robin Williams is his polar opposite in a rare low key performance as Jac",
+     "kurtrussellisathisbestasthemanwholivesoffhispastgloriesrenohightowerrobinwilliamsishispolaroppositeinararelowkeyperformanceasjackdundeehedroppedthebigpassinmore"
+    ]
+   ],
+   "exact_examples": [
+    "German filmmaker Ulli Lommel has managed a task many horror fans thought was impossible: he's unseated fellow Teuton Uwe Boll for the crown of director of the w",
+    "I like Chris Rock, but I feel he is wasted in this film. The idea of remaking Heaven Can Wait is fine, but the filmmakers followed the plot of that turkey too c",
+    "Terminus Paradis was exceptional, but \"Niki ardelean\" comes too late. We already have enough of this and we want something new.Big directors should have no prob"
+   ]
+  },
+  "imdb train -> dev +label": {
+   "level": "text+label",
+   "unique_A": 19936,
+   "unique_B": 4996,
+   "exact": 31,
+   "exact_pct": 0.62,
+   "exact_examples": [
+    "Bette Midler showcases her talents and beauty in \"Diva Las Vegas\". I am thrilled that I taped it and I am able to view whenever I want to. She possesses what it",
+    "THE JIST: See something else.This film was highly rated by Gene Siskel, but after watching it I can't figure out why. The film is definitely original and differ",
+    "'Dead Letter Office' is a low-budget film about a couple of employees of the Australian postal service, struggling to rebuild their damaged lives. Unfortunately"
+   ]
+  },
+  "imdb train -> test": {
+   "level": "text",
+   "unique_A": 19936,
+   "unique_B": 24797,
+   "exact": 103,
+   "exact_pct": 0.42,
+   "near_dup": 1,
+   "exact_or_near_pct": 0.42,
+   "near_examples": [
+    [
+     "The Three Stooges has always been some of the many actors that I have loved. I love just about every one of the shorts that they have made. I love all six of th",
+     "thethreestoogeshasalwaysbeensomeofthemanyactorsthatihavelovedilovejustabouteveryoneoftheshortsthattheyhavemadeiloveallsixofthestoogescurlyshempmoelarryjoeandcur"
+    ]
+   ],
+   "exact_examples": [
+    "Well I guess I know the answer to that question. For the MONEY! We have been so bombarded with Cat In The Hat advertising and merchandise that we almost believe",
+    "Film critics of the world, I apologize. It is your job to give advice to the moviegoing public so that they can wisely choose what to spend money on. But I igno",
+    "Holy cow, what a piece of sh*t this movie is. I didn't how these filmmakers could take a 250 word book and turn it into a movie. I guess they didn't know either"
+   ]
+  },
+  "imdb train -> test +label": {
+   "level": "text+label",
+   "unique_A": 19936,
+   "unique_B": 24797,
+   "exact": 103,
+   "exact_pct": 0.42,
+   "exact_examples": [
+    "For anyone who liked the series this movie will be something to watch. However, it also leaves you wanting more. I loved the way that every character (detective",
+    "Humm, an Italian movie starred by David hasselhoff and Linda Blair, I wasn´t expecting very much, to be honest and in fact, I took even less than I was expectin",
+    "Most movies I can sit through easily, even if I do not particularly like the movie. I am the type of person who recognizes great films even if I do not like the"
+   ]
+  },
+  "rct-20k train -> dev": {
+   "level": "text",
+   "unique_A": 178743,
+   "unique_B": 30120,
+   "exact": 234,
+   "exact_pct": 0.78,
+   "exact_examples": [
+    "The therapeutic efficacy was compared between the two groups .",
+    "No serious adverse events were recorded .",
+    "A multicenter randomized controlled trial was conducted ."
+   ]
+  },
+  "rct-20k train -> dev +label": {
+   "level": "text+label",
+   "unique_A": 178797,
+   "unique_B": 30122,
+   "exact": 230,
+   "exact_pct": 0.76,
+   "exact_examples": [
+    "At the current time , single-fraction IOERT or IORT patients should be treated under strict institutional protocols . ## CONCLUSIONS",
+    "Zorgonderzoek Nederland Medische Wetenschappen and Koningin Wilhelmina Fonds . ## BACKGROUND",
+    "Prospective , randomized clinical study . ## METHODS"
+   ]
+  },
+  "rct-20k train -> test": {
+   "level": "text",
+   "unique_A": 178743,
+   "unique_B": 30009,
+   "exact": 219,
+   "exact_pct": 0.73,
+   "exact_examples": [
+    "No serious adverse events were recorded .",
+    "Randomized controlled trial .",
+    "1b ."
+   ]
+  },
+  "rct-20k train -> test +label": {
+   "level": "text+label",
+   "unique_A": 178797,
+   "unique_B": 30014,
+   "exact": 217,
+   "exact_pct": 0.72,
+   "exact_examples": [
+    "Unique identifier : NCT00059306 . ## BACKGROUND",
+    "Prospective randomized clinical study . ## METHODS",
+    "This study is registered with the Australian New Zealand Clinical Trials Registry , number ACTRN12610000286044 . ## METHODS"
+   ]
+  },
+  "sciie train -> dev": {
+   "level": "text",
+   "unique_A": 1366,
+   "unique_B": 187,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "sciie train -> dev +label": {
+   "level": "text+label",
+   "unique_A": 2110,
+   "unique_B": 304,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "sciie train -> test": {
+   "level": "text",
+   "unique_A": 1366,
+   "unique_B": 397,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "sciie train -> test +label": {
+   "level": "text+label",
+   "unique_A": 2110,
+   "unique_B": 612,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  }
+ },
+ "xnli": {
+  "MNLI-MT train sentences -> XNLI test sentences (en)": {
+   "level": "sentence",
+   "unique_A": 518049,
+   "unique_B": 6677,
+   "exact": 23,
+   "exact_pct": 0.34,
+   "near_dup": 25,
+   "exact_or_near_pct": 0.72,
+   "near_examples": [
+    [
+     "The lake itself lies in the shadow of several high mountains, including Scafell Pike, the highest in England at 977 m (3,205 ft).",
+     "thelakeitselfliesintheshadowofseveralhighmountainsincludingscafelpikethehighestinenglandat977m3205ft"
+    ],
+    [
+     "Retirement of debt securities prior to  trust funds and special funds (except trust revolving funds).",
+     "retirementofdebtsecuritiespriortotrustfundsandspecialfundsexcepttrustrevolvingfunds588"
+    ],
+    [
+     "From a Gothic portico in the middle of town, beside the massive 13th-acentury campanile, a staircase of 90 steps takes you down to the sanctuary's 11th-century ",
+     "fromagothicporticointhemiddleoftownbesidethemassive13thcenturycampanileastaircaseof90stepstakesyoudowntothesanctuarys11thcenturybronzedoors"
+    ]
+   ],
+   "exact_examples": [
+    "Although it helps if you have an interest in American politics, the displays allowing you to listen to a Watergate tape or  interview  Nixon on foreign affairs ",
+    "There is no problem.",
+    "Dominating the mouth of Sant Antoni Bay is the gaunt silhouette of the island of Coniera, or Conejera (meaning  rabbit's warren  or  burrow )."
+   ]
+  },
+  "MNLI-MT train premise+hypothesis -> XNLI test (en)": {
+   "level": "pair",
+   "unique_A": 392549,
+   "unique_B": 5009,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "XNLI dev -> test sentences (en)": {
+   "level": "sentence",
+   "unique_A": 3320,
+   "unique_B": 6677,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "MNLI-MT train sentences -> XNLI test sentences (zh)": {
+   "level": "sentence",
+   "unique_A": 513025,
+   "unique_B": 6677,
+   "exact": 16,
+   "exact_pct": 0.24,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.24,
+   "near_examples": [],
+   "exact_examples": [
+    "我不在乎你是否死了！",
+    "地形是平坦的。",
+    "你做得不够。"
+   ]
+  },
+  "MNLI-MT train premise+hypothesis -> XNLI test (zh)": {
+   "level": "pair",
+   "unique_A": 392142,
+   "unique_B": 5009,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "XNLI dev -> test sentences (zh)": {
+   "level": "sentence",
+   "unique_A": 3319,
+   "unique_B": 6677,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "MNLI-MT train sentences -> XNLI test sentences (vi)": {
+   "level": "sentence",
+   "unique_A": 515603,
+   "unique_B": 6676,
+   "exact": 10,
+   "exact_pct": 0.15,
+   "near_dup": 8,
+   "exact_or_near_pct": 0.27,
+   "near_examples": [
+    [
+     "Tôi đã không nói chuyện với anh ta nữa.",
+     "tôiđãkhôngnóichuyệnvớianhta"
+    ],
+    [
+     "Không có kế hoạch IT.",
+     "khôngcókếhoạch"
+    ],
+    [
+     "'Chúng tôi biết chính xác nó có ý nghĩa gì.",
+     "tôibiếtchínhxácnócóýnghĩagì"
+    ]
+   ],
+   "exact_examples": [
+    "Tôi đang rất mong chờ điều đó",
+    "Cô ấy rất hạnh phúc.",
+    "Đó là một cuộc trò chuyện thú vị."
+   ]
+  },
+  "MNLI-MT train premise+hypothesis -> XNLI test (vi)": {
+   "level": "pair",
+   "unique_A": 392384,
+   "unique_B": 5010,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "XNLI dev -> test sentences (vi)": {
+   "level": "sentence",
+   "unique_A": 3319,
+   "unique_B": 6676,
+   "exact": 1,
+   "exact_pct": 0.01,
+   "exact_examples": [
+    "Trong vườn thú của chúng tôi, chúng tôi tin rằng môi trường sống nhân tạo tốt hơn so với môi trường sống tự nhiên."
+   ]
+  },
+  "MNLI-MT train sentences -> XNLI test sentences (de)": {
+   "level": "sentence",
+   "unique_A": 515801,
+   "unique_B": 6678,
+   "exact": 17,
+   "exact_pct": 0.25,
+   "near_dup": 4,
+   "exact_or_near_pct": 0.31,
+   "near_examples": [
+    [
+     "Wieviele Kinder haben Sie?",
+     "wievielekinderhabensievor"
+    ],
+    [
+     "Ja, das ist die Wahrheit.",
+     "dasistdiewahrheit"
+    ],
+    [
+     "war schön mit dir zu sprechen.",
+     "eswarschönmitdirzusprechen"
+    ]
+   ],
+   "exact_examples": [
+    "Ich habe viele Kinder.",
+    "Ich schlafe nachts wie ein Baby!",
+    "Der Plan ist wichtig."
+   ]
+  },
+  "MNLI-MT train premise+hypothesis -> XNLI test (de)": {
+   "level": "pair",
+   "unique_A": 392402,
+   "unique_B": 5009,
+   "exact": 1,
+   "exact_pct": 0.02,
+   "exact_examples": [
+    "Ich freue mich darauf ## Ich freue mich schon darauf!"
+   ]
+  },
+  "XNLI dev -> test sentences (de)": {
+   "level": "sentence",
+   "unique_A": 3319,
+   "unique_B": 6678,
+   "exact": 1,
+   "exact_pct": 0.01,
+   "exact_examples": [
+    "Ich war noch nie in Texas."
+   ]
+  },
+  "MNLI-MT train sentences -> XNLI test sentences (es)": {
+   "level": "sentence",
+   "unique_A": 515339,
+   "unique_B": 6675,
+   "exact": 11,
+   "exact_pct": 0.16,
+   "near_dup": 12,
+   "exact_or_near_pct": 0.34,
+   "near_examples": [
+    [
+     "No hay problema.",
+     "ohnohayproblema"
+    ],
+    [
+     "Sí, esa es la verdad.",
+     "esaeslaverdad"
+    ],
+    [
+     "Tenía miedo de que la matara.",
+     "teníamiedodequelamataran"
+    ]
+   ],
+   "exact_examples": [
+    "No tengo hijos.",
+    "Ha sido una conversación agradable.",
+    "Lo entiendo muy bien."
+   ]
+  },
+  "MNLI-MT train premise+hypothesis -> XNLI test (es)": {
+   "level": "pair",
+   "unique_A": 392351,
+   "unique_B": 5010,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "XNLI dev -> test sentences (es)": {
+   "level": "sentence",
+   "unique_A": 3320,
+   "unique_B": 6675,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "MNLI-MT train sentences -> XNLI test sentences (fr)": {
+   "level": "sentence",
+   "unique_A": 514496,
+   "unique_B": 6676,
+   "exact": 22,
+   "exact_pct": 0.33,
+   "near_dup": 2,
+   "exact_or_near_pct": 0.36,
+   "near_examples": [
+    [
+     "Pour voir l'impact de Cluny sur la campagne environnante, visitez quelques-uns des villages dont les églises romanes ont été construites par les architectes de ",
+     "pourvoirlimpactdeclunysurlacampagneenvironnantevisitezquelquesunsdesvillagesdontleséglisesromanesontétéconstruitesparlesarchitectesdeclunyetparmieuxsaintvincent"
+    ],
+    [
+     "Non, ce n'est pas vrai du tout.",
+     "cenestpasvraidutout"
+    ]
+   ],
+   "exact_examples": [
+    "Je dors comme un bébé la nuit !",
+    "Il n'y a pas de problème.",
+    "Je n'ai pas d'enfants."
+   ]
+  },
+  "MNLI-MT train premise+hypothesis -> XNLI test (fr)": {
+   "level": "pair",
+   "unique_A": 392296,
+   "unique_B": 5010,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "XNLI dev -> test sentences (fr)": {
+   "level": "sentence",
+   "unique_A": 3320,
+   "unique_B": 6676,
+   "exact": 2,
+   "exact_pct": 0.03,
+   "exact_examples": [
+    "La Bible du roi Jacques ne contient que l'Ancien Testament.",
+    "Et, bien sûr, la compréhension de la liberté au XVIIIe siècle culmine avec ces deux chefs d’œuvre que sont la Constitution et la Déclaration des droits."
+   ]
+  },
+  "WHY B/C 'held-out' mq rows contained in the XNLI pretraining file": {
+   "contained": 4000,
+   "of": 4000,
+   "note": "by construction in build_heldout.py:46; held out from the MLQA rows only, NOT from section-14 encoders pretrained on pairs_*"
+  }
+ },
+ "advglue": {
+  "sst2 fields": {
+   "n": 1420,
+   "keys": [
+    "data_construction",
+    "idx",
+    "label",
+    "method",
+    "original_sentence",
+    "sentence"
+   ],
+   "methods": [
+    [
+     "CheckList",
+     322
+    ],
+    [
+     "TextFooler",
+     204
+    ],
+    [
+     "TextBugger",
+     197
+    ],
+    [
+     "SememePSO",
+     175
+    ],
+    [
+     "StressTest",
+     156
+    ],
+    [
+     "T3",
+     153
+    ],
+    [
+     "BERT-ATTACK",
+     91
+    ],
+    [
+     "SemAttack",
+     64
+    ]
+   ]
+  },
+  "GLUE dev (used for model selection) sst2/validation -> AdvGLUE test sst2: any field": {
+   "level": "sentence (unperturbed side or original)",
+   "unique_A": 872,
+   "unique_B": 1420,
+   "exact": 42,
+   "exact_pct": 2.96,
+   "near_dup": 382,
+   "exact_or_near_pct": 29.86,
+   "near_examples": [
+    [
+     "@daily  this riveting world war ii moral suspense story deals with the shadow side of american culture : racial prejudice in its ugly and diverse forms . ",
+     "thisrivetingworldwariimoralsuspensestorydealswiththeshadowsideofamericancultureracialprejudiceinitsuglyanddiverseforms"
+    ],
+    [
+     "this riveting world war ii moral suspense story deals with the shadow side of american culture : racial prejudice in its ugly and diverse forms .  https://t.co/",
+     "thisrivetingworldwariimoralsuspensestorydealswiththeshadowsideofamericancultureracialprejudiceinitsuglyanddiverseforms"
+    ],
+    [
+     "this riveting world war ii moral suspense story deals with the shadow side of american culture : racial prejudice in its ugly and diverse forms .  https://t.co/",
+     "thisrivetingworldwariimoralsuspensestorydealswiththeshadowsideofamericancultureracialprejudiceinitsuglyanddiverseforms"
+    ]
+   ],
+   "exact_examples": [
+    " The director knows how to apply textural gloss , bu t his portrait of sex - as - war is strictly sitcom.",
+    " Aside from minor tinkering , this is the same movie you probably l oved in 1994 , except that it looks e ven better.",
+    " A great ensemble cast ca n ' t li ft this heartfelt enterprise out of the familiar."
+   ]
+  },
+  "GLUE dev (used for model selection) sst2/validation -> AdvGLUE ORIGINAL text sst2": {
+   "level": "pre-perturbation source",
+   "unique_A": 872,
+   "unique_B": 517,
+   "exact": 517,
+   "exact_pct": 100.0,
+   "exact_examples": [
+    "this riveting world war ii moral suspense story deals with the shadow side of american culture : racial prejudice in its ugly and diverse forms . ",
+    "reign of fire looks as if it was made without much thought -- and is best watched that way . ",
+    "that is a compliment to kuras and miller . "
+   ]
+  },
+  "GLUE train (used for FT + JEPA pretraining) sst2/train -> AdvGLUE test sst2: any field": {
+   "level": "sentence (unperturbed side or original)",
+   "unique_A": 58573,
+   "unique_B": 1420,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "GLUE train (used for FT + JEPA pretraining) sst2/train -> AdvGLUE ORIGINAL text sst2": {
+   "level": "pre-perturbation source",
+   "unique_A": 58573,
+   "unique_B": 517,
+   "exact": 2,
+   "exact_pct": 0.39,
+   "exact_examples": [
+    "cool ? ",
+    "bad . "
+   ]
+  },
+  "qqp fields": {
+   "n": 422,
+   "keys": [
+    "data_construction",
+    "idx",
+    "label",
+    "method",
+    "original_question2",
+    "question1",
+    "question2"
+   ],
+   "methods": [
+    [
+     "TextBugger",
+     151
+    ],
+    [
+     "SemAttack",
+     75
+    ],
+    [
+     "CheckList",
+     65
+    ],
+    [
+     "TextFooler",
+     42
+    ],
+    [
+     "SememePSO",
+     35
+    ],
+    [
+     "T3",
+     22
+    ],
+    [
+     "BERT-ATTACK",
+     17
+    ],
+    [
+     "SCPN",
+     15
+    ]
+   ]
+  },
+  "GLUE dev (used for model selection) qqp/validation -> AdvGLUE test qqp: any field": {
+   "level": "sentence (unperturbed side or original)",
+   "unique_A": 73172,
+   "unique_B": 677,
+   "exact": 222,
+   "exact_pct": 32.79,
+   "near_dup": 25,
+   "exact_or_near_pct": 36.48,
+   "near_examples": [
+    [
+     " Hiw can one wake up early in the morning?",
+     "howcanonewakeupearlyinthemorning"
+    ],
+    [
+     " What are the prospects of Operations Management in Idnia?",
+     "whataretheprospectsofoperationsmanagementinindia"
+    ],
+    [
+     " What are the good ways to eradicate the beging system in India?",
+     "whatarethegoodwaystoeradicatethebeggingsysteminindia"
+    ]
+   ],
+   "exact_examples": [
+    "Only you know the world is about to explode in 5 years, what would you do?",
+    "What's the trick to a Rubik's Cube ?",
+    "What’s the happiest day of your life ? Why ?"
+   ]
+  },
+  "GLUE dev (used for model selection) qqp/validation -> AdvGLUE ORIGINAL text qqp": {
+   "level": "pre-perturbation source",
+   "unique_A": 73172,
+   "unique_B": 210,
+   "exact": 210,
+   "exact_pct": 100.0,
+   "exact_examples": [
+    "Only you know the world is about to explode in 5 years, what would you do?",
+    "What are the best ways to remove hard water stains from shower doors?",
+    "What is the most embarrassing moment in front of your parents?"
+   ]
+  },
+  "GLUE train (used for FT + JEPA pretraining) qqp/train -> AdvGLUE test qqp: any field": {
+   "level": "sentence (unperturbed side or original)",
+   "unique_A": 492471,
+   "unique_B": 677,
+   "exact": 123,
+   "exact_pct": 18.17,
+   "near_dup": 14,
+   "exact_or_near_pct": 20.24,
+   "near_examples": [
+    [
+     "Will the Airtel 4g SIM cartes work in 2G phones ? If not , will it at least work in 3G phones ?",
+     "willtheairtel4gsimcardworkin2gphonesifnotwillitatleastworkin3gphones"
+    ],
+    [
+     " Who is the best singer of all tine?",
+     "whoisthebestsingerofalltime"
+    ],
+    [
+     " What are some good gift ideas for my parens from my first salary?",
+     "whataresomegoodgiftideasformyparentsfrommyfirstsalary"
+    ]
+   ],
+   "exact_examples": [
+    "What's the trick to a Rubik's Cube ?",
+    "What’s the happiest day of your life ? Why ?",
+    "Do you like China? And why?"
+   ]
+  },
+  "GLUE train (used for FT + JEPA pretraining) qqp/train -> AdvGLUE ORIGINAL text qqp": {
+   "level": "pre-perturbation source",
+   "unique_A": 492471,
+   "unique_B": 210,
+   "exact": 115,
+   "exact_pct": 54.76,
+   "exact_examples": [
+    "What are the best ways to remove hard water stains from shower doors?",
+    "What is the first word ever spoken ?",
+    "What is the meaning of imperialism ?"
+   ]
+  },
+  "mnli fields": {
+   "n": 766,
+   "keys": [
+    "data_construction",
+    "hypothesis",
+    "idx",
+    "label",
+    "method",
+    "original_hypothesis",
+    "premise"
+   ],
+   "methods": [
+    [
+     "TextBugger",
+     207
+    ],
+    [
+     "SememePSO",
+     103
+    ],
+    [
+     "CheckList",
+     102
+    ],
+    [
+     "StressTest",
+     94
+    ],
+    [
+     "BERT-ATTACK",
+     56
+    ],
+    [
+     "SemAttack",
+     54
+    ],
+    [
+     "SCPN",
+     54
+    ],
+    [
+     "T3",
+     52
+    ]
+   ]
+  },
+  "GLUE dev (used for model selection) mnli/validation_matched -> AdvGLUE test mnli: any field": {
+   "level": "sentence (unperturbed side or original)",
+   "unique_A": 13135,
+   "unique_B": 1270,
+   "exact": 542,
+   "exact_pct": 42.68,
+   "near_dup": 229,
+   "exact_or_near_pct": 60.71,
+   "near_examples": [
+    [
+     " The 37 hectares ( 91 acres ) of garxen are set on lands abov e the Wag Wag River , which twists through a steep and narrow valley.",
+     "the37hectares91acresofgardenaresetonlandsabovethewagwagriverwhichtwiststhroughasteepandnarrowvalley"
+    ],
+    [
+     "@daily  I think it was Sherlock Holmes?",
+     "ithinkitwassherlockholmes"
+    ],
+    [
+     "Balck professionals braid their hair to display their ethnic pride.",
+     "blackprofessionalsbraidtheirhairtodisplaytheirethnicpride"
+    ]
+   ],
+   "exact_examples": [
+    "GAO's past work talks about achieving the first knowledge point.",
+    "The show , which begins each evening at 9 : 00 p . m . , relates in melodramatic fashion the history of Istanbul while coloured floodlights illuminate the spect",
+    "You wonder if it's possible to rehabilitate those types of people."
+   ]
+  },
+  "GLUE dev (used for model selection) mnli/validation_matched -> AdvGLUE ORIGINAL text mnli": {
+   "level": "pre-perturbation source",
+   "unique_A": 13135,
+   "unique_B": 523,
+   "exact": 523,
+   "exact_pct": 100.0,
+   "exact_examples": [
+    "The show, which begins each evening at 9:00 p.m. , relates in melodramatic fashion the history of Istanbul while coloured floodlights illuminate the spectacular",
+    "GAO's past work talks about achieving the first knowledge point.",
+    "Every August young women convene to light joss sticks and some even climb the nine - meter ( 30 - ft ) rock to pray for good husbands ."
+   ]
+  },
+  "GLUE train (used for FT + JEPA pretraining) mnli/train -> AdvGLUE test mnli: any field": {
+   "level": "sentence (unperturbed side or original)",
+   "unique_A": 518049,
+   "unique_B": 1270,
+   "exact": 9,
+   "exact_pct": 0.71,
+   "near_dup": 9,
+   "exact_or_near_pct": 1.42,
+   "near_examples": [
+    [
+     "Reportedly the biggest payment made in such a case , it is unusually a nick in Texaco's annual revenue of more than $ 30 billion .",
+     "reportedlythebiggestpaymentmadeinsuchacaseitishardlyanickintexacosannualrevenueofmorethan30billion"
+    ],
+    [
+     " Reportedly the biggest payment made in such a case , it is hadly a nick in Texaco ' s annual revenue of more than $ 30 billion.",
+     "reportedlythebiggestpaymentmadeinsuchacaseitishardlyanickintexacosannualrevenueofmorethan30billion"
+    ],
+    [
+     "Reportedly the biggest payment made in such a case , it is literally a nick in Texaco's annual revenue of more than $ 30 billion .",
+     "reportedlythebiggestpaymentmadeinsuchacaseitishardlyanickintexacosannualrevenueofmorethan30billion"
+    ]
+   ],
+   "exact_examples": [
+    "Another White House murder mystery and a chance to bash the genre.",
+    "To the northwest of the chateau, the Grand Trianon palace, surrounded by pleasantly unpompous gardens, was the home of Louis XIV's mistress, Madame de Maintenon",
+    "The experiment lasted only until Ahkenaten's death when almost all records relating to the King were destroyed ."
+   ]
+  },
+  "GLUE train (used for FT + JEPA pretraining) mnli/train -> AdvGLUE ORIGINAL text mnli": {
+   "level": "pre-perturbation source",
+   "unique_A": 518049,
+   "unique_B": 523,
+   "exact": 12,
+   "exact_pct": 2.29,
+   "exact_examples": [
+    "Another White House murder mystery and a chance to bash the genre.",
+    "Where are you located ?",
+    "Introduction"
+   ]
+  },
+  "mnli-mm fields": {
+   "n": 1098,
+   "keys": [
+    "data_construction",
+    "hypothesis",
+    "idx",
+    "label",
+    "method",
+    "original_premise",
+    "premise"
+   ],
+   "methods": [
+    [
+     "StressTest",
+     298
+    ],
+    [
+     "TextBugger",
+     195
+    ],
+    [
+     "ANLI",
+     193
+    ],
+    [
+     "CheckList",
+     86
+    ],
+    [
+     "SemAttack",
+     74
+    ],
+    [
+     "SCPN",
+     62
+    ],
+    [
+     "SememePSO",
+     58
+    ],
+    [
+     "BERT-ATTACK",
+     58
+    ]
+   ]
+  },
+  "GLUE dev (used for model selection) mnli/validation_mismatched -> AdvGLUE test mnli-mm: any field": {
+   "level": "sentence (unperturbed side or original)",
+   "unique_A": 13149,
+   "unique_B": 1928,
+   "exact": 496,
+   "exact_pct": 25.73,
+   "near_dup": 198,
+   "exact_or_near_pct": 36.0,
+   "near_examples": [
+    [
+     "@daily  Perhaps one day we shall find an Etruscan library, buried deep in the Italian countryside; but for the present, we have to make do with what we have, wh",
+     "perhapsonedayweshallfindanetruscanlibraryburieddeepintheitaliancountrysidebutforthepresentwehavetomakedowithwhatwehavewhichispreciouslittle"
+    ],
+    [
+     "@sVLoMS All planes that lose signal while losing radio connection are due to damage to the plane.",
+     "allplanesthatlosesignalwhilelosingradioconnectionareduetodamagetotheplane"
+    ],
+    [
+     "it 's a favorite story about anything .",
+     "afavoritestoryaboutanything"
+    ]
+   ],
+   "exact_examples": [
+    "It was about seven or eight feet tall.",
+    "Bryson gives examples that are in the Post complete with graphics .",
+    "She's a, she works in a warehouse now, actually."
+   ]
+  },
+  "GLUE dev (used for model selection) mnli/validation_mismatched -> AdvGLUE ORIGINAL text mnli-mm": {
+   "level": "pre-perturbation source",
+   "unique_A": 13149,
+   "unique_B": 478,
+   "exact": 478,
+   "exact_pct": 100.0,
+   "exact_examples": [
+    "I cannot overemphasize the importance of your support.",
+    "It was about seven or eight feet tall.",
+    "Measurement is not an important part of apparel sales."
+   ]
+  },
+  "GLUE train (used for FT + JEPA pretraining) mnli/train -> AdvGLUE test mnli-mm: any field": {
+   "level": "sentence (unperturbed side or original)",
+   "unique_A": 518049,
+   "unique_B": 1928,
+   "exact": 2,
+   "exact_pct": 0.1,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.1,
+   "near_examples": [],
+   "exact_examples": [
+    " I do n ot.",
+    "they did n't ."
+   ]
+  },
+  "GLUE train (used for FT + JEPA pretraining) mnli/train -> AdvGLUE ORIGINAL text mnli-mm": {
+   "level": "pre-perturbation source",
+   "unique_A": 518049,
+   "unique_B": 478,
+   "exact": 1,
+   "exact_pct": 0.21,
+   "exact_examples": [
+    "I do not."
+   ]
+  },
+  "qnli fields": {
+   "n": 968,
+   "keys": [
+    "data_construction",
+    "idx",
+    "label",
+    "method",
+    "original_question",
+    "question",
+    "sentence"
+   ],
+   "methods": [
+    [
+     "CheckList",
+     189
+    ],
+    [
+     "TextBugger",
+     139
+    ],
+    [
+     "T3",
+     124
+    ],
+    [
+     "StressTest",
+     110
+    ],
+    [
+     "SememePSO",
+     98
+    ],
+    [
+     "TextFooler",
+     73
+    ],
+    [
+     "SemAttack",
+     72
+    ],
+    [
+     "BERT-ATTACK",
+     71
+    ]
+   ]
+  },
+  "GLUE dev (used for model selection) qnli/validation -> AdvGLUE test qnli: any field": {
+   "level": "sentence (unperturbed side or original)",
+   "unique_A": 8011,
+   "unique_B": 1549,
+   "exact": 503,
+   "exact_pct": 32.47,
+   "near_dup": 236,
+   "exact_or_near_pct": 47.71,
+   "near_examples": [
+    [
+     "@UlYkxM It was in this place in Tours that the prétendus réformés (\"these supposedly 'reformed'\") habitually gathered at night, both for political purposes, and",
+     "itwasinthisplaceintoursthattheprétendusréformésthesesupposedlyreformedhabituallygatheredatnightbothforpoliticalpurposesandforprayerandsingingpsalms"
+    ],
+    [
+     "https://t.co/AXOj12 It was in this place in Tours that the prétendus réformés (\"these supposedly 'reformed'\") habitually gathered at night, both for political p",
+     "itwasinthisplaceintoursthattheprétendusréformésthesesupposedlyreformedhabituallygatheredatnightbothforpoliticalpurposesandforprayerandsingingpsalms"
+    ],
+    [
+     "https://t.co/4SVH93 It was in this place in Tours that the prétendus réformés (\"these supposedly 'reformed'\") habitually gathered at night, both for political p",
+     "itwasinthisplaceintoursthattheprétendusréformésthesesupposedlyreformedhabituallygatheredatnightbothforpoliticalpurposesandforprayerandsingingpsalms"
+    ]
+   ],
+   "exact_examples": [
+    "Which company owns ABC?",
+    "Grissom, White, and Chaffee decided to name their flight Apollo 1 as a motivational focus on the first manned flight.",
+    "What did Kenya name itself on December 12 , 1964 ?"
+   ]
+  },
+  "GLUE dev (used for model selection) qnli/validation -> AdvGLUE ORIGINAL text qnli": {
+   "level": "pre-perturbation source",
+   "unique_A": 8011,
+   "unique_B": 482,
+   "exact": 482,
+   "exact_pct": 100.0,
+   "exact_examples": [
+    "Each year, the southern California area has about 10,000 earthquakes.",
+    "How many paid holiday days does the Working Time directive require workers to have each year?",
+    "How many Victorians are Buddhist?"
+   ]
+  },
+  "GLUE train (used for FT + JEPA pretraining) qnli/train -> AdvGLUE test qnli: any field": {
+   "level": "sentence (unperturbed side or original)",
+   "unique_A": 110956,
+   "unique_B": 1549,
+   "exact": 1,
+   "exact_pct": 0.06,
+   "near_dup": 1,
+   "exact_or_near_pct": 0.13,
+   "near_examples": [
+    [
+     "During the 16th and 17th centuries, in particular at the height of its power under the reign of Suleiman the Magnificent, the Ottoman Empire was a powerful mult",
+     "duringthe16thand17thcenturiesinparticularattheheightofitspowerunderthereignofsuleimanthemagnificenttheottomanempirewasamultinationalmultilingualempirecontrollin"
+    ]
+   ],
+   "exact_examples": [
+    "Many theories have been suggested in immunology from the end of the nineteenth century up to the present time."
+   ]
+  },
+  "GLUE train (used for FT + JEPA pretraining) qnli/train -> AdvGLUE ORIGINAL text qnli": {
+   "level": "pre-perturbation source",
+   "unique_A": 110956,
+   "unique_B": 482,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "rte fields": {
+   "n": 304,
+   "keys": [
+    "data_construction",
+    "idx",
+    "label",
+    "method",
+    "original_sentence2",
+    "sentence1",
+    "sentence2"
+   ],
+   "methods": [
+    [
+     "CheckList",
+     46
+    ],
+    [
+     "TextBugger",
+     44
+    ],
+    [
+     "TextFooler",
+     43
+    ],
+    [
+     "StressTest",
+     42
+    ],
+    [
+     "BERT-ATTACK",
+     31
+    ],
+    [
+     "SememePSO",
+     27
+    ],
+    [
+     "SemAttack",
+     23
+    ],
+    [
+     "SCPN",
+     22
+    ]
+   ]
+  },
+  "GLUE dev (used for model selection) rte/validation -> AdvGLUE test rte: any field": {
+   "level": "sentence (unperturbed side or original)",
+   "unique_A": 539,
+   "unique_B": 473,
+   "exact": 172,
+   "exact_pct": 36.36,
+   "near_dup": 127,
+   "exact_or_near_pct": 63.21,
+   "near_examples": [
+    [
+     "Capital punishment is a deterrent to crime. @nAeeoR",
+     "capitalpunishmentisadeterrenttocrime"
+    ],
+    [
+     "Both sides of this argument are donated in this paper , but it is the attempt of this paper to emphasize that the legalization of drugs would be destructive to ",
+     "bothsidesofthisargumentarepresentedinthispaperbutitistheattemptofthispapertoemphasizethatthelegalizationofdrugswouldbedestructivetooursociety"
+    ],
+    [
+     "Both sides of this argument are presented in this paper , but it is the attempt of this paper to emphasizes that the legalization of drugs would be destructive ",
+     "bothsidesofthisargumentarepresentedinthispaperbutitistheattemptofthispapertoemphasizethatthelegalizationofdrugswouldbedestructivetooursociety"
+    ]
+   ],
+   "exact_examples": [
+    "Swansea striker Lee Trundle has negotiated a lucrative image-rights deal with the League One club.",
+    "A case of rabies was confirmed.",
+    "Marine vegetation is  harvested."
+   ]
+  },
+  "GLUE dev (used for model selection) rte/validation -> AdvGLUE ORIGINAL text rte": {
+   "level": "pre-perturbation source",
+   "unique_A": 539,
+   "unique_B": 174,
+   "exact": 171,
+   "exact_pct": 98.28,
+   "exact_examples": [
+    "Bovine spongiform encephalopathy is another name for the \"mad cow disease\".",
+    "A case of rabies was confirmed .",
+    "Lee Trundle is in business with the League One club."
+   ]
+  },
+  "GLUE train (used for FT + JEPA pretraining) rte/train -> AdvGLUE test rte: any field": {
+   "level": "sentence (unperturbed side or original)",
+   "unique_A": 4503,
+   "unique_B": 473,
+   "exact": 38,
+   "exact_pct": 8.03,
+   "near_dup": 18,
+   "exact_or_near_pct": 11.84,
+   "near_examples": [
+    [
+     "@lRg6hU Today's best estimate of giant panda numbers in the wild is about 1,100 individuals living in up to 32 separate populations mostly in China's Sichuan Pr",
+     "todaysbestestimateofgiantpandanumbersinthewildisabout1100individualslivinginupto32separatepopulationsmostlyinchinassichuanprovincebutalsoinshaanxiandgansuprovin"
+    ],
+    [
+     "The Dalai Lama has been living in exile since 10,000.",
+     "thedalailamahasbeenlivinginexilesince1950"
+    ],
+    [
+     "@daily  Spirou was created by Rob-Vel.",
+     "spirouwascreatedbyrobvel"
+    ]
+   ],
+   "exact_examples": [
+    "A case of rabies was confirmed.",
+    "Cyrillic is an alphabet used for certain Slavic languages , such as Russian .",
+    "A typhoon batters the Philippines."
+   ]
+  },
+  "GLUE train (used for FT + JEPA pretraining) rte/train -> AdvGLUE ORIGINAL text rte": {
+   "level": "pre-perturbation source",
+   "unique_A": 4503,
+   "unique_B": 174,
+   "exact": 30,
+   "exact_pct": 17.24,
+   "exact_examples": [
+    "Cyrillic is an alphabet used for certain Slavic languages , such as Russian .",
+    "A case of rabies was confirmed .",
+    "A typhoon batters the Philippines ."
+   ]
+  }
+ },
+ "superglue": {
+  "boolq train -> validation": {
+   "level": "full input",
+   "unique_A": 9425,
+   "unique_B": 3269,
+   "exact": 4,
+   "exact_pct": 0.12,
+   "near_dup": 997,
+   "exact_or_near_pct": 30.62,
+   "near_examples": [
+    [
+     "is the rampage movie based on the game ## Rampage (2018 film) -- Rampage is a 2018 American science fiction monster film directed by Brad Peyton, and loosely ba",
+     "isthemovierampagebasedonrealeventsrampage2018filmrampageisa2018americansciencefictionmonsterfilmdirectedbybradpeytonandlooselybasedonthevideogameseriesofthesame"
+    ],
+    [
+     "is northern ireland the same as republic of ireland ## Northern Ireland -- Northern Ireland (Irish: Tuaisceart Éireann (ˈt̪ɣuəʃcəɾɣt̪ɣ ˈeːɾjən̪ɣ) ( listen); Uls",
+     "isnorthernirelandapartofgreatbritainnorthernirelandnorthernirelandirishtuaisceartéireannˈt̪ɣuəʃcəɾɣt̪ɣˈeːɾjən̪ɣlistenulsterscotsnorlinairlannisapartoftheunitedk"
+    ],
+    [
+     "is there a sequel to the movie i am four ## I Am Number Four (film) -- In 2011, screenwriter Noxon told Collider.com that plans for an imminent sequel were shel",
+     "isthereasequeltoiam4iamnumberfourfilmin2011screenwriternoxontoldcollidercomthatplansforanimminentsequelwereshelvedduetothedisappointingperformanceofthefirstinst"
+    ]
+   ],
+   "exact_examples": [
+    "is a woodchuck and a ground hog the same thing ## Groundhog -- The groundhog (Marmota monax), also known as a woodchuck, is a rodent of the family Sciuridae, be",
+    "is ihop and applebee's owned by the same company ## Dine Brands Global -- Dine Brands Global Inc, formerly DineEquity Inc., and before that IHOP Corporation, is",
+    "does fitness(as used in biology) and survival have the same meaning ## Fitness (biology) -- The term ``Darwinian fitness'' can be used to make clear the distinc"
+   ]
+  },
+  "cb train -> validation": {
+   "level": "full input",
+   "unique_A": 250,
+   "unique_B": 56,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "copa train -> validation": {
+   "level": "full input",
+   "unique_A": 400,
+   "unique_B": 100,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "rte train -> validation": {
+   "level": "full input",
+   "unique_A": 2487,
+   "unique_B": 277,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 10,
+   "exact_or_near_pct": 3.61,
+   "near_examples": [
+    [
+     "The humane organization, Caritas, quoting its branch in Iraq, announced today, in Germany, that several Iraqi hospitals, especially Saddam Hospital, which is co",
+     "thehumaneorganizationcaritasquotingitsbranchiniraqannouncedtodayingermanythatseveraliraqihospitalsespeciallysaddamhospitalwhichisconsideredthebiggesthospitalini"
+    ],
+    [
+     "Nokia, Texas Instruments and other leading makers of mobile phones have formally complained to Brussels that Qualcomm, the US mobile chipmaker, has unfairly use",
+     "nokiatexasinstrumentsandotherleadingmakersofmobilephoneshaveformallycomplainedtobrusselsthatqualcommtheusmobilechipmakerhasunfairlyuseditspatentson3gtechnologie"
+    ],
+    [
+     "Jean-Claude Trichet, the European Central Bank president, made it clear, on Wednesday, that he would oppose unwarranted political attempts to remove Antonio Faz",
+     "jeanclaudetrichettheeuropeancentralbankpresidentmadeitclearonwednesdaythathewouldopposeunwarrantedpoliticalattemptstoremoveantoniofaziothebankofitalygovernoreng"
+    ]
+   ],
+   "exact_examples": []
+  },
+  "wic train -> validation": {
+   "level": "full input",
+   "unique_A": 5427,
+   "unique_B": 638,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "wsc train -> validation": {
+   "level": "full input",
+   "unique_A": 520,
+   "unique_B": 95,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "multirc train -> validation": {
+   "level": "full input",
+   "unique_A": 27149,
+   "unique_B": 4835,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  }
+ },
+ "wiki": {
+  "wiki cap10k -> MLQA test context sentences (en)": {
+   "level": "sentence",
+   "unique_A": 637457,
+   "unique_B": 76016,
+   "exact": 2709,
+   "exact_pct": 3.56,
+   "exact_examples": [
+    "Judges and other judicial officials are appointed after passing entry exams.",
+    "Farmers plowed and planted seeds in the fields, which were irrigated with ditches and canals.",
+    "Crew members created T-shirts during filming saying, \"Yes Guv'nor, My Ass\" that mocked Scott's unfavorable comparison of U."
+   ]
+  },
+  "wiki cap10k -> MLQA test context sentences (es)": {
+   "level": "sentence",
+   "unique_A": 1002011,
+   "unique_B": 21198,
+   "exact": 1353,
+   "exact_pct": 6.38,
+   "exact_examples": [
+    "Muchos invertebrados también pueden reproducirse asexualmente.",
+    "Esto se conoce como la regla 68-95-99.",
+    "y llanamente, Amigos, dejemos nuestras disputas, primer verso de la Oda a la Alegría, del poeta alemán Friedrich von Schiller en el que llamaba a los intelectua"
+   ]
+  },
+  "wiki cap10k -> MLQA test context sentences (de)": {
+   "level": "sentence",
+   "unique_A": 1548549,
+   "unique_B": 24234,
+   "exact": 1407,
+   "exact_pct": 5.81,
+   "exact_examples": [
+    "Durch die Pax Mongolica gab es auch hier erhöhte Reisetätigkeit in beide Richtungen und einen Technologietransfer nach Europa.",
+    "1963 wurde das erste Repräsentantenhaus eröffnet, 1965 erfolgte die Gründung der ersten Partei (National Party).",
+    "Guevara zeigte sich allerdings enttäuscht von der Sowjetunion, die im Sinne ihrer außenpolitischen Doktrin der „friedlichen Koexistenz“ auf dem Höhepunkt der Ku"
+   ]
+  },
+  "wiki cap10k -> MLQA test context sentences (ar)": {
+   "level": "sentence",
+   "unique_A": 501979,
+   "unique_B": 27297,
+   "exact": 5182,
+   "exact_pct": 18.98,
+   "exact_examples": [
+    "لاحقًا مُنح آرمسترونغ الدكتوراه الفخرية من عدة جامعات.",
+    "وفي داخل الجزيء فإن الإلكترونات تتحرك تحت تأثير عدة أنوية بحيث تشغل المدارات الجزيئية بنفس القدر الذي تشغله المدارات الذرية في الذرات المعزولة.",
+    "انضمت بلاروسيا من الناحية الاقتصادية إلى رابطة الدول المستقلة والمجموعة الاقتصادية الأوروبية الآسيوية والاتحاد مع روسيا."
+   ]
+  },
+  "wiki cap10k -> MLQA test context sentences (vi)": {
+   "level": "sentence",
+   "unique_A": 665085,
+   "unique_B": 33115,
+   "exact": 7545,
+   "exact_pct": 22.78,
+   "exact_examples": [
+    "Những mô phỏng máy tính gần đây lại cho thấy Sao Mộc không làm giảm số lượng sao chổi đi vào phía các hành tinh bên trong, do hấp dẫn của nó gây nhiễu loạn quỹ ",
+    "Hiệp định Mậu dịch các sản phẩm ô tô (APTA) năm 1965 mở cửa biên giới cho mậu dịch trong ngành sản xuất ô tô.",
+    "Mặt Trời từng là một ngôi sao mờ nhạt trong quá khứ của nó, đó cũng là lý do có thể hợp lý để giải thích sự sống trên Trái Đất chỉ tồn tại khoảng 1 tỉ năm trên "
+   ]
+  },
+  "wiki cap10k -> MLQA test context sentences (zh)": {
+   "level": "sentence",
+   "unique_A": 473554,
+   "unique_B": 19224,
+   "exact": 922,
+   "exact_pct": 4.8,
+   "exact_examples": [
+    "然而，巴比伦人缺乏类似十进制的小数点，因此要确认一个符号的进位，通常只能根据上下文来判断。",
+    "其他在欧洲通行的做法还有割断膝盖上的筋脉或者在可能变成吸血鬼之人的墓地上放置罂粟花籽、米粟或者沙子，这是为了使吸血鬼整夜忙于数掉下来的谷粒，这种做法表明吸血鬼可能有计数的强迫症。",
+    "这类生物膜出现在许多病菌感染中，如绿脓杆菌和伯克氏菌（感染特征为引起肺部的囊肿性纤维化）。"
+   ]
+  },
+  "wiki cap10k -> MLQA test context sentences (hi)": {
+   "level": "sentence",
+   "unique_A": 225408,
+   "unique_B": 25469,
+   "exact": 3353,
+   "exact_pct": 13.17,
+   "exact_examples": [
+    "नवम्बर २, २०१७ को श्रीलंका के नजदीक बंगाल की खाड़ी में कम दबाव के कारण चेन्नई में लगातार पांच घंटे बारिश हुई थी जिसके कारण अनेक इलाकों में पानी भर गया था।",
+    "बृहस्पति के वायुमंडल में मीथेन, जल वाष्प, अमोनिया और सिलिकॉन आधारित यौगिक मिले है।",
+    "दावत के दिन सभी लोग शराब और मांस का आनंद लेते थे, जबकि उच्च वर्ग अधिक नियमित रूप से इसमें शरीक होता था।"
+   ]
+  },
+  "wiki cap10k -> XQuAD context sentences (en)": {
+   "level": "sentence",
+   "unique_A": 637457,
+   "unique_B": 1247,
+   "exact": 21,
+   "exact_pct": 1.68,
+   "exact_examples": [
+    "pestis as the major agent of the pandemic suggest that its extent and symptoms can be explained by a combination of bubonic plague with other diseases, includin",
+    "In late 1961 and early 1962, members of the Manned Spacecraft Center began to come around to support LOR, including the newly hired deputy director of the Offic",
+    "The plugs-out test began on the morning of January 27, 1967, and immediately was plagued with problems."
+   ]
+  },
+  "wiki cap10k -> XQuAD context sentences (es)": {
+   "level": "sentence",
+   "unique_A": 1002011,
+   "unique_B": 1223,
+   "exact": 2,
+   "exact_pct": 0.16,
+   "exact_examples": [
+    "Esta explicación exige un continuo como el aire para el cambio de lugar en general.",
+    "El principio de sucesión faunística se basa en la aparición de fósiles en rocas sedimentarias."
+   ]
+  },
+  "wiki cap10k -> XQuAD context sentences (de)": {
+   "level": "sentence",
+   "unique_A": 1548549,
+   "unique_B": 1382,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "wiki cap10k -> XQuAD context sentences (el)": {
+   "level": "sentence",
+   "unique_A": 428825,
+   "unique_B": 1277,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "wiki cap10k -> XQuAD context sentences (ru)": {
+   "level": "sentence",
+   "unique_A": 922700,
+   "unique_B": 1256,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "wiki cap10k -> XQuAD context sentences (tr)": {
+   "level": "sentence",
+   "unique_A": 474112,
+   "unique_B": 1278,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "wiki cap10k -> XQuAD context sentences (ar)": {
+   "level": "sentence",
+   "unique_A": 501979,
+   "unique_B": 1213,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "wiki cap10k -> XQuAD context sentences (vi)": {
+   "level": "sentence",
+   "unique_A": 665085,
+   "unique_B": 1223,
+   "exact": 2,
+   "exact_pct": 0.16,
+   "exact_examples": [
+    "Xây dựng là một quy trình thiết kế và thi công nên các cơ sở hạ tầng hoặc công trình, nhà ở.",
+    "Một số học giả hiện đại, như Fielding H."
+   ]
+  },
+  "wiki cap10k -> XQuAD context sentences (th)": {
+   "level": "sentence",
+   "unique_A": 103058,
+   "unique_B": 329,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "wiki cap10k -> XQuAD context sentences (zh)": {
+   "level": "sentence",
+   "unique_A": 473554,
+   "unique_B": 974,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "wiki cap10k -> XQuAD context sentences (hi)": {
+   "level": "sentence",
+   "unique_A": 225408,
+   "unique_B": 1241,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  }
+ },
+ "glue": {
+  "cola train -> validation": {
+   "level": "full input",
+   "unique_A": 8511,
+   "unique_B": 1039,
+   "exact": 19,
+   "exact_pct": 1.83,
+   "near_dup": 32,
+   "exact_or_near_pct": 4.91,
+   "near_examples": [
+    [
+     "Put a picture of Bill on your desk before tomorrow, this girl in the red coat will put a picture of Bill on your desk before tomorrow.",
+     "thisgirlintheredcoatwillputapictureofbillitonyourdeskbeforetomorrow"
+    ],
+    [
+     "Picture of Bill, this girl in the red coat will put a picture of Bill on your desk before tomorrow.",
+     "thisgirlintheredcoatwillputapictureofbillitonyourdeskbeforetomorrow"
+    ],
+    [
+     "Every student, and he wears socks, is a swinger.",
+     "nostudentandhewearssocksisaswinger"
+    ]
+   ],
+   "exact_examples": [
+    "John promised Bill to leave.",
+    "Visiting relatives can be boring.",
+    "Any owl hunts mice."
+   ]
+  },
+  "cola train -> validation +label": {
+   "level": "input+label",
+   "unique_A": 8526,
+   "unique_B": 1042,
+   "exact": 17,
+   "exact_pct": 1.63,
+   "exact_examples": [
+    "Chris was handed a note. ## 1",
+    "John promised Bill to leave. ## 1",
+    "The defendant denied the accusation. ## 1"
+   ]
+  },
+  "sst2 train -> validation": {
+   "level": "full input",
+   "unique_A": 58573,
+   "unique_B": 872,
+   "exact": 2,
+   "exact_pct": 0.23,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.23,
+   "near_examples": [],
+   "exact_examples": [
+    "bad . ",
+    "cool ? "
+   ]
+  },
+  "sst2 train -> validation +label": {
+   "level": "input+label",
+   "unique_A": 58731,
+   "unique_B": 872,
+   "exact": 2,
+   "exact_pct": 0.23,
+   "exact_examples": [
+    "cool ?  ## 1",
+    "bad .  ## 0"
+   ]
+  },
+  "mrpc train -> validation": {
+   "level": "full input",
+   "unique_A": 3662,
+   "unique_B": 408,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 12,
+   "exact_or_near_pct": 2.94,
+   "near_examples": [
+    [
+     "\" Instead of pursuing the most imminent and real threats – international terrorism – this Bush administration chose to settle old scores , \" Mr. Graham said . #",
+     "insteadofpursuingthemostimminentandrealthreatstoourfutureterrorismthisbushadministrationchosetosettleoldscoreshesaidinsteadofpursuingthemostimminentandrealthrea"
+    ],
+    [
+     "The jury verdict , reached Wednesday after less than four hours of deliberation , followed a 2 week trial , during which Waagner represented himself . ## The qu",
+     "thejuryverdictreachedwednesdayafterlessthanfourhoursofdeliberationfolloweda212weektrialduringwhichwaagnerrepresentedhimselfthequickconvictionfolloweda212weektri"
+    ],
+    [
+     "The results appear in the January issue of Cancer , an American Cancer Society journal , being published online today . ## The results appear in the January iss",
+     "theresultsappearinthejanuaryissueofcancertheamericancancersocietyjournalbeingpublishedonlinetodaytheresultsappearinthejanuaryissueofcanceranamericancancersociet"
+    ]
+   ],
+   "exact_examples": []
+  },
+  "mrpc train -> validation +label": {
+   "level": "input+label",
+   "unique_A": 3663,
+   "unique_B": 408,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "qqp train -> validation": {
+   "level": "full input",
+   "unique_A": 363173,
+   "unique_B": 40421,
+   "exact": 125,
+   "exact_pct": 0.31,
+   "near_dup": 2888,
+   "exact_or_near_pct": 7.45,
+   "near_examples": [
+    [
+     "What are some tips on making it through the job interview process at Real Industry? ## What are some tips on making it through the job interview process at MSC ",
+     "whataresometipsonmakingitthroughthejobinterviewprocessatrealindustrywhataresometipsonmakingitthroughthejobinterviewprocessatstagindustrial"
+    ],
+    [
+     "What are the main imports and exports of Venezuela, and how does Venezuela's industry compare to Belize's? ## What are the main imports and exports of Venezuela",
+     "whatarethemainimportsandexportsofvenezuelaandhowdoesvenezuelasindustrycomparetobelizeswhatarethemainimportsandexportsofvenezuelaandhowdoesvenezuelasindustrycomp"
+    ],
+    [
+     "What are the main imports and exports of Venezuela, and how does Venezuela's industry compare to Belize's? ## What are the main imports and exports of Venezuela",
+     "whatarethemainimportsandexportsofvenezuelaandhowdoesvenezuelasindustrycomparetobelizeswhatarethemainimportsandexportsofvenezuelaandhowdoesvenezuelasindustrycomp"
+    ]
+   ],
+   "exact_examples": [
+    "What are the reader's views on Harry Potter and The Cursed Child? ## \"How is the new Harry Potter book \"\"Harry Potter and the Cursed Child\"\"?\"",
+    "Where can I find Cadbury nutties in Bangalore? ## Where can I buy Cadbury Nutties in Bangalore?",
+    "What are your views on banning 500 and 1000 rupee notes? How does it affect black money and is it really gonna work and expose all the black money? ## What do y"
+   ]
+  },
+  "qqp train -> validation +label": {
+   "level": "input+label",
+   "unique_A": 363181,
+   "unique_B": 40421,
+   "exact": 121,
+   "exact_pct": 0.3,
+   "exact_examples": [
+    "How do I write a simple code in C for SJF scheduling (preemptive)? ## How do I write a simple code in C++ for SJF scheduling (preemptive)? ## 0",
+    "Who do you think will win the 2016 presidential election? ## Between Trump and Clinton who will win US presidential election? ## 1",
+    "What are the best places to visit on a 3-day trip in and around Kerala? ## What are the best 10 places to visit in Kerala including any falls? ## 1"
+   ]
+  },
+  "stsb train -> validation": {
+   "level": "full input",
+   "unique_A": 5703,
+   "unique_B": 1498,
+   "exact": 6,
+   "exact_pct": 0.4,
+   "near_dup": 11,
+   "exact_or_near_pct": 1.13,
+   "near_examples": [
+    [
+     "Consumers would still have to get a descrambling security card from their cable operator to plug into the set. ## To watch pay television, consumers would inser",
+     "consumersstillwouldhavetogetadescramblingsecuritycardfromtheircableoperatortoplugintothesettowatchpaytelevisionconsumerswouldinsertintothesetasecuritycardprovid"
+    ],
+    [
+     "A cat looking at the camera. ## A grey, black, and white cat looking at the camera.",
+     "ablackandwhitedoglookingatthecameraagreyblackandwhitecatlookingatthecamera"
+    ],
+    [
+     "Australia cuts rates to record low ## Australia cuts interest rates to record low",
+     "australiacutsratestorecordlowaustraliacutsinterestratetorecordlow275"
+    ]
+   ],
+   "exact_examples": [
+    "The man is playing the guitar. ## A man is playing a guitar.",
+    "A man is playing a guitar. ## A man is playing a flute.",
+    "A woman peels a potato. ## A woman is peeling a potato."
+   ]
+  },
+  "stsb train -> validation +label": {
+   "level": "input+label",
+   "unique_A": 5708,
+   "unique_B": 1498,
+   "exact": 5,
+   "exact_pct": 0.33,
+   "exact_examples": [
+    "The man is playing the guitar. ## A man is playing a guitar. ## 4.908999919891357",
+    "A man is playing a guitar. ## A man is playing a flute. ## 1.5829999446868896",
+    "A man is playing guitar. ## A man plays a guitar. ## 4.85699987411499"
+   ]
+  },
+  "mnli train -> validation_matched": {
+   "level": "full input",
+   "unique_A": 392549,
+   "unique_B": 9814,
+   "exact": 2,
+   "exact_pct": 0.02,
+   "exact_examples": [
+    "Impossible. ## Cannot be done.",
+    "He's a bad lot.  ## He's a dishonest person"
+   ]
+  },
+  "mnli train -> validation_matched +label": {
+   "level": "input+label",
+   "unique_A": 392660,
+   "unique_B": 9814,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "mnli train -> validation_mismatched": {
+   "level": "full input",
+   "unique_A": 392549,
+   "unique_B": 9830,
+   "exact": 2,
+   "exact_pct": 0.02,
+   "exact_examples": [
+    "// All the time. ## Always.",
+    "// All the time. ## Never."
+   ]
+  },
+  "mnli train -> validation_mismatched +label": {
+   "level": "input+label",
+   "unique_A": 392660,
+   "unique_B": 9830,
+   "exact": 2,
+   "exact_pct": 0.02,
+   "exact_examples": [
+    "// All the time. ## Always. ## 0",
+    "// All the time. ## Never. ## 2"
+   ]
+  },
+  "qnli train -> validation": {
+   "level": "full input",
+   "unique_A": 104718,
+   "unique_B": 5463,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 1,
+   "exact_or_near_pct": 0.02,
+   "near_examples": [
+    [
+     "When did the Ottoman Empire fall? ## During the 16th and 17th centuries, in particular at the height of its power under the reign of Suleiman the Magnificent, t",
+     "underthereignofwhodidtheottomanempirecontrolmuchofsoutheasterneuropeduringthe16thand17thcenturiesinparticularattheheightofitspowerunderthereignofsuleimanthemagn"
+    ]
+   ],
+   "exact_examples": []
+  },
+  "qnli train -> validation +label": {
+   "level": "input+label",
+   "unique_A": 104718,
+   "unique_B": 5463,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "rte train -> validation": {
+   "level": "full input",
+   "unique_A": 2487,
+   "unique_B": 277,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 10,
+   "exact_or_near_pct": 3.61,
+   "near_examples": [
+    [
+     "The humane organization, Caritas, quoting its branch in Iraq, announced today, in Germany, that several Iraqi hospitals, especially Saddam Hospital, which is co",
+     "thehumaneorganizationcaritasquotingitsbranchiniraqannouncedtodayingermanythatseveraliraqihospitalsespeciallysaddamhospitalwhichisconsideredthebiggesthospitalini"
+    ],
+    [
+     "Nokia, Texas Instruments and other leading makers of mobile phones have formally complained to Brussels that Qualcomm, the US mobile chipmaker, has unfairly use",
+     "nokiatexasinstrumentsandotherleadingmakersofmobilephoneshaveformallycomplainedtobrusselsthatqualcommtheusmobilechipmakerhasunfairlyuseditspatentson3gtechnologie"
+    ],
+    [
+     "Jean-Claude Trichet, the European Central Bank president, made it clear, on Wednesday, that he would oppose unwarranted political attempts to remove Antonio Faz",
+     "jeanclaudetrichettheeuropeancentralbankpresidentmadeitclearonwednesdaythathewouldopposeunwarrantedpoliticalattemptstoremoveantoniofaziothebankofitalygovernoreng"
+    ]
+   ],
+   "exact_examples": []
+  },
+  "rte train -> validation +label": {
+   "level": "input+label",
+   "unique_A": 2487,
+   "unique_B": 277,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  },
+  "wnli train -> validation": {
+   "level": "full input",
+   "unique_A": 635,
+   "unique_B": 71,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 54,
+   "exact_or_near_pct": 76.06,
+   "near_examples": [
+    [
+     "Always before, Larry had helped Dad with his work. But he could not help him now, for Dad said that his boss at the railroad company would not want anyone but h",
+     "alwaysbeforelarryhadhelpeddadwithhisworkbuthecouldnothelphimnowfordadsaidthathisbossattherailroadcompanywouldnotwantanyonebuthimtoworkintheofficehecouldnothelpd"
+    ],
+    [
+     "Always before, Larry had helped Dad with his work. But he could not help him now, for Dad said that his boss at the railroad company would not want anyone but h",
+     "alwaysbeforelarryhadhelpeddadwithhisworkbuthecouldnothelphimnowfordadsaidthathisbossattherailroadcompanywouldnotwantanyonebuthimtoworkintheofficehecouldnothelpd"
+    ],
+    [
+     "I tried to paint a picture of an orchard, with lemons in the lemon trees, but they came out looking more like light bulbs. ## The lemon trees came out looking m",
+     "itriedtopaintapictureofanorchardwithlemonsinthelemontreesbuttheycameoutlookingmorelikelightbulbsthelemonscameoutlookingmorelikelightbulbs"
+    ]
+   ],
+   "exact_examples": []
+  },
+  "wnli train -> validation +label": {
+   "level": "input+label",
+   "unique_A": 635,
+   "unique_B": 71,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "exact_examples": []
+  }
+ },
+ "dpr": {
+  "nq train questions": 58880,
+  "trivia train questions": 78785,
+  "webquestions train questions": 2474,
+  "curatedtrec train questions": 1125,
+  "DPR train questions -> BEIR arguana test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 1298,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR climate-fever test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 1490,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR android test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 699,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR english test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 1569,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR gaming test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 1595,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR gis test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 885,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR mathematica test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 804,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR physics test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 1039,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR programmers test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 876,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR stats test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 652,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR tex test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 2906,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR unix test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 1072,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR webmasters test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 506,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR wordpress test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 541,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR dbpedia-entity test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 399,
+   "exact": 3,
+   "exact_pct": 0.75,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.75,
+   "near_examples": [],
+   "exact_examples": [
+    "What is the highest mountain in Australia?",
+    "What is the capital of Canada?",
+    "Who was the father of Queen Elizabeth II?"
+   ]
+  },
+  "DPR train questions -> BEIR fever test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 6576,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR fiqa test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 648,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR hotpotqa test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 7405,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR msmarco test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 6979,
+   "exact": 5,
+   "exact_pct": 0.07,
+   "near_dup": 2,
+   "exact_or_near_pct": 0.1,
+   "near_examples": [
+    [
+     "what is the meaning of e.g.",
+     "whatisthemeaningofeoe"
+    ],
+    [
+     "what is philology the study of?",
+     "ofwhatisphilologythestudy"
+    ]
+   ],
+   "exact_examples": [
+    "what does pro forma mean",
+    "what was the name of the hurricane that hit puerto rico?",
+    "what is the purpose of a lesson plan"
+   ]
+  },
+  "DPR train questions -> BEIR nfcorpus test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 323,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR nq test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 3452,
+   "exact": 8,
+   "exact_pct": 0.23,
+   "near_dup": 27,
+   "exact_or_near_pct": 1.01,
+   "near_examples": [
+    [
+     "who played bubba in the heat of the night",
+     "whoplayedbubbaintheheatofthenighttvshow"
+    ],
+    [
+     "the rule of the three rightly guided caliphs was called",
+     "theruleofthethreerightlyguidedcaliphswascalleda"
+    ],
+    [
+     "who sang the song you got a friend in me",
+     "whosangthesongyougotafriend"
+    ]
+   ],
+   "exact_examples": [
+    "where do you get a cashiers check from",
+    "when does middle-earth shadow of mordor come out",
+    "how many points are scored for a touchdown in american football"
+   ]
+  },
+  "DPR train questions -> BEIR quora test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 9998,
+   "exact": 4,
+   "exact_pct": 0.04,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.04,
+   "near_examples": [],
+   "exact_examples": [
+    "How many bits are there in a byte?",
+    "How many colours are in the rainbow?",
+    "How many planets are there in the solar system?"
+   ]
+  },
+  "DPR train questions -> BEIR scidocs test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 1000,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR scifact test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 300,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR trec-covid test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 50,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  },
+  "DPR train questions -> BEIR webis-touche2020 test queries": {
+   "level": "question",
+   "unique_A": 140822,
+   "unique_B": 49,
+   "exact": 0,
+   "exact_pct": 0.0,
+   "near_dup": 0,
+   "exact_or_near_pct": 0.0,
+   "near_examples": [],
+   "exact_examples": []
+  }
+ }
+}

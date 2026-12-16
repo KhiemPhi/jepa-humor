@@ -1,0 +1,857 @@
+{
+ "model": "sentence-transformers/LaBSE",
+ "calibration": {
+  "question": {
+   "source": "MLQA test: question",
+   "threshold": 0.86,
+   "recall_on_human_translations": 0.5979,
+   "non_twin_match_rate": 0.0099,
+   "twins": 30219,
+   "corpus": 11575
+  },
+  "sentence": {
+   "source": "XNLI dev: sentences",
+   "threshold": 0.85,
+   "recall_on_human_translations": 0.609,
+   "non_twin_match_rate": 0.009,
+   "twins": 46248,
+   "corpus": 3319
+  }
+ },
+ "results": {
+  "TyDiQA FT train (English): question -> PROBE ty_dev_rows: question": {
+   "unique_B": 3471,
+   "level": "question",
+   "same": {
+    "candidates": 0,
+    "pct": 0.0,
+    "by_lang": {},
+    "distinct_ids": 0
+   },
+   "cross": {
+    "candidates": 44,
+    "pct": 1.27,
+    "by_lang": {
+     "fi": 18,
+     "ar": 11,
+     "id": 6,
+     "ru": 4,
+     "sw": 4,
+     "te": 1
+    },
+    "distinct_ids": 44
+   }
+  },
+  "TyDiQA FT train (English): question -> TyDiQA dev: question": {
+   "unique_B": 5064,
+   "level": "question",
+   "same": {
+    "candidates": 43,
+    "pct": 0.85,
+    "by_lang": {
+     "en": 43
+    },
+    "distinct_ids": 43
+   },
+   "cross": {
+    "candidates": 59,
+    "pct": 1.17,
+    "by_lang": {
+     "fi": 25,
+     "ar": 13,
+     "id": 8,
+     "ru": 7,
+     "sw": 4,
+     "te": 1,
+     "ko": 1
+    },
+    "distinct_ids": 59
+   }
+  },
+  "TyDiQA FT train (English): question -> MLQA dev: question": {
+   "unique_B": 4162,
+   "level": "question",
+   "same": {
+    "candidates": 2,
+    "pct": 0.05,
+    "by_lang": {
+     "en": 2
+    },
+    "distinct_ids": 2
+   },
+   "cross": {
+    "candidates": 5,
+    "pct": 0.12,
+    "by_lang": {
+     "es": 2,
+     "ar": 1,
+     "de": 1,
+     "hi": 1
+    },
+    "distinct_ids": 3
+   }
+  },
+  "TyDiQA FT train (English): question -> MLQA test: question": {
+   "unique_B": 41823,
+   "level": "question",
+   "same": {
+    "candidates": 33,
+    "pct": 0.08,
+    "by_lang": {
+     "en": 33
+    },
+    "distinct_ids": 33
+   },
+   "cross": {
+    "candidates": 28,
+    "pct": 0.07,
+    "by_lang": {
+     "vi": 9,
+     "ar": 6,
+     "de": 4,
+     "es": 4,
+     "hi": 3,
+     "zh": 2
+    },
+    "distinct_ids": 19
+   }
+  },
+  "TyDiQA FT train (English): question -> XQuAD: question": {
+   "unique_B": 14177,
+   "level": "question",
+   "same": {
+    "candidates": 2,
+    "pct": 0.01,
+    "by_lang": {
+     "en": 2
+    },
+    "distinct_ids": 2
+   },
+   "cross": {
+    "candidates": 10,
+    "pct": 0.07,
+    "by_lang": {
+     "ru": 2,
+     "vi": 2,
+     "zh": 2,
+     "de": 1,
+     "el": 1,
+     "es": 1,
+     "tr": 1
+    },
+    "distinct_ids": 2
+   }
+  },
+  "TyDiQA MCM rows: question -> PROBE ty_dev_rows: question": {
+   "unique_B": 3471,
+   "level": "question",
+   "same": {
+    "candidates": 918,
+    "pct": 26.45,
+    "by_lang": {
+     "ar": 285,
+     "te": 267,
+     "sw": 120,
+     "id": 89,
+     "fi": 70,
+     "ru": 48,
+     "bn": 21,
+     "ko": 18
+    },
+    "distinct_ids": 918
+   },
+   "cross": {
+    "candidates": 331,
+    "pct": 9.54,
+    "by_lang": {
+     "sw": 78,
+     "ar": 60,
+     "fi": 55,
+     "id": 49,
+     "ru": 37,
+     "ko": 21,
+     "te": 20,
+     "bn": 11
+    },
+    "distinct_ids": 331
+   }
+  },
+  "TyDiQA MCM rows: question -> TyDiQA dev: question": {
+   "unique_B": 5064,
+   "level": "question",
+   "same": {
+    "candidates": 1253,
+    "pct": 24.74,
+    "by_lang": {
+     "te": 469,
+     "ar": 316,
+     "sw": 135,
+     "fi": 96,
+     "id": 95,
+     "ru": 77,
+     "ko": 39,
+     "bn": 26
+    },
+    "distinct_ids": 1253
+   },
+   "cross": {
+    "candidates": 474,
+    "pct": 9.36,
+    "by_lang": {
+     "sw": 82,
+     "fi": 79,
+     "ar": 73,
+     "ru": 55,
+     "id": 54,
+     "ko": 41,
+     "te": 39,
+     "en": 39,
+     "bn": 12
+    },
+    "distinct_ids": 474
+   }
+  },
+  "TyDiQA MCM rows: question -> MLQA dev: question": {
+   "unique_B": 4162,
+   "level": "question",
+   "same": {
+    "candidates": 10,
+    "pct": 0.24,
+    "by_lang": {
+     "ar": 10
+    },
+    "distinct_ids": 10
+   },
+   "cross": {
+    "candidates": 69,
+    "pct": 1.66,
+    "by_lang": {
+     "en": 17,
+     "de": 14,
+     "es": 12,
+     "vi": 11,
+     "ar": 7,
+     "hi": 7,
+     "zh": 1
+    },
+    "distinct_ids": 37
+   }
+  },
+  "TyDiQA MCM rows: question -> MLQA test: question": {
+   "unique_B": 41823,
+   "level": "question",
+   "same": {
+    "candidates": 96,
+    "pct": 0.23,
+    "by_lang": {
+     "ar": 96
+    },
+    "distinct_ids": 96
+   },
+   "cross": {
+    "candidates": 453,
+    "pct": 1.08,
+    "by_lang": {
+     "en": 85,
+     "vi": 82,
+     "de": 72,
+     "es": 72,
+     "hi": 72,
+     "ar": 44,
+     "zh": 26
+    },
+    "distinct_ids": 282
+   }
+  },
+  "TyDiQA MCM rows: question -> XQuAD: question": {
+   "unique_B": 14177,
+   "level": "question",
+   "same": {
+    "candidates": 17,
+    "pct": 0.12,
+    "by_lang": {
+     "ar": 9,
+     "ru": 8
+    },
+    "distinct_ids": 16
+   },
+   "cross": {
+    "candidates": 85,
+    "pct": 0.6,
+    "by_lang": {
+     "vi": 13,
+     "de": 11,
+     "es": 9,
+     "ro": 9,
+     "el": 8,
+     "hi": 8,
+     "ru": 7,
+     "tr": 7,
+     "en": 6,
+     "zh": 4,
+     "ar": 2,
+     "th": 1
+    },
+    "distinct_ids": 25
+   }
+  },
+  "TyDiQA MCM rows: passage sentence -> PROBE ty_dev_rows: answer sentence": {
+   "unique_B": 3189,
+   "level": "sentence",
+   "same": {
+    "candidates": 396,
+    "pct": 12.42,
+    "by_lang": {
+     "te": 200,
+     "ar": 111,
+     "sw": 47,
+     "id": 14,
+     "bn": 10,
+     "fi": 5,
+     "ko": 5,
+     "ru": 4
+    },
+    "distinct_ids": 396
+   },
+   "cross": {
+    "candidates": 18,
+    "pct": 0.56,
+    "by_lang": {
+     "sw": 5,
+     "id": 4,
+     "ar": 2,
+     "bn": 2,
+     "te": 2,
+     "ru": 1,
+     "fi": 1,
+     "ko": 1
+    },
+    "distinct_ids": 18
+   }
+  },
+  "TyDiQA MCM rows: passage sentence -> PROBE mq_xnli_rows: sentences": {
+   "unique_B": 7948,
+   "level": "sentence",
+   "same": {
+    "candidates": 0,
+    "pct": 0.0,
+    "by_lang": {},
+    "distinct_ids": 0
+   },
+   "cross": {
+    "candidates": 0,
+    "pct": 0.0,
+    "by_lang": {},
+    "distinct_ids": 0
+   }
+  },
+  "TyDiQA MCM rows: passage sentence -> MLQA dev: passage sentences": {
+   "unique_B": 16670,
+   "level": "sentence",
+   "same": {
+    "candidates": 0,
+    "pct": 0.0,
+    "by_lang": {},
+    "distinct_ids": 0
+   },
+   "cross": {
+    "candidates": 59,
+    "pct": 0.35,
+    "by_lang": {
+     "en": 30,
+     "vi": 17,
+     "de": 6,
+     "es": 5,
+     "zh": 1
+    },
+    "distinct_ids": 59
+   }
+  },
+  "TyDiQA MCM rows: passage sentence -> MLQA test: passage sentences": {
+   "unique_B": 173787,
+   "level": "sentence",
+   "same": {
+    "candidates": 0,
+    "pct": 0.0,
+    "by_lang": {},
+    "distinct_ids": 0
+   },
+   "cross": {
+    "candidates": 484,
+    "pct": 0.28,
+    "by_lang": {
+     "en": 230,
+     "vi": 134,
+     "es": 73,
+     "de": 28,
+     "zh": 19
+    },
+    "distinct_ids": 479
+   }
+  },
+  "TyDiQA MCM rows: passage sentence -> XNLI dev: sentences": {
+   "unique_B": 49572,
+   "level": "sentence",
+   "same": {
+    "candidates": 0,
+    "pct": 0.0,
+    "by_lang": {},
+    "distinct_ids": 0
+   },
+   "cross": {
+    "candidates": 0,
+    "pct": 0.0,
+    "by_lang": {},
+    "distinct_ids": 0
+   }
+  },
+  "TyDiQA MCM rows: passage sentence -> XNLI test: sentences": {
+   "unique_B": 99698,
+   "level": "sentence",
+   "same": {
+    "candidates": 0,
+    "pct": 0.0,
+    "by_lang": {},
+    "distinct_ids": 0
+   },
+   "cross": {
+    "candidates": 1,
+    "pct": 0.0,
+    "by_lang": {
+     "de": 1
+    },
+    "distinct_ids": 1
+   }
+  },
+  "XNLI MCM rows (vi+de+fr): sentences -> PROBE ty_dev_rows: answer sentence": {
+   "unique_B": 3189,
+   "level": "sentence",
+   "same": {
+    "candidates": 0,
+    "pct": 0.0,
+    "by_lang": {},
+    "distinct_ids": 0
+   },
+   "cross": {
+    "candidates": 2,
+    "pct": 0.06,
+    "by_lang": {
+     "ar": 1,
+     "sw": 1
+    },
+    "distinct_ids": 2
+   }
+  },
+  "XNLI MCM rows (vi+de+fr): sentences -> PROBE mq_xnli_rows: sentences": {
+   "unique_B": 7948,
+   "level": "sentence",
+   "same": {
+    "candidates": 7948,
+    "pct": 100.0,
+    "by_lang": {
+     "vi": 2040,
+     "zh": 1989,
+     "en": 1960,
+     "de": 1959
+    },
+    "distinct_ids": 4000
+   },
+   "cross": {
+    "candidates": 5128,
+    "pct": 64.52,
+    "by_lang": {
+     "en": 1681,
+     "de": 1657,
+     "vi": 1069,
+     "zh": 721
+    },
+    "distinct_ids": 2859
+   }
+  },
+  "XNLI MCM rows (vi+de+fr): sentences -> MLQA dev: passage sentences": {
+   "unique_B": 16670,
+   "level": "sentence",
+   "same": {
+    "candidates": 1,
+    "pct": 0.01,
+    "by_lang": {
+     "en": 1
+    },
+    "distinct_ids": 1
+   },
+   "cross": {
+    "candidates": 1,
+    "pct": 0.01,
+    "by_lang": {
+     "en": 1
+    },
+    "distinct_ids": 1
+   }
+  },
+  "XNLI MCM rows (vi+de+fr): sentences -> MLQA test: passage sentences": {
+   "unique_B": 173787,
+   "level": "sentence",
+   "same": {
+    "candidates": 19,
+    "pct": 0.01,
+    "by_lang": {
+     "de": 7,
+     "en": 6,
+     "es": 3,
+     "vi": 3
+    },
+    "distinct_ids": 19
+   },
+   "cross": {
+    "candidates": 26,
+    "pct": 0.01,
+    "by_lang": {
+     "en": 7,
+     "vi": 7,
+     "de": 6,
+     "es": 6
+    },
+    "distinct_ids": 26
+   }
+  },
+  "XNLI MCM rows (vi+de+fr): sentences -> XNLI dev: sentences": {
+   "unique_B": 49572,
+   "level": "sentence",
+   "same": {
+    "candidates": 114,
+    "pct": 0.23,
+    "by_lang": {
+     "fr": 31,
+     "es": 21,
+     "de": 19,
+     "en": 17,
+     "vi": 17,
+     "zh": 9
+    },
+    "distinct_ids": 61
+   },
+   "cross": {
+    "candidates": 497,
+    "pct": 1.0,
+    "by_lang": {
+     "ru": 47,
+     "bg": 43,
+     "tr": 43,
+     "hi": 42,
+     "el": 41,
+     "de": 37,
+     "es": 37,
+     "vi": 36,
+     "fr": 35,
+     "sw": 32,
+     "ar": 28,
+     "en": 22,
+     "ur": 22,
+     "th": 19,
+     "zh": 13
+    },
+    "distinct_ids": 102
+   }
+  },
+  "XNLI MCM rows (vi+de+fr): sentences -> XNLI test: sentences": {
+   "unique_B": 99698,
+   "level": "sentence",
+   "same": {
+    "candidates": 324,
+    "pct": 0.32,
+    "by_lang": {
+     "fr": 85,
+     "de": 71,
+     "es": 69,
+     "vi": 43,
+     "en": 36,
+     "zh": 20
+    },
+    "distinct_ids": 173
+   },
+   "cross": {
+    "candidates": 1278,
+    "pct": 1.28,
+    "by_lang": {
+     "el": 114,
+     "fr": 113,
+     "es": 108,
+     "ru": 108,
+     "bg": 105,
+     "tr": 98,
+     "de": 95,
+     "hi": 92,
+     "vi": 88,
+     "sw": 81,
+     "ar": 69,
+     "ur": 69,
+     "en": 55,
+     "th": 46,
+     "zh": 37
+    },
+    "distinct_ids": 238
+   }
+  },
+  "MLQA MCM rows: passage sentences -> PROBE ty_dev_rows: answer sentence": {
+   "unique_B": 3189,
+   "level": "sentence",
+   "same": {
+    "candidates": 0,
+    "pct": 0.0,
+    "by_lang": {},
+    "distinct_ids": 0
+   },
+   "cross": {
+    "candidates": 7,
+    "pct": 0.22,
+    "by_lang": {
+     "ar": 2,
+     "ru": 1,
+     "bn": 1,
+     "fi": 1,
+     "ko": 1,
+     "id": 1
+    },
+    "distinct_ids": 7
+   }
+  },
+  "MLQA MCM rows: passage sentences -> PROBE mq_xnli_rows: sentences": {
+   "unique_B": 7948,
+   "level": "sentence",
+   "same": {
+    "candidates": 1,
+    "pct": 0.01,
+    "by_lang": {
+     "de": 1
+    },
+    "distinct_ids": 1
+   },
+   "cross": {
+    "candidates": 1,
+    "pct": 0.01,
+    "by_lang": {
+     "en": 1
+    },
+    "distinct_ids": 1
+   }
+  },
+  "MLQA MCM rows: passage sentences -> MLQA dev: passage sentences": {
+   "unique_B": 16670,
+   "level": "sentence",
+   "same": {
+    "candidates": 42,
+    "pct": 0.25,
+    "by_lang": {
+     "en": 22,
+     "vi": 9,
+     "zh": 5,
+     "es": 4,
+     "de": 2
+    },
+    "distinct_ids": 42
+   },
+   "cross": {
+    "candidates": 52,
+    "pct": 0.31,
+    "by_lang": {
+     "en": 30,
+     "vi": 15,
+     "zh": 3,
+     "de": 2,
+     "es": 2
+    },
+    "distinct_ids": 52
+   }
+  },
+  "MLQA MCM rows: passage sentences -> MLQA test: passage sentences": {
+   "unique_B": 173787,
+   "level": "sentence",
+   "same": {
+    "candidates": 1344,
+    "pct": 0.77,
+    "by_lang": {
+     "en": 904,
+     "vi": 200,
+     "es": 155,
+     "zh": 59,
+     "de": 26
+    },
+    "distinct_ids": 1337
+   },
+   "cross": {
+    "candidates": 1602,
+    "pct": 0.92,
+    "by_lang": {
+     "en": 997,
+     "vi": 326,
+     "es": 144,
+     "zh": 72,
+     "de": 63
+    },
+    "distinct_ids": 1589
+   }
+  },
+  "MLQA MCM rows: passage sentences -> XNLI dev: sentences": {
+   "unique_B": 49572,
+   "level": "sentence",
+   "same": {
+    "candidates": 0,
+    "pct": 0.0,
+    "by_lang": {},
+    "distinct_ids": 0
+   },
+   "cross": {
+    "candidates": 1,
+    "pct": 0.0,
+    "by_lang": {
+     "vi": 1
+    },
+    "distinct_ids": 1
+   }
+  },
+  "MLQA MCM rows: passage sentences -> XNLI test: sentences": {
+   "unique_B": 99698,
+   "level": "sentence",
+   "same": {
+    "candidates": 0,
+    "pct": 0.0,
+    "by_lang": {},
+    "distinct_ids": 0
+   },
+   "cross": {
+    "candidates": 0,
+    "pct": 0.0,
+    "by_lang": {},
+    "distinct_ids": 0
+   }
+  },
+  "SQuAD FT train: question -> PROBE ty_dev_rows: question": {
+   "unique_B": 3471,
+   "level": "question",
+   "same": {
+    "candidates": 0,
+    "pct": 0.0,
+    "by_lang": {},
+    "distinct_ids": 0
+   },
+   "cross": {
+    "candidates": 50,
+    "pct": 1.44,
+    "by_lang": {
+     "ar": 18,
+     "fi": 16,
+     "sw": 6,
+     "id": 5,
+     "ru": 4,
+     "ko": 1
+    },
+    "distinct_ids": 50
+   }
+  },
+  "SQuAD FT train: question -> TyDiQA dev: question": {
+   "unique_B": 5064,
+   "level": "question",
+   "same": {
+    "candidates": 24,
+    "pct": 0.47,
+    "by_lang": {
+     "en": 24
+    },
+    "distinct_ids": 24
+   },
+   "cross": {
+    "candidates": 62,
+    "pct": 1.22,
+    "by_lang": {
+     "fi": 22,
+     "ar": 20,
+     "sw": 7,
+     "ru": 5,
+     "id": 5,
+     "ko": 3
+    },
+    "distinct_ids": 62
+   }
+  },
+  "SQuAD FT train: question -> MLQA dev: question": {
+   "unique_B": 4162,
+   "level": "question",
+   "same": {
+    "candidates": 29,
+    "pct": 0.7,
+    "by_lang": {
+     "en": 29
+    },
+    "distinct_ids": 29
+   },
+   "cross": {
+    "candidates": 36,
+    "pct": 0.86,
+    "by_lang": {
+     "ar": 9,
+     "es": 8,
+     "vi": 8,
+     "de": 7,
+     "hi": 3,
+     "zh": 1
+    },
+    "distinct_ids": 25
+   }
+  },
+  "SQuAD FT train: question -> MLQA test: question": {
+   "unique_B": 41823,
+   "level": "question",
+   "same": {
+    "candidates": 259,
+    "pct": 0.62,
+    "by_lang": {
+     "en": 259
+    },
+    "distinct_ids": 259
+   },
+   "cross": {
+    "candidates": 284,
+    "pct": 0.68,
+    "by_lang": {
+     "ar": 72,
+     "es": 59,
+     "de": 50,
+     "hi": 37,
+     "zh": 37,
+     "vi": 29
+    },
+    "distinct_ids": 184
+   }
+  },
+  "SQuAD FT train: question -> XQuAD: question": {
+   "unique_B": 14177,
+   "level": "question",
+   "same": {
+    "candidates": 17,
+    "pct": 0.12,
+    "by_lang": {
+     "en": 17
+    },
+    "distinct_ids": 17
+   },
+   "cross": {
+    "candidates": 76,
+    "pct": 0.54,
+    "by_lang": {
+     "ru": 10,
+     "el": 9,
+     "de": 8,
+     "es": 8,
+     "ro": 7,
+     "vi": 7,
+     "zh": 7,
+     "ar": 6,
+     "hi": 6,
+     "tr": 5,
+     "th": 3
+    },
+    "distinct_ids": 23
+   }
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "rows": {
+  "pretrain": 60771,
+  "finetune_en": 3220,
+  "selection": 2475,
+  "locked_test": 5077
+ },
+ "pretrain_by_lang": {
+  "fi": 8808,
+  "te": 6825,
+  "ru": 10211,
+  "ar": 18575,
+  "id": 9267,
+  "sw": 2179,
+  "ko": 938,
+  "bn": 3968
+ },
+ "selection_by_lang": {
+  "finnish": 321,
+  "telugu": 300,
+  "russian": 304,
+  "arabic": 305,
+  "indonesian": 327,
+  "english": 313,
+  "swahili": 242,
+  "korean": 144,
+  "bengali": 219
+ },
+ "overlap": {
+  "pretrain questions -> selection questions": {
+   "exact": 0,
+   "near": 0,
+   "of": 2446
+  },
+  "pretrain sentences -> selection passage sentences": {
+   "exact": 0,
+   "near": null,
+   "of": 8802
+  },
+  "finetune questions -> selection questions": {
+   "exact": 0,
+   "near": 0,
+   "of": 2446
+  },
+  "finetune passages -> selection passages": {
+   "exact": 0,
+   "near": 0,
+   "of": 1950
+  },
+  "pretrain questions -> locked test (TyDiQA dev) questions": {
+   "exact": 0,
+   "near": 0,
+   "of": 5066
+  },
+  "pretrain sentences -> locked test (TyDiQA dev) passage sentences": {
+   "exact": 0,
+   "near": null,
+   "of": 19201
+  },
+  "finetune questions -> locked test (TyDiQA dev) questions": {
+   "exact": 0,
+   "near": 0,
+   "of": 5066
+  },
+  "finetune passages -> locked test (TyDiQA dev) passages": {
+   "exact": 0,
+   "near": 0,
+   "of": 4488
+  },
+  "selection questions -> locked test questions": {
+   "exact": 0,
+   "near": 0,
+   "of": 5066
+  },
+  "selection passages -> locked test passages": {
+   "exact": 0,
+   "near": 0,
+   "of": 4488
+  }
+ }
+}

@@ -1,0 +1,585 @@
+{
+ "TyDiQA FT train (English): question -> PROBE ty_dev_rows: question": {
+  "unique_A": 3688,
+  "unique_B": 3471,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "TyDiQA FT train (English): question -> PROBE ty_dev_rows: answer sentence": {
+  "unique_A": 3688,
+  "unique_B": 3190,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "TyDiQA FT train (English): question -> PROBE mq_xnli_rows: sentences": {
+  "unique_A": 3688,
+  "unique_B": 7999,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "TyDiQA FT train (English): question -> TyDiQA dev: question": {
+  "unique_A": 3688,
+  "unique_B": 5066,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA FT train (English): question -> MLQA dev: question": {
+  "unique_A": 3688,
+  "unique_B": 4199,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA FT train (English): question -> MLQA test: question": {
+  "unique_A": 3688,
+  "unique_B": 42217,
+  "exact": 1,
+  "exact_pct": 0.0,
+  "exact_examples": [
+   "What does LGBT stand for?"
+  ]
+ },
+ "TyDiQA FT train (English): question -> MLQA dev: passage sentences": {
+  "unique_A": 3688,
+  "unique_B": 16656,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA FT train (English): question -> MLQA test: passage sentences": {
+  "unique_A": 3688,
+  "unique_B": 173720,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA FT train (English): question -> XQuAD: question": {
+  "unique_A": 3688,
+  "unique_B": 14194,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA FT train (English): question -> XNLI dev: sentences": {
+  "unique_A": 3688,
+  "unique_B": 49770,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA FT train (English): question -> XNLI test: sentences": {
+  "unique_A": 3688,
+  "unique_B": 100111,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: question -> PROBE ty_dev_rows: question": {
+  "unique_A": 32472,
+  "unique_B": 3471,
+  "exact": 51,
+  "exact_pct": 1.47,
+  "near_dup": 15,
+  "exact_or_near_pct": 1.9,
+  "near_examples": [
+   [
+    "Apakah yang dimaksud dengan radang ?",
+    "apakahyangdimaksuddenganradar"
+   ],
+   [
+    "తాటిపాలెం గ్రామ పిన్ కోడ్ ఏంటి?",
+    "పడమటిపాలెంగ్రామపిన్కోడ్ఏంటి"
+   ],
+   [
+    "Je,hospitali kongwe zaidi nchini Kenya ni gani?",
+    "jehospitalikongwezaidinchinikenyaniupi"
+   ]
+  ],
+  "exact_examples": [
+   "ما هو المذهب الحنفي؟",
+   "Je,mji mkuu wa Eritrea ni upi?",
+   "한글 중에 가장 긴 단어는 무엇인가?"
+  ]
+ },
+ "TyDiQA MCM rows: question -> PROBE ty_dev_rows: answer sentence": {
+  "unique_A": 32472,
+  "unique_B": 3190,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: question -> PROBE mq_xnli_rows: sentences": {
+  "unique_A": 32472,
+  "unique_B": 7999,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: question -> TyDiQA dev: question": {
+  "unique_A": 32472,
+  "unique_B": 5066,
+  "exact": 52,
+  "exact_pct": 1.03,
+  "exact_examples": [
+   "ما هو المذهب الحنفي؟",
+   "Je,mji mkuu wa Eritrea ni upi?",
+   "한글 중에 가장 긴 단어는 무엇인가?"
+  ]
+ },
+ "TyDiQA MCM rows: question -> MLQA dev: question": {
+  "unique_A": 32472,
+  "unique_B": 4199,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: question -> MLQA test: question": {
+  "unique_A": 32472,
+  "unique_B": 42217,
+  "exact": 5,
+  "exact_pct": 0.01,
+  "exact_examples": [
+   "ما هي الديمقراطية؟",
+   "أين تقع فلسطين؟",
+   "ما هي عاصمة أستراليا؟"
+  ]
+ },
+ "TyDiQA MCM rows: question -> MLQA dev: passage sentences": {
+  "unique_A": 32472,
+  "unique_B": 16656,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: question -> MLQA test: passage sentences": {
+  "unique_A": 32472,
+  "unique_B": 173720,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: question -> XQuAD: question": {
+  "unique_A": 32472,
+  "unique_B": 14194,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: question -> XNLI dev: sentences": {
+  "unique_A": 32472,
+  "unique_B": 49770,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: question -> XNLI test: sentences": {
+  "unique_A": 32472,
+  "unique_B": 100111,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: passage sentence -> PROBE ty_dev_rows: question": {
+  "unique_A": 68621,
+  "unique_B": 3471,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: passage sentence -> PROBE ty_dev_rows: answer sentence": {
+  "unique_A": 68621,
+  "unique_B": 3190,
+  "exact": 184,
+  "exact_pct": 5.77,
+  "near_dup": 1,
+  "exact_or_near_pct": 5.8,
+  "near_examples": [
+   [
+    "కొండమామిడి, విశాఖపట్నం జిల్లా, పాడేరు మండలానికి చెందిన గ్రామము.[1]  ఇది మండల కేంద్రమైన పాడేరు నుండి 7 కి.",
+    "వలసమామిడివిశాఖపట్నంజిల్లాపాడేరుమండలానికిచెందినగ్రామము1ఇదిమండలకేంద్రమైనపాడేరునుండి36కి"
+   ]
+  ],
+  "exact_examples": [
+   "ماريا إيزابيل لويسا دي بوربون  ملكة إسبانيا في الفترة من 29 سبتمبر 1833 حتى 30 سبتمبر 1868.[1] وُلدت في مدريد في 10 أكتوبر عام 1830.[2] اعتلت إيزابيل الثانية عر",
+   "عيد الميلاد يُعتبر ثاني أهم الأعياد المسيحية على الإطلاق بعد عيد القيامة، ويُمثل تذكار ميلاد يسوع المسيح وذلك بدءًا من ليلة 24 ديسمبر ونهار 25 ديسمبر في التقويم",
+   "أعلن عن تأسيسها الشيخ أحمد ياسين بعد حادث الشاحنة الصهيونية في 6 كانون الأول 1987م، حيث اجتمع سبعة من كوادر وكبار قادة العمل الدعوي الإسلامي معظمهم من الدعاة ال"
+  ]
+ },
+ "TyDiQA MCM rows: passage sentence -> PROBE mq_xnli_rows: sentences": {
+  "unique_A": 68621,
+  "unique_B": 7999,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: passage sentence -> TyDiQA dev: question": {
+  "unique_A": 68621,
+  "unique_B": 5066,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: passage sentence -> MLQA dev: question": {
+  "unique_A": 68621,
+  "unique_B": 4199,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: passage sentence -> MLQA test: question": {
+  "unique_A": 68621,
+  "unique_B": 42217,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: passage sentence -> MLQA dev: passage sentences": {
+  "unique_A": 68621,
+  "unique_B": 16656,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: passage sentence -> MLQA test: passage sentences": {
+  "unique_A": 68621,
+  "unique_B": 173720,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: passage sentence -> XQuAD: question": {
+  "unique_A": 68621,
+  "unique_B": 14194,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: passage sentence -> XNLI dev: sentences": {
+  "unique_A": 68621,
+  "unique_B": 49770,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "TyDiQA MCM rows: passage sentence -> XNLI test: sentences": {
+  "unique_A": 68621,
+  "unique_B": 100111,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "XNLI MCM rows (vi+de+fr): sentences -> PROBE ty_dev_rows: question": {
+  "unique_A": 873059,
+  "unique_B": 3471,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "XNLI MCM rows (vi+de+fr): sentences -> PROBE ty_dev_rows: answer sentence": {
+  "unique_A": 873059,
+  "unique_B": 3190,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "XNLI MCM rows (vi+de+fr): sentences -> PROBE mq_xnli_rows: sentences": {
+  "unique_A": 873059,
+  "unique_B": 7999,
+  "exact": 7999,
+  "exact_pct": 100.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 100.0,
+  "near_examples": [],
+  "exact_examples": [
+   "Các hệ thống phân phối dịch vụ hợp pháp và hợp tác chỉ là mục tiêu thứ hai cho người lsc .",
+   "It includes a much larger sample size and longer exposure interval , and covers more locations .",
+   "Die Organisation weigerte sich , weitere Aufgaben zu übernehmen ."
+  ]
+ },
+ "XNLI MCM rows (vi+de+fr): sentences -> TyDiQA dev: question": {
+  "unique_A": 873059,
+  "unique_B": 5066,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "XNLI MCM rows (vi+de+fr): sentences -> MLQA dev: question": {
+  "unique_A": 873059,
+  "unique_B": 4199,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "XNLI MCM rows (vi+de+fr): sentences -> MLQA test: question": {
+  "unique_A": 873059,
+  "unique_B": 42217,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "XNLI MCM rows (vi+de+fr): sentences -> MLQA dev: passage sentences": {
+  "unique_A": 873059,
+  "unique_B": 16656,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "XNLI MCM rows (vi+de+fr): sentences -> MLQA test: passage sentences": {
+  "unique_A": 873059,
+  "unique_B": 173720,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "XNLI MCM rows (vi+de+fr): sentences -> XQuAD: question": {
+  "unique_A": 873059,
+  "unique_B": 14194,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "XNLI MCM rows (vi+de+fr): sentences -> XNLI dev: sentences": {
+  "unique_A": 873059,
+  "unique_B": 49770,
+  "exact": 4,
+  "exact_pct": 0.01,
+  "exact_examples": [
+   "Umeda marks the northern end of the business and entertainment district popularly known as Kita (meaning simply  North ), and is the very essence of modern Osak",
+   "Es wird besser.",
+   "J'ai fait une erreur."
+  ]
+ },
+ "XNLI MCM rows (vi+de+fr): sentences -> XNLI test: sentences": {
+  "unique_A": 873059,
+  "unique_B": 100111,
+  "exact": 11,
+  "exact_pct": 0.01,
+  "exact_examples": [
+   "地形是平坦的。",
+   "Ça arrive tous les jours !",
+   "Le plan est important."
+  ]
+ },
+ "MLQA MCM rows: passage sentences -> PROBE ty_dev_rows: question": {
+  "unique_A": 172211,
+  "unique_B": 3471,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "MLQA MCM rows: passage sentences -> PROBE ty_dev_rows: answer sentence": {
+  "unique_A": 172211,
+  "unique_B": 3190,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "MLQA MCM rows: passage sentences -> PROBE mq_xnli_rows: sentences": {
+  "unique_A": 172211,
+  "unique_B": 7999,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "MLQA MCM rows: passage sentences -> TyDiQA dev: question": {
+  "unique_A": 172211,
+  "unique_B": 5066,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "MLQA MCM rows: passage sentences -> MLQA dev: question": {
+  "unique_A": 172211,
+  "unique_B": 4199,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "MLQA MCM rows: passage sentences -> MLQA test: question": {
+  "unique_A": 172211,
+  "unique_B": 42217,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "MLQA MCM rows: passage sentences -> MLQA dev: passage sentences": {
+  "unique_A": 172211,
+  "unique_B": 16656,
+  "exact": 17,
+  "exact_pct": 0.1,
+  "exact_examples": [
+   "Its subgroups are referred to as matrix groups or linear groups.",
+   "Although each version is essentially the same, several forms of regional lockout prevent the different versions from being compatible with one another.",
+   "The convergence of these various sources into a uniform theory of groups started with Camille Jordan's Traité des substitutions et des équations algébriques (18"
+  ]
+ },
+ "MLQA MCM rows: passage sentences -> MLQA test: passage sentences": {
+  "unique_A": 172211,
+  "unique_B": 173720,
+  "exact": 710,
+  "exact_pct": 0.41,
+  "exact_examples": [
+   "In the phagolysosome, the cell attempts to use reactive oxygen species and acid to kill the bacterium.",
+   "Beyoncé's interest in music and performing continued after winning a school talent show at age seven, singing John Lennon's \"Imagine\" to beat 15/16-year-olds.",
+   "Schwarzenegger has adapted one of his Hummers to run on hydrogen and another to run on biofuels."
+  ]
+ },
+ "MLQA MCM rows: passage sentences -> XQuAD: question": {
+  "unique_A": 172211,
+  "unique_B": 14194,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "MLQA MCM rows: passage sentences -> XNLI dev: sentences": {
+  "unique_A": 172211,
+  "unique_B": 49770,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "MLQA MCM rows: passage sentences -> XNLI test: sentences": {
+  "unique_A": 172211,
+  "unique_B": 100111,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "SQuAD FT train: question -> PROBE ty_dev_rows: question": {
+  "unique_A": 87302,
+  "unique_B": 3471,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "SQuAD FT train: question -> PROBE ty_dev_rows: answer sentence": {
+  "unique_A": 87302,
+  "unique_B": 3190,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "SQuAD FT train: question -> PROBE mq_xnli_rows: sentences": {
+  "unique_A": 87302,
+  "unique_B": 7999,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "near_dup": 0,
+  "exact_or_near_pct": 0.0,
+  "near_examples": [],
+  "exact_examples": []
+ },
+ "SQuAD FT train: question -> TyDiQA dev: question": {
+  "unique_A": 87302,
+  "unique_B": 5066,
+  "exact": 1,
+  "exact_pct": 0.02,
+  "exact_examples": [
+   "When was the People's Republic of China founded?"
+  ]
+ },
+ "SQuAD FT train: question -> MLQA dev: question": {
+  "unique_A": 87302,
+  "unique_B": 4199,
+  "exact": 2,
+  "exact_pct": 0.05,
+  "exact_examples": [
+   "When did World War II start?",
+   "When did Prince Albert die?"
+  ]
+ },
+ "SQuAD FT train: question -> MLQA test: question": {
+  "unique_A": 87302,
+  "unique_B": 42217,
+  "exact": 10,
+  "exact_pct": 0.02,
+  "exact_examples": [
+   "How many seats did the Conservatives win?",
+   "When did Queen Victoria die?",
+   "When did Japan invade China?"
+  ]
+ },
+ "SQuAD FT train: question -> MLQA dev: passage sentences": {
+  "unique_A": 87302,
+  "unique_B": 16656,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "SQuAD FT train: question -> MLQA test: passage sentences": {
+  "unique_A": 87302,
+  "unique_B": 173720,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "SQuAD FT train: question -> XQuAD: question": {
+  "unique_A": 87302,
+  "unique_B": 14194,
+  "exact": 1,
+  "exact_pct": 0.01,
+  "exact_examples": [
+   "What was the average family size?"
+  ]
+ },
+ "SQuAD FT train: question -> XNLI dev: sentences": {
+  "unique_A": 87302,
+  "unique_B": 49770,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ },
+ "SQuAD FT train: question -> XNLI test: sentences": {
+  "unique_A": 87302,
+  "unique_B": 100111,
+  "exact": 0,
+  "exact_pct": 0.0,
+  "exact_examples": []
+ }
+}

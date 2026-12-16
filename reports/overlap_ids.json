@@ -1,0 +1,24 @@
+{
+ "TyDiQA MCM row ids in TyDiQA dev": 3,
+ "ty_dev_rows ids in TyDiQA train": 4,
+ "ty_dev_rows ids in TyDiQA dev (all expected)": [
+  3482,
+  3482
+ ],
+ "XQuAD ids in SQuAD train / dev / total": [
+  0,
+  1190,
+  1190
+ ],
+ "MLQA dev ids in test": 0,
+ "MLQA dev+test ids in SQuAD train": 0,
+ "MLQA test ids by number of languages": {
+  "2": 724,
+  "3": 2667,
+  "4": 8199
+ },
+ "XNLI dev pairIDs / test pairIDs (ids restart per split, so not comparable)": [
+  2490,
+  5010
+ ]
+}
