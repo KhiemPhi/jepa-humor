@@ -1,0 +1,45 @@
+{
+ "masked_fraction": {
+  "mcm": 0.07211983322628754,
+  "mlm": 0.07211983322628754,
+  "mlm15dyn": 0.1398145023459357,
+  "mcm_rand": 0.07178780984313256,
+  "mcm_nomask": 0.0
+ },
+ "passed": true,
+ "checks": {
+  "mcm: seed 42 repeats the earlier run at steps 1, 50, 100": true,
+  "mlm: seed 42 repeats the earlier run at steps 1, 50, 100": true,
+  "mlm15dyn: seed 42 repeats the earlier run at steps 1, 50, 100": true,
+  "mcm: seed 43 run twice gives identical weights": true,
+  "seed 43 differs from seed 42": true,
+  "mcm and mlm see identical batches and masks": true,
+  "random control masks the same share of tokens (within 2%)": true,
+  "no-mask control masks nothing": true,
+  "controls see the same rows in the same order": true,
+  "snapshot loads: student, teacher, predictor": true,
+  "finished encoder fine-tunes and scores": true,
+  "seed recorded in pretrain.json": true
+ },
+ "loss_step100": {
+  "mcm": 14.840264320373535,
+  "mlm": 3.8548662662506104,
+  "mlm15dyn": 1.950354814529419,
+  "mcm_rand": 14.816678047180176,
+  "mcm_nomask": 14.72954273223877
+ },
+ "s_per_step": {
+  "mcm": 0.4049040627479553,
+  "mlm": 0.2234008765220642,
+  "mlm15dyn": 0.2277660036087036,
+  "mcm_rand": 0.404915018081665,
+  "mcm_nomask": 0.4019390630722046
+ },
+ "vram_gb": {
+  "mcm": 12.146484375,
+  "mlm": 6.857421875,
+  "mlm15dyn": 7.15234375,
+  "mcm_rand": 12.146484375,
+  "mcm_nomask": 12.146484375
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "sha256": "3ca5d914d5bf3857748d0dcd1f4f4df96e847c49d64b1033b653491abd9b5419",
+ "remaining_after_each_step": {
+  "unused question": 10980,
+  "and unused article and passage": 2939,
+  "and unique question": 2920,
+  "and no pretraining sentence in passage": 2913,
+  "and no near-duplicate question": 2896,
+  "and no near-duplicate passage": 2896,
+  "and no likely translated question (LaBSE >= .86)": 2673
+ },
+ "confirm": {
+  "questions": 2673,
+  "articles": 2363,
+  "by_lang": {
+   "arabic": 479,
+   "bengali": 60,
+   "finnish": 676,
+   "indonesian": 92,
+   "korean": 291,
+   "russian": 590,
+   "swahili": 69,
+   "telugu": 416
+  },
+  "median_passage_chars": 300.0,
+  "median_answer_chars": 14.0,
+  "question_words_found_in_passage": 0.152
+ },
+ "selection_without_english": {
+  "questions": 2162,
+  "articles": 1256,
+  "by_lang": {
+   "arabic": 305,
+   "bengali": 219,
+   "finnish": 321,
+   "indonesian": 327,
+   "korean": 144,
+   "russian": 304,
+   "swahili": 242,
+   "telugu": 300
+  },
+  "median_passage_chars": 424.5,
+  "median_answer_chars": 12.0,
+  "question_words_found_in_passage": 0.314
+ }
+}
