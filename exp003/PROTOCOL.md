@@ -26,6 +26,12 @@ Measured on the fixed 256 probe rows, dropout off.
 | **Near-collapse** | At some step up to 1,000, student CLS variance is below 25% of its step 0 value **and** mean pairwise cosine is above .999 | Yes (8%, .9998, step 250) |
 | **Recovery** | At the last probe, student and teacher variance are both above 10 times the step 0 value **and** relative error is below .5 | Met at step 4,000; later steps not measured |
 
+## Added 2026-12-17: seeds 44 and 45
+
+Authorized after the seed 43 result was read, and written before either seed was started. Same three arms, settings, fine-tuning seeds, reporting rules and collapse definitions as seed 43. Both are reported whatever they show. The confirmation set stays unscored.
+
+The BEIR downloads (91 files, not used here) were deleted to free disk. Until they are restored, `audit/freeze_manifest.py --verify` reports them missing. `exp001/freeze.py --verify` is unaffected.
+
 ## Draft: confirmatory analysis
 
 **Set.** `confirm.jsonl`, 2,673 questions from 2,363 articles in 8 languages. Built by `build_confirm.py`; counts and hash in `frozen/confirm_report.json`.
