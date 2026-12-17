@@ -1,6 +1,6 @@
 {
  "note": "Development results only. TyDiQA dev (locked test) has not been scored by any run here.",
- "repo_head": "487f69a70937b2b1499b7c6e65dab477509cbb02",
+ "repo_head": "c19a4e2149b2674ec14eeb201c8145ef355db5d7",
  "branch": "phase3-replication",
  "model": {
   "name": "FacebookAI/xlm-roberta-base",
@@ -34,11 +34,11 @@
   "gpu_driver": "NVIDIA L4, 580.196.07"
  },
  "exp002_code_sha256": {
-  "README.md": "8a502cdda6726861b11e0c4a6ca32513148510e8cd2a4d2b26487855bc6d7246",
+  "README.md": "7e8c7edbbc77a2995269aa1d234d989a67f9910d20c1e6ff6ae9e601df8e1375",
   "analyze.py": "407a4779128248c938a178b0be13df76bb69617c3c18c69baa7f139fb683a524",
   "patched_train.py": "b8ff035c5f38563f91a63547a9000b00c0d30d4ea7f4c40061ac53506e3985d0",
   "probe.py": "60cf39f6fa1d0f35f5b920eaaba99fb1fc73f6449856e94139a3a707c64c76ec",
-  "registry.py": "7c2fe5bb9f87eeca844984d5ab1dac0e3fa3fe8cd99bc857037f6c1fe31b47a7",
+  "registry.py": "03dab3fb5aaf129545f0bbbbc8cc531550249d57df1d3781e2272e7d184fcbf2",
   "run.sh": "7ff8818104d4240596783799e58e04a4fe2d5585ad61c4e38a6736abec548fa8"
  },
  "runs": {
@@ -315,6 +315,253 @@
     "steps.jsonl": "2d5ccfce9ab7ca1b22ade61064576692eec27bf0ce5cb3b23615b9b961e9daf9"
    },
    "status": "diagnostic"
+  },
+  "EXP003-mcm-s43": {
+   "path": "~/research/runs/exp003/mcm-s43",
+   "what": "Phase 3 replication, see exp003/PROTOCOL.md",
+   "command": "exp003/train_seed.py --variant mcm --pretrain-seed 43",
+   "git": "c19a4e2",
+   "pretrain_seed": 43,
+   "config": {
+    "seed": 43,
+    "bs": 32,
+    "epochs": 4,
+    "max_len": 128,
+    "optimizer": "AdamW betas .9/.98 eps 1e-8 wd .01",
+    "lr_enc": 1e-05,
+    "lr_head": "auto_lr_pred formula of pretrain_x.py (same value in both arms)",
+    "schedule": "6% linear warmup, cosine to 10%",
+    "clip": 1.0,
+    "precision": "bf16 autocast",
+    "workers": 4
+   },
+   "key": "c30b9751f6b34bfa06565773fe9685c020fac0581e159f0e75243ff9742a72a9",
+   "steps": 7596,
+   "epoch_loss": [
+    30.420265861534332,
+    55.598273075901254,
+    69.06933616650237,
+    59.24554341714466
+   ],
+   "masked_frac": 0.07270936529733936,
+   "batch_crc": 2477632750,
+   "minutes": 45.7900662223498,
+   "vram_gb": 12.146484375,
+   "weights": {
+    "encoder/model.safetensors": {
+     "gb": 1.11,
+     "sha256": "d2ce74ef44921e94af9610675c9088e457366b6276e1ea46749d949c62675ab4"
+    },
+    "snap1000/encoder/model.safetensors": {
+     "gb": 0.55,
+     "sha256": "b446681f6ef763c89e6a55135efcfef112b57bb54832623fdae33c2402380389"
+    },
+    "snap1000/predictor.pt": {
+     "gb": 0.02,
+     "sha256": "a1edc44e784636c75074648730154555554881719ee0e731a45220074a61310c"
+    },
+    "snap1000/teacher/model.safetensors": {
+     "gb": 0.55,
+     "sha256": "bfbd9b3411c398fbc8fa02a112127bd0be9034480072d08f21c365d13b435537"
+    },
+    "snap250/encoder/model.safetensors": {
+     "gb": 0.55,
+     "sha256": "7d558e562cb8db03d5dd366c80115e6d03898bd2ec9571b0c210c7f1c4b90314"
+    },
+    "snap250/predictor.pt": {
+     "gb": 0.02,
+     "sha256": "2e1708200653e9fa1ae3109cb6e73fe743e9e441e2de67014aa23c973db4d9ee"
+    },
+    "snap250/teacher/model.safetensors": {
+     "gb": 0.55,
+     "sha256": "903e9b3c00375e99738fa19c6a9f7be81a82968c2a3d9a7d58080a9eae2c6a11"
+    },
+    "snap2500/encoder/model.safetensors": {
+     "gb": 0.55,
+     "sha256": "31dd2d58392906597625eaecedc87a29683a83fa8b48a7d054a3428cd6ef939b"
+    },
+    "snap500/encoder/model.safetensors": {
+     "gb": 0.55,
+     "sha256": "7cbf54def542c22b31675034dab45b582954450c8320ec7cdce5059692a11680"
+    },
+    "snap500/predictor.pt": {
+     "gb": 0.02,
+     "sha256": "0acac55d28aec8f928c2cc5405c97ef858a25e9c2ab0b634f68d247035042c92"
+    },
+    "snap500/teacher/model.safetensors": {
+     "gb": 0.55,
+     "sha256": "f29aefc80d2886cd9dd682b6c99149aec0b3aeaef49975734ac8e0ad16bf1432"
+    },
+    "snap5000/encoder/model.safetensors": {
+     "gb": 0.55,
+     "sha256": "22c77692d88cbde29e142fa60cd7e5f051a814026199f5a948773a9a6df13a0c"
+    }
+   },
+   "finetune": {
+    "42": 50.6464,
+    "43": 52.3276,
+    "44": 53.234,
+    "45": 48.5499,
+    "46": 49.4128
+   },
+   "files": {
+    "ft/selection_s42.json": "ae75b02c1b85ea974092aeddbe67848a67759c498b9a906618a1316148155d74",
+    "ft/selection_s42.log": "922b544cf1d1021a74784374dc40f27da63ae1ba169f50af99c214b73e36eeb9",
+    "ft/selection_s42.preds.json": "3ca3bff146b056c6acb619a7f501a3874a196f077c1ae097183647cfa921d6cd",
+    "ft/selection_s43.json": "f911a97ab063cbac831ea16090ae86273c72a1d1addf7d34844f17b6e1a9a2e0",
+    "ft/selection_s43.log": "ceb3ec048312fd4631c2cbf9e15b40905d1357f86a653ac2a1a14a3a4893d3e5",
+    "ft/selection_s43.preds.json": "b1a74d8b67ce3db3f53a7d03686e7d438afc25f193b24a9836cdd7b23882a729",
+    "ft/selection_s44.json": "266873b7354f78e7a034f5ea465be0f1fa4f5ef5f535b238f3b5d8a4ee54b01e",
+    "ft/selection_s44.log": "3e6194f243b56d47b661d2cd995e4de4731148353be1c85ac47162cb1a8b75fc",
+    "ft/selection_s44.preds.json": "fe229ecfced5611931d39cba77d1b9d88f946be49a7eb3029b17ce480bbd8ef5",
+    "ft/selection_s45.json": "cf3a7dc438288d63b1a6cd44f74eb5681fdd24454b047213814031bda9607ba9",
+    "ft/selection_s45.log": "0e4fcf79b88d3abda2805a8ccafbb043a7785704f5a22b3daa340d78c053da98",
+    "ft/selection_s45.preds.json": "75fc58f652b33b1aa85c8ed6f220de9604320dd22e655520752b689939882f4e",
+    "ft/selection_s46.json": "8e469323acc7ac4593487429851be8fcaee7ea15f53d65e61130629bfc2d0107",
+    "ft/selection_s46.log": "27f13ae969ae7afcd64bedf6695a930a547c4a4c0fb3882d875a5bc04ad11255",
+    "ft/selection_s46.preds.json": "22ddee8fdc25a32a3360a17f1f76f8f38fd1aae6b7e5ff690a1af77478b90ced",
+    "metrics.jsonl": "e2294b033c07d7eed9eafcab4f437d6462df9c1951e81fbe56c649b10cc58cbb",
+    "pretrain.json": "024b19fa8b69c5726a554e8b79e0688708abf9649ebea4a2876543c106f0a38c",
+    "pretrain.log": "e7e61f229121b023e4a2d1d29132524e51011a1e27310d2a3c506251584fac90",
+    "probe.jsonl": "efeeb5875f208f4c31352425f2930cf04dd341e6888036d7f713b850ff3cadfd",
+    "snap1000/teacher/config.json": "767f34411ee4f11dddbacf616eb65ecf7cfbe13c3b415795974f6a67f8c69f8d",
+    "snap250/teacher/config.json": "767f34411ee4f11dddbacf616eb65ecf7cfbe13c3b415795974f6a67f8c69f8d",
+    "snap500/teacher/config.json": "767f34411ee4f11dddbacf616eb65ecf7cfbe13c3b415795974f6a67f8c69f8d",
+    "steps.jsonl": "645ef5a077e1f3edc769ab3a1ee7261deec9a26d0ba87aa7c6893ecac537b1d7"
+   },
+   "status": "complete"
+  },
+  "EXP003-mlm-s43": {
+   "path": "~/research/runs/exp003/mlm-s43",
+   "what": "Phase 3 replication, see exp003/PROTOCOL.md",
+   "command": "exp003/train_seed.py --variant mlm --pretrain-seed 43",
+   "git": "c19a4e2",
+   "pretrain_seed": 43,
+   "config": {
+    "seed": 43,
+    "bs": 32,
+    "epochs": 4,
+    "max_len": 128,
+    "optimizer": "AdamW betas .9/.98 eps 1e-8 wd .01",
+    "lr_enc": 1e-05,
+    "lr_head": "auto_lr_pred formula of pretrain_x.py (same value in both arms)",
+    "schedule": "6% linear warmup, cosine to 10%",
+    "clip": 1.0,
+    "precision": "bf16 autocast",
+    "workers": 4
+   },
+   "key": "7939e78b908385e3d6ec36af695ace63b3c00700203f359c6091b1150e3a4995",
+   "steps": 7596,
+   "epoch_loss": [
+    3.6214210145909136,
+    3.2960907788952127,
+    3.03072508954575,
+    2.878286350457652
+   ],
+   "masked_frac": 0.07270936529733936,
+   "batch_crc": 2477632750,
+   "minutes": 27.252886382738748,
+   "vram_gb": 6.861328125,
+   "weights": {
+    "encoder/model.safetensors": {
+     "gb": 1.11,
+     "sha256": "b24e36e14449dc49898a6a47ed68d2991ae5680a314ea9cd818e3260d017812c"
+    }
+   },
+   "finetune": {
+    "42": 47.8343,
+    "43": 52.006,
+    "44": 48.9803,
+    "45": 47.839,
+    "46": 47.0649
+   },
+   "files": {
+    "ft/selection_s42.json": "5a7aa3a972f4a7d8c0f656f58d64cfb11648033c368608fa811bde850c400443",
+    "ft/selection_s42.log": "169d80ebb668de15cc0ae3da20327caba8e030102cfa396a6c3a765bd2e01c25",
+    "ft/selection_s42.preds.json": "af4f269515ed60fff36ec17f75571fa42699b484a45f62b652ae80a4bbadaa07",
+    "ft/selection_s43.json": "2ca0ce0d0cf678ad8ab6ac4b25d7b51338762cf87fa0a4b63eca798de77035f2",
+    "ft/selection_s43.log": "1d8856f6a9d766393041c852810e2eac81b6f04eb44fff906e62db0adb51c553",
+    "ft/selection_s43.preds.json": "1a01fdff4066ccda77153eb2a611e6564c85c6f90093005a4c779eabdc4ae034",
+    "ft/selection_s44.json": "c71072b72495753c3e4ebab7a4cf266d405febc6618da4af18d4c4e9639084ba",
+    "ft/selection_s44.log": "0d38dcf3fc94a379ddb22225de59f0977a496519751c0f454b49b69ebf2ff288",
+    "ft/selection_s44.preds.json": "1b928ec69edc59d40d137c8b547dd5b15afefd899ce1b72060a291d9a8ff12df",
+    "ft/selection_s45.json": "e0573376aadeef374b2bae0b116fa9eed1d88862a84eb4799d639a2f760cda13",
+    "ft/selection_s45.log": "9ff2e164af8a4839bb4289b29f342067629553c516ad7f3f8e7f74cddeb7b646",
+    "ft/selection_s45.preds.json": "26151932f0f3edfa47f36ec9387dc91cb4ea40eb9415eeee907713c1466f007e",
+    "ft/selection_s46.json": "983a711121a38f5724f1f71dec443806aa44bc2cb06c0a4b48908a42dab8e346",
+    "ft/selection_s46.log": "1fa41e5707ec55e95a9aebf9f949b01762be68f9503a44732ff5d32ade90865a",
+    "ft/selection_s46.preds.json": "3cca0a32f00e420ae0b242b16ecf86a4516c5921e04e96b8571ca39c1bc8d01c",
+    "metrics.jsonl": "1e8e4e7d6bff1cf3f58f90b412d09f0110236d5ed1255df8d4e881aadaef629a",
+    "pretrain.json": "87d3c1b5715f7b24fe7640a5464a5a0d6c31aa53878d84e76fcefe876725a3fe",
+    "pretrain.log": "afc88d8f8c4846b9a2a0e15fd71ca1bd2ad84b45e6dc31c733db97688e75589a"
+   },
+   "status": "complete"
+  },
+  "EXP003-mlm15dyn-s43": {
+   "path": "~/research/runs/exp003/mlm15dyn-s43",
+   "what": "Phase 3 replication, see exp003/PROTOCOL.md",
+   "command": "exp003/train_seed.py --variant mlm15dyn --pretrain-seed 43",
+   "git": "c19a4e2",
+   "pretrain_seed": 43,
+   "config": {
+    "seed": 43,
+    "bs": 32,
+    "epochs": 4,
+    "max_len": 128,
+    "optimizer": "AdamW betas .9/.98 eps 1e-8 wd .01",
+    "lr_enc": 1e-05,
+    "lr_head": "auto_lr_pred formula of pretrain_x.py (same value in both arms)",
+    "schedule": "6% linear warmup, cosine to 10%",
+    "clip": 1.0,
+    "precision": "bf16 autocast",
+    "workers": 4
+   },
+   "key": "15e44e86794e813d4a8c3b709914a87ecdf8cec4a5d0f059255e7d77b5f960e1",
+   "steps": 7596,
+   "epoch_loss": [
+    1.7675760582662243,
+    1.680095682149187,
+    1.6240240845823364,
+    1.5781886992547436
+   ],
+   "masked_frac": 0.13983848496659262,
+   "batch_crc": 665133988,
+   "minutes": 27.942920807997385,
+   "vram_gb": 7.15234375,
+   "weights": {
+    "encoder/model.safetensors": {
+     "gb": 1.11,
+     "sha256": "0f4726e32020d6556422a1f3b119aee6786ba614b10612c1324b87af4bebc0a3"
+    }
+   },
+   "finetune": {
+    "42": 47.4095,
+    "43": 51.7681,
+    "44": 48.5533,
+    "45": 47.2066,
+    "46": 48.5442
+   },
+   "files": {
+    "ft/selection_s42.json": "1e3b2d3600b28e5a7770fdfbe1b01b538e3f4ff7a93465d038789ffc44b15cb1",
+    "ft/selection_s42.log": "22a20637eb302ac5b414be6c6cc5d97e0986fe445aa6d97129bae5da34a56225",
+    "ft/selection_s42.preds.json": "7844a062937adc5d96a3a199a9e2b0e0a53a010a6c89aef17985fc7f06e01a37",
+    "ft/selection_s43.json": "a5840c97e483635b9bb90428114c770b155cfece7301159b1c90288a47167fc7",
+    "ft/selection_s43.log": "17aba0a8c4af9be0ff602f8d22f0eee0b14cba169f399878e71d71c410e83e83",
+    "ft/selection_s43.preds.json": "bccd348ec86f3e54815cfd0a45bd52aef4597885675c3038b72b95011e99d01e",
+    "ft/selection_s44.json": "9f62538f81c15f5e4c6ea50322b6f90cd42b88c0afa8cd838a5f36cee2ba0011",
+    "ft/selection_s44.log": "b04c5aa4f647d3007e58ad9b9a6ea045bdb579be1fbef5503b533ab98bd86a3d",
+    "ft/selection_s44.preds.json": "da9673602f814756760463cb0310b5ceb6558eade96baef8a79439a4f657fe8b",
+    "ft/selection_s45.json": "1150dcc6b36df6badad7f497119936ea25af8b45a7af32ee00ab46eb15100f43",
+    "ft/selection_s45.log": "20be694b961521a03292541ac5e39a79953830e9a77d23cf85d13ed53bcdf77d",
+    "ft/selection_s45.preds.json": "120e225790fb88a4f2714e93368bc54201f1f3afc711e8e1ad3ca2c8f8216d38",
+    "ft/selection_s46.json": "92d9572a5aced48159cf640b67cea93881baf5473e49077fa4d1fe0ba7a9bf0a",
+    "ft/selection_s46.log": "578c802ae1670a049c93727c16bfb5956501e0bd14c5bf85ee669397d8868353",
+    "ft/selection_s46.preds.json": "6bb38fef3603aed587936973d68ca7b4d24142595ab436c4d06988b5ee303666",
+    "metrics.jsonl": "4daa22b7a7413c990ca1eece047b1e2d6b8cc378512e2121567febb94b02bbeb",
+    "pretrain.json": "1b874d19e29abb98c81d57e3247750f7c9b0ee1819209a84f089db3e79d97e7a",
+    "pretrain.log": "0f963c24e49a8adff5dada9b4f06fcd9b74f9ea2057f1948d0e8586e9607124e"
+   },
+   "status": "complete"
   }
  },
  "locked_test_files_found": []
