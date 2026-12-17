@@ -805,3 +805,70 @@ Every cell above was recomputed from `experiment/jcls_tasks/xtreme/results/<arm>
   - This favours MCM and should be stated in the paper.
 - **The XNLI MLM-with-XE-mask cell has 3 seeds, not 5.** Every other cell has 5.
 - **Tatoeba/BUCC are single zero-shot evals,** with no fine-tune seeds.
+
+### 16.3 What the teacher shows decides what the student learns (added 2026-12-16)
+
+The idea, for the whole paper: the teacher's mask tells the student what to focus on for the task, and the focus carries across languages.
+- In MCM, the student always reads the clean sentence. The EMA teacher reads the target view, with the mask applied.
+- So the mask decides what the teacher shows, and the student is trained to produce what the teacher shows. Whatever the mask leaves visible is what the student learns.
+- The direct test on each task: keep the rows, the number of hidden words and the training fixed, and change only *which* words the teacher sees (the mask arm against its random twin), or change *what sentence* the teacher reads.
+
+**Per task.** "Hidden" is the share of target tokens the mask hides. Scores are medians over fine-tune seeds 42–46 (PAWS-X: seeds 42–51 where marked); Tatoeba/BUCC are single zero-shot evals (mean-pooled layer 7).
+
+| Task | What the mask hides (hidden) | What the teacher shows | What the student should learn | Test: change only what the teacher shows | Result | Shown? |
+|---|---|---|---|---|---|---|
+| PAWS-X | English words shared by the two sentences (72%) | the moved and changed words | who did what to whom (word roles and order) | O mask vs random twin, same hidden share | 86.59 vs 85.64 (+0.95, 10 seeds); teacher shows only the moved words: 86.52 vs its twin 85.81 (+0.71, 10 seeds, p .001); inverse mask (hide the moved/changed words, show the shared ones): 85.18, no better than random (85.48) | **Yes** |
+| Tatoeba | nothing (0%) | the full English translation | a sentence vector that lands on its translation | teacher reads the same sentence, or an unrelated English sentence | 78.86 → 56.54 (= base 55.48) → 3.46 | **Yes** |
+| BUCC | nothing (0%) | the full English translation | same as Tatoeba | same | 71.48 → 59.42 (= base 58.44) → 0.38 | **Yes** |
+| MLQA | English cognates of words in the other sentence (7%) | the meaning words that are not spelled alike | meaning beyond shared spellings | cognate mask vs random twin | 67.74 vs 66.72 (+1.02); the gain is cross-lingual (+2.77 on cross-language cells vs +0.63 same-language) and largest where the two languages share fewest words (rho −0.60 over 42 cells) | **Yes** (across language pairs) |
+| XQuAD | same mask as MLQA (7%) | same | same | cognate mask vs random twin | 75.62 vs 74.93 (+0.69) | Partly (smaller gap) |
+| PAN-X | every English word that is not an entity (63%) | only the entity words | entity information | entity-only (K) vs random twin with the same hidden share | 60.87 vs 59.19 (+1.68); the teacher showing everything (EMA .9999) scores 60.79, hiding the entities only (14%) 60.44 = its twin 60.46 | **Yes** (when most words are hidden, keeping the entities visible keeps PAN-X; hiding them at random loses it) |
+| UD-POS | nothing (0%) | the full English translation | word-level correspondence with the translation | teacher reads the same sentence instead of the translation | 73.35 → 72.34 (below base 72.84, 5 seeds) | **Yes** |
+| TyDiQA | random content words (7%) | almost the whole sentence | — | content-word mask vs random twin | 54.64 vs 54.55 (15 seeds, p .50): the two teachers show almost the same thing, so the students learn the same thing | No gap to explain |
+| XNLI | a random 15% of the X sentence, English pair visible (7%) | almost the whole pair | — | added 2026-12-16: a content mask (nc: hide only X words with no shared spelling in the English pair, same count) vs the random arm, both rebuilt | word reliance +0.08 log (small, Figure 16.3a); fine-tune 74.32 vs 74.19 (5 seeds each; MLM 74.41) | Weak (small hidden share) |
+
+What the table says:
+- **Where the mask hides a large share (PAWS-X 72%, PAN-X 63%) or the teacher reads a different sentence (Tatoeba/BUCC), what the teacher shows clearly decides the result.** The same hidden share placed at random costs 0.9–1.7 points, and a teacher reading the wrong sentence erases the retrieval gain entirely.
+- **Where the mask hides little (TyDiQA, XNLI, 7%), the teacher shows nearly the same thing under any mask, so the mask cannot steer the student,** and the mask arm equals its random twin (TyDiQA) or MCM does not beat MLM (XNLI).
+- **MLQA is the exception to the share pattern:** a 7% cognate mask still beats random by +1.02. Its effect is visible only across language pairs.
+- **Self-target tests (Figure 16.3e):** with no mask, the teacher reading the same sentence instead of its English translation drops UD-POS from 73.35 to 72.34 (below base 72.84) and PAN-X from 60.79 to 60.52 (base 60.45). On PAN-X the translation adds little; the entity focus from the K mask is what matters there (Figures 16.3a and 16.3c).
+- **XNLI content mask (nc) fine-tune:** 74.32 vs the random arm 74.19 (5 seeds each), MLM 74.41: no score gap, as with TyDiQA.
+
+**Figures: what the student's output vector depends on.**
+
+Method (word reliance, eval only on the frozen pretrained encoders):
+- Take 600 pretraining rows of the task and give the encoder the teacher's view of each row, unmasked.
+- Delete one word at a time and measure how far the output vector (CLS, layer 12, the vector MCM trains) moves: 1 − cos(full, without the word).
+- Split the words by the task mask into the ones the teacher was shown and the ones the mask hid. The ratio is how much more the vector moves for a shown word than for a hidden one (1× = no preference). Every arm is measured on the same rows and words.
+
+![Figure 16.3a](figures/s16_3_word_reliance.png)
+
+Figure 16.3a: word reliance per task. Prediction (pre-registered): the mask arm leans more on the shown words than its random twin.
+- PAN-X: the entity-only teacher makes the output vector lean on entity words 16.4× more than on other words; the random twin 2.2×, MCM without a teacher mask 2.4×, MLM 1.6×, base 1.4×. Mask − random +2.03 log (95% CI +1.93 to +2.13).
+- MLQA: the cognate mask 2.0× vs random twin 0.9× (+0.76 log, CI +0.59 to +0.92). XQuAD arms (EMA .999): 1.6× vs 0.9× (+0.62, CI +0.53 to +0.71).
+- TyDiQA: 1.6× vs 1.4× (+0.12, CI +0.03 to +0.21), and MLM is higher (1.8×). The mask hides only 7% of words, the shift is small, and the fine-tune scores tie.
+- XNLI (content mask nc, both arms rebuilt from the j_xn_cls recipe; the teacher always sees the X words that copy an English word): 0.86× vs random 0.79× (+0.08 log, CI +0.05 to +0.11), MLM 1.7×. Like TyDiQA, the mask hides only 7% of words and the shift is small.
+- PAWS-X: this probe does not show it, with the opposite sign: the mask arm 0.9× vs random twin 1.2× (−0.35 log, CI −0.42 to −0.28; the random twin and MLM were rebuilt from their saved recipes). The PAWS-X mask shows the teacher which words *moved*, i.e. word order, and deleting one word does not measure order. The matching test is Figure 16.3d.
+
+![Figure 16.3c](figures/s16_3_word_reliance_xling.png)
+
+Figure 16.3c: across languages. The same probe on words the mask never touched, in the other language. Prediction (pre-registered): mask > random there too.
+- PAN-X, on the X sentence the student actually reads (shown = X words that copy an English entity): the mask arm 10.4× vs random twin 1.4× (MCM without a teacher mask 2.0×, MLM 1.3×, base 1.2×); mask − random +1.98 log (CI +1.88 to +2.08).
+- MLQA, on the language the mask never masks (hidden = the cognate partners of the masked words): 1.4× vs 0.9× (+0.40 log, CI +0.27 to +0.53).
+- PAWS-X, on the X pair the student reads (X pieces aligned to English words): fails like 16.3a (−0.19 log, CI −0.27 to −0.12); see 16.3d for word order.
+- So the focus set by the mask on the English side shows up in the other language, which the teacher never masked.
+
+![Figure 16.3d](figures/s16_3_pawsx_order.png)
+
+Figure 16.3d: PAWS-X, word order. Test pairs whose two sentences hold the same words in a different order (130 pairs, the same items in all 7 languages). Order sensitivity = how far apart layers 7–9 place the two reordered sentences, relative to random sentence pairs. Pre-registered (WHY-4): mask > random. The O-mask arm is above its random twin in all 7 languages (every 95% CI above 0; English .053 vs .044, Korean .395 vs .339), and above base XLM-R in all 7. The teacher was shown the moved words, and the student learned to encode word order, in every language.
+
+
+![Figure 16.3e](figures/s16_3_self_target.png)
+
+Figure 16.3e: UD-POS and PAN-X, no mask. Only the sentence the teacher reads changes (5 fine-tune seeds each). UD-POS: translation 73.35, same sentence 72.34, base 72.84. PAN-X: 60.79, 60.52, 60.45.
+
+![Figure 16.3b](figures/s16_3_retrieval_teacher.png)
+
+Figure 16.3b: Tatoeba and BUCC with no mask. Only the sentence the teacher reads changes: its English translation (MCM) 78.9 / 71.5; the same sentence the student reads 56.5 / 59.4 (= base 55.5 / 58.4); an unrelated English sentence 3.5 / 0.4.
+
+Sources: `experiment/jcls_tasks/xtreme/SUMMARY.md` (WHY-4/5/13 PAWS-X, tests D/O MLQA, H140/H144 PAN-X, WHY-11 TyDiQA, WHY-R retrieval); scripts in `experiment/jcls_tasks/xtreme/why/`.
