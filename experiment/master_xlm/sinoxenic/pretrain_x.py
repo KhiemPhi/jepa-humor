@@ -93,11 +93,17 @@ p.add_argument("--jtok_dir", default="")   # 2026-12-07 gated (XNLI H216, user):
 p.add_argument("--save_head", type=int, default=0)   # 2026-12-10 gated DIAG (MLM report, XNLI masked-word test): 1 = with --obj mlm also save the trained MLM head (transform + bias; decoder is tied to the saved word embeddings) to out/mlm_head.pt; 0 = unchanged
 p.add_argument("--knn_lowmem", type=int, default=0)   # 2026-12-07 gated (XNLI H210): 1 = memory-light exact pairwise Mahalanobis in the kNN term (needed when ~1.7k tokens are masked per batch); 0 = unchanged
 p.add_argument("--mix_randx", type=float, default=0.0)   # 2026-12-14 gated (WHY test G, dose-response): with --mask cogx (no xview/pair_rows), each row (fixed per row, rng [seed, i, 301]) uses the randx spans instead of its stored x_spans with this prob.; 0 = unchanged
+p.add_argument("--randx_langs", default="")   # 2026-12-15 gated (WHY-7, MLQA per-pair split): with --mask cogx, rows whose r["lang"] is in this comma list use the randx twin spans (same rng as --mask randx); "" = unchanged
+p.add_argument("--randx_mult", type=int, default=1)   # 2026-12-16 gated (WHY-12, TyDiQA rate): random_matched_spans draws this many spans per cognate span (2 = ~2x masked rate; same no-overlap rules); 1 = unchanged
 p.add_argument("--ctr_tau", type=float, default=0.05)   # 2026-12-14 (--obj ctr only): InfoNCE temperature
 p.add_argument("--ctr_mlm", type=float, default=0.0)   # 2026-12-14 (--obj ctr only): > 0 = add this x MLM (15%, BERT 80/10/10, dynamic) on the concat X </s></s> EN row (InfoXLM-style); 0 = contrastive only
+p.add_argument("--keep_copy", default="")   # 2026-12-16 gated (WHY-V4, user): strong content mask on the X side (XNLI: --mlm_side xm X pair; TyDiQA: plain pair rows, passage). "mask" = hide EVERY X token except copyable ones (subword id also in the other segment: EN pair / question) and tokens with a digit; "rand" = twin, the same number of X tokens at random; "flip" = hide ONLY the copyable+digit X tokens (keep the rest); "fliprand" = its twin, same count at random; "flipnd"/"flipndrand" = flip without the digit rule (digits stay visible) + twin; "sdiff"/"sdiffrand" (XNLI only) = hide X-premise tokens whose id is in the X hypothesis (keep the differing words) + twin; "" = unchanged
+p.add_argument("--xview_tgt", default="")   # 2026-12-16 gated (WHY-R retrieval): with --xview 1 --xview_mask 0, "self" = target view is the context X sentence itself (not its translation), "shuf" = target = English of a random other row (fixed permutation, seed); "" = unchanged
+p.add_argument("--xview_tgt_p", type=float, default=1.0)   # 2026-12-16 gated (WHY-R dose): with --xview_tgt, prob. per row (fixed, rng [seed, i, 778]) that the row uses it; other rows keep the translation target; 1.0 = unchanged
 p.add_argument("--log_tsig", type=int, default=0)   # 2026-12-14 gated DIAG (WHY test H): N > 0 = every N steps print teacher-signal stats on a fixed 64-row probe batch (no effect on training); 0 = unchanged
 a = p.parse_args()
 assert a.mix_randx == 0 or (a.mask == "cogx" and not a.xview and not a.pair_rows and a.cog_keep >= 1.0), "--mix_randx needs --mask cogx (no xview/pair_rows/cog_keep)"
+assert not a.randx_langs or (a.mask == "cogx" and not a.xview and not a.pair_rows and a.cog_keep >= 1.0 and a.mix_randx == 0), "--randx_langs needs plain --mask cogx"
 assert a.log_tsig == 0 or (a.obj == "jcls" and not a.xview and not a.pair_rows), "--log_tsig needs --obj jcls on single-pair rows"
 assert a.jtok_dir in ("", "cm", "cmm", "cmu") and (not a.jtok_dir or a.obj == "jtok")
 if a.log_parts:
@@ -136,9 +142,14 @@ assert a.xview_xmask in ("", "hn", "rand") and (not a.xview_xmask or (a.pair_row
     and not a.pair_wcs and a.xview_cons <= 1)), "--xview_xmask hn|rand needs --pair_rows 1 --xview 1 --xview_swap 1 (no pair_mask/cs/wcs/cons)"
 assert a.pair_wcs == 0 or (a.pair_rows and a.xview), "--pair_wcs needs --pair_rows 1 --xview 1"
 if a.max_rows: rows = rows[:a.max_rows]
+assert not a.keep_copy.startswith("sdiff") or a.pair_rows, "--keep_copy sdiff needs XNLI pair rows"
+assert a.keep_copy in ("", "mask", "rand", "flip", "fliprand", "flipnd", "flipndrand", "sdiff", "sdiffrand") and (not a.keep_copy or (not a.xview and ((a.pair_rows and a.mlm_side == "xm" and not a.xm_mask and not a.xm_wwm) or (not a.pair_rows and a.mask in ("cogx", "randx") and not a.extra_x and not a.randx_langs and a.mix_randx == 0)))), "--keep_copy needs --mlm_side xm pair rows or plain cogx/randx rows"
+assert a.xview_tgt in ("", "self", "shuf") and (not a.xview_tgt or (a.xview and not a.xview_mask and a.xview_swap == 0 and not a.pair_rows)), "--xview_tgt needs --xview 1 --xview_mask 0, no swap/pair_rows"
+SHUF = np.random.default_rng([a.seed, 777]).permutation(len(rows)) if a.xview_tgt == "shuf" else None   # gated (WHY-R)
 print(f"{len(rows)} pairs from {a.data}; obj={a.obj} mask={a.mask} lr={a.lr} epochs={a.epochs}", flush=True)
 SPECIAL = {tok.cls_token_id, tok.sep_token_id, tok.pad_token_id}
 
+DIGIT_IDS = {i for t_, i in tok.get_vocab().items() if any(c.isdigit() for c in t_)} if a.keep_copy else set()   # gated (WHY-V4)
 def overlap_tokens(offsets, seq_ids, spans, side):
     out = set()
     for t, ((s, e), sid) in enumerate(zip(offsets, seq_ids)):
@@ -171,6 +182,7 @@ def random_matched_spans(r, rng):
     lens = []
     for s, e in r["x_spans"]:
         lens.append(sum(1 for us, ue, _ in units if us < e and ue > s))
+    if a.randx_mult > 1: lens = lens * a.randx_mult   # gated (WHY-12)
     out = []
     for n in lens:
         starts = [i for i in range(len(units) - n + 1)
@@ -232,6 +244,15 @@ class DS(torch.utils.data.Dataset):
             if a.mlm_side in ("en", "x"): ids = pt if a.mlm_side == "en" else pc   # gated (XNLI H191): MLM on the English pair only / the X pair only
             rng = np.random.default_rng() if a.dyn_mask else np.random.default_rng([a.seed, i] + ([EPOCH] if a.fresh_mask and EPOCH > 0 else []))
             cand = [t for t, x in enumerate(ids) if x not in SPECIAL and (a.mlm_side != "xm" or t < len(pc)) and (a.mlm_side != "ex" or t >= len(pc))]   # gated (XNLI H210): "ex" = concat, mask EN-pair tokens only (X pair visible)
+            if a.keep_copy:   # gated (WHY-V4): strong content mask on the X pair
+                es_ = set(pt) - SPECIAL; hid_ = [t for t in cand if ids[t] not in es_ and ids[t] not in DIGIT_IDS]
+                if a.keep_copy in ("flip", "fliprand"): hid_ = [t for t in cand if ids[t] in es_ or ids[t] in DIGIT_IDS]   # gated (WHY-V5)
+                if a.keep_copy in ("flipnd", "flipndrand"): hid_ = [t for t in cand if ids[t] in es_]   # gated (WHY-V6)
+                if a.keep_copy in ("sdiff", "sdiffrand"):   # gated (WHY-V6): X premise tokens also in the X hypothesis
+                    s2_ = [t for t, x in enumerate(pc) if x == tok.sep_token_id]; hs_ = s2_[1] + 1 if len(s2_) >= 3 else len(pc); hy_ = set(pc[hs_:]) - SPECIAL
+                    hid_ = [t for t in cand if t < (s2_[0] if s2_ else len(pc)) and ids[t] in hy_]
+                sel = set(hid_) if a.keep_copy in ("mask", "flip", "flipnd", "sdiff") else (set(rng.choice(cand, size=len(hid_), replace=False).tolist()) if hid_ else set())
+                return ids, [1 if t in sel else 0 for t in range(len(ids))]
             if a.xm_mask == "hn":   # gated (XNLI H269): mask ALL X-hypothesis tokens whose subword id is absent from the X premise (hypothesis-novel content)
                 s2_ = [t for t, x in enumerate(pc) if x == tok.sep_token_id]; hs_ = s2_[1] + 1 if len(s2_) >= 3 else len(pc)
                 pids_ = set(pc[1:s2_[0]]) if s2_ else set()
@@ -259,7 +280,9 @@ class DS(torch.utils.data.Dataset):
         if a.xview:   # gated: two single-sentence views
             rng = np.random.default_rng() if a.dyn_mask else np.random.default_rng([a.seed, i])
             ec = tok(r["zh"], truncation=True, max_length=a.max_len)["input_ids"]
-            et = tok(r["x"], truncation=True, max_length=a.max_len, return_offsets_mapping=True)
+            tg_ = a.xview_tgt if (a.xview_tgt_p >= 1.0 or np.random.default_rng([a.seed, i, 778]).random() < a.xview_tgt_p) else ""   # gated (WHY-R dose)
+            if tg_ == "self": return ec, list(ec), [0] * len(ec)   # gated (WHY-R): target = the X sentence itself
+            et = tok(rows[SHUF[i]]["x"] if tg_ == "shuf" else r["x"], truncation=True, max_length=a.max_len, return_offsets_mapping=True)
             xs = r["x_spans"] if a.cog_keep >= 1.0 else [sp for sp in r["x_spans"] if rng.random() < a.cog_keep]
             sel = overlap_tokens(et["offset_mapping"], et.sequence_ids(), xs, 0) if (a.xview_mask and a.mask == "cogx") else set()
             if a.xview_r15 and a.xview_mask and a.mask == "rand15":   # gated (2026-12-14): MLM-standard random 15% of target tokens
@@ -274,7 +297,9 @@ class DS(torch.utils.data.Dataset):
         ids, offs, sids = enc["input_ids"], enc["offset_mapping"], enc.sequence_ids()
         rng = np.random.default_rng() if a.dyn_mask else np.random.default_rng([a.seed, i])
         xs = r["x_spans"] if a.cog_keep >= 1.0 else [sp for sp in r["x_spans"] if rng.random() < a.cog_keep]
-        if a.mask == "cogx" and a.mix_randx > 0 and np.random.default_rng([a.seed, i, 301]).random() < a.mix_randx:   # gated (WHY G): this row gets the randx twin spans (same rng as --mask randx)
+        if a.mask == "cogx" and a.randx_langs and r["lang"] in a.randx_langs.split(","):   # gated (WHY-7): this language's rows get the randx twin spans
+            sel = overlap_tokens(offs, sids, random_matched_spans(r, rng), 1)
+        elif a.mask == "cogx" and a.mix_randx > 0 and np.random.default_rng([a.seed, i, 301]).random() < a.mix_randx:   # gated (WHY G): this row gets the randx twin spans (same rng as --mask randx)
             sel = overlap_tokens(offs, sids, random_matched_spans(r, rng), 1)
         elif a.mask == "cogx":
             sel = overlap_tokens(offs, sids, xs, 1)
@@ -306,6 +331,12 @@ class DS(torch.utils.data.Dataset):
         if a.extra_x > 0:
             xt = [t for t, sid in enumerate(sids) if sid == 1 and ids[t] not in SPECIAL]
             if xt: sel = set(sel) | set(rng.choice(xt, size=max(1, int(round(a.extra_x * len(xt)))), replace=False).tolist())
+        if a.keep_copy:   # gated (WHY-V4): strong content mask on side 1 (passage); visible = ids in side 0 (question) or with a digit
+            q_ = {ids[t] for t, sid in enumerate(sids) if sid == 0} - SPECIAL; xt_ = [t for t, sid in enumerate(sids) if sid == 1 and ids[t] not in SPECIAL]
+            hid_ = [t for t in xt_ if ids[t] not in q_ and ids[t] not in DIGIT_IDS]
+            if a.keep_copy in ("flip", "fliprand"): hid_ = [t for t in xt_ if ids[t] in q_ or ids[t] in DIGIT_IDS]   # gated (WHY-V5)
+            if a.keep_copy in ("flipnd", "flipndrand"): hid_ = [t for t in xt_ if ids[t] in q_ and ids[t] not in DIGIT_IDS]   # gated (WHY-V6)
+            sel = set(hid_) if a.keep_copy in ("mask", "flip", "flipnd", "sdiff") else (set(rng.choice(xt_, size=len(hid_), replace=False).tolist()) if hid_ else set())
         m = [1 if t in sel else 0 for t in range(len(ids))]
         return ids, m
 

@@ -179,3 +179,23 @@ experiment/master_xlm/sinoxenic/*
 experiment/master_xlm/sinoxenic/src/**/__pycache__/
 experiment/master_xlm/sinoxenic/src/**/*.pyc
 experiment/master_xlm/sinoxenic/src/**/*.bak*
+
+# 2026-12-17 (user): un-ignore only the code needed to rerun Table 16.1 (experiment/jcls_tasks/xtreme/script.md); result JSONs stay ignored.
+!experiment/jcls_tasks/xtreme/repro_s16/
+experiment/jcls_tasks/xtreme/repro_s16/*
+!experiment/jcls_tasks/xtreme/script.md
+!experiment/jcls_tasks/xtreme/repro_s16/table_s16.py
+!experiment/jcls_tasks/xtreme/repro_s16/build_ty_qovC.py
+!experiment/jcls_tasks/xtreme/xtreme_retrieval.py
+!experiment/jcls_tasks/xtreme/evalhash.py
+!experiment/jcls_tasks/xtreme/build_task_pairs.py
+!experiment/jcls_tasks/xtreme/build_task_pawsx_mask.py
+!experiment/jcls_tasks/xtreme/build_task_qov.py
+!experiment/jcls_tasks/xtreme/build_task_cogpairs.py
+!experiment/jcls_tasks/xtreme/dense_cogpairs.py
+!experiment/jcls_tasks/xtreme/oneway_cogpairs.py
+!experiment/jcls_tasks/xtreme/build_x2en_xtreme.py
+!experiment/jcls_tasks/xtreme/build_task_panx.py
+!experiment/jcls_tasks/xtreme/build_task_panx_keep.py
+!experiment/jcls_tasks/xtreme/build_task_udpos.py
+!experiment/jcls_tasks/xtreme/build_task_udpos_skel.py
